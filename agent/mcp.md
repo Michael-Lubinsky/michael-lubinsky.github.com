@@ -24,7 +24,7 @@
 
 <https://habr.com/ru/articles/1006756/>
 
- 
+ <https://habr.com/ru/companies/bothub/articles/1113750/>
 
 <https://www.kdnuggets.com/build-your-first-mcp-server-in-python-stateless-spec-edition>
 
