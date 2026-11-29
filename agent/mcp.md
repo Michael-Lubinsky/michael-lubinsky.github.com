@@ -8,6 +8,8 @@
 
 <https://github.com/microsoft/mcp-for-beginners/>
 
+<https://habr.com/ru/articles/1113612/>
+
 <https://habr.com/ru/articles/1110650/>
 
 <https://habr.com/ru/articles/1019652/> MCP
