@@ -1,3 +1,7 @@
+## boto and friends
+
+<https://pypi.org/project/awswrangler/>
+
 <https://github.com/Sharashchandra/s3ranger>
 
 <https://medium.com/@milinangalia/from-boto3-to-batch-copy-our-s3-ingestion-revolution-3899d8546aaa>
