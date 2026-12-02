@@ -14,6 +14,10 @@
 <img width="555" height="406" alt="image" src="https://github.com/user-attachments/assets/68086501-89ee-41bc-b38e-4304b12a660c" />
 
 
+<https://hackernoon.com/45-agent-skills-turn-claude-into-a-data-analyst-that-writes-sql-runs-stats-and-builds-charts>
+
+<https://habr.com/ru/articles/1113848/> 45 skills пишем SQL, анализируем данные и строим графики
+
 <https://www.facebook.com/watch/?v=2204372913452584>
 
 <https://realpython.com/courses/using-claude-api-python/>
