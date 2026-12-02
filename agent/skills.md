@@ -29,6 +29,8 @@ my-skill/
 
 <https://habr.com/ru/articles/1114576/>
 
+<https://habr.com/ru/articles/1113848/>
+
 <https://habr.com/ru/articles/1098866/>
 <https://github.com/evgenyigumnov/blueprint4llm>
 
