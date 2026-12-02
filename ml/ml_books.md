@@ -2,6 +2,8 @@
 
 <https://lambda.com/ai-systems-book>
 
+<https://www.manning.com/books/build-a-deepseek-model-from-scratch?continue>
+
 <https://d2l.ai/>
 
 <https://www.manning.com/dashboard/index>
