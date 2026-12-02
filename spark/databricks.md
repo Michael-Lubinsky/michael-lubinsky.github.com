@@ -3,6 +3,8 @@
 Book:
 <https://github.com/bartosz25/data-engineering-design-patterns-book>
 
+<https://bricksters.org/tools/databricks-bundle-inspector/>
+
 <https://www.linkedin.com/pulse/navigating-modern-data-platform-landscape-databricks-vs-tony-nguyen-oevic/>
 
 <https://login.databricks.com/>
