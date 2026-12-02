@@ -1,4 +1,5 @@
 ## MCP
+<https://machinelearningmastery.com/building-an-mcp-client-in-python-from-scratch/>
 
  MCP provides a standardized, portable interface for external data/tools (the infrastructure),  
  while Skills offer project-specific, high-level behavioral context (the orchestration).   
