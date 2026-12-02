@@ -9,6 +9,8 @@ Book:
 
 CDC with Databricks <https://www.youtube.com/watch?v=xN4yUAHiMA0>
 
+<https://www.linkedin.com/company/bricksters/home/>
+
 ### Genie one
 
 <https://learn.microsoft.com/en-us/azure/databricks/genie-agents/concepts>
