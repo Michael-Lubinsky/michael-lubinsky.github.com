@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/articles/1098612/>
 
+<https://sebastianraschka.com/llm-architecture-gallery/>
+
 <https://habr.com/ru/articles/1111136/> LLM quality metrics
 
 <https://marigostra.ru/materials/nlp.html>
