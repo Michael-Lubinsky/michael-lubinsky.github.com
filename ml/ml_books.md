@@ -2,6 +2,8 @@
 
 <https://lambda.com/ai-systems-book>
 
+<https://d2l.ai/>
+
 <https://www.manning.com/dashboard/index>
 
 <https://mlsysbook.ai/>  
