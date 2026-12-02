@@ -5,6 +5,8 @@
 
 <https://github.com/Future-Proof-DS/interactive-ai-ml-tools>
 
+<https://github.com/rohitg00/ai-engineering-from-scratch>
+
 <https://github.com/jyotipmahes/ML-Interview-Prep/tree/main>
 
 <https://github.com/amitshekhariitbhu/llm-inference-engineering>
