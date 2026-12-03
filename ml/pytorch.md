@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/articles/1029440/>  NumPy
 
+<https://blog.pgmesa.com/series/rebuilding-pytorch/>
+
 <https://www.youtube.com/watch?v=r1bquDz5GGA>
 
 <https://paulsbrookes.github.io/2026/06/20/the-mechanics-of-pytorch-inference.html>
