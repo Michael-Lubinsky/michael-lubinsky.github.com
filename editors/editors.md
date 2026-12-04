@@ -10,7 +10,7 @@
 
 <https://www.codeedit.app/>
 
-### Flow Control
+### Flow Control <https://flow-control.dev/>
 
 A programmer's text editor written in Zig, available in two versions:
 - flow — terminal-based editor (TUI)
