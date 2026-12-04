@@ -10,6 +10,8 @@
 
 <https://www.codeedit.app/>
 
+<https://mitos.computer/> Helix fork
+
 ### Flow Control <https://flow-control.dev/>
 
 A programmer's text editor written in Zig, available in two versions:
