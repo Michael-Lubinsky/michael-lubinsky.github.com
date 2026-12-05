@@ -1,5 +1,7 @@
 ## Local LLMs
 
+<https://habr.com/ru/companies/speshu_ai/articles/1116074/>
+
 <https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth>
 
 <https://news.ycombinator.com/item?id=50603845>
