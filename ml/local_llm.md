@@ -6,6 +6,8 @@
 
 <https://youtu.be/GKSQYbELDzw>
 
+<https://habr.com/ru/articles/1114918/>
+
 <https://anubhavgoyal10.substack.com/p/what-is-the-best-local-llm-for-mac>
 
 <https://anubhavgoyal10.substack.com/p/10-silent-defaults-that-make-your>
