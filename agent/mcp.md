@@ -1,6 +1,8 @@
 ## MCP
 <https://machinelearningmastery.com/building-an-mcp-client-in-python-from-scratch/>
 
+<https://habr.com/ru/articles/1116046/>
+
  MCP provides a standardized, portable interface for external data/tools (the infrastructure),  
  while Skills offer project-specific, high-level behavioral context (the orchestration).   
  A robust workflow uses MCP to ensure tool reliability and Skills to define when and how to deploy those tools.
