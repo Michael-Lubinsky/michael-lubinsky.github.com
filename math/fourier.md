@@ -1,5 +1,13 @@
+## Fourier 
 
 <https://arxiv.org/abs/2510.18203>
+
+### 3blue1brown videos on Fourier Transforms  
+[1] <https://www.youtube.com/watch?v=spUNpyF58BY> "But what is the Fourier Transform? A visual introduction."
+
+[2] <https://www.youtube.com/watch?v=r6sGWTCMz2k> "But what is a Fourier series? From heat flow to drawing with circles | DE4"
+
+[3] <https://www.youtube.com/watch?v=MBnnXbOM5S4> " The more general uncertainty principle, regarding Fourier transforms"
 
 ## Fourier Series vs. Fourier Transform
 
