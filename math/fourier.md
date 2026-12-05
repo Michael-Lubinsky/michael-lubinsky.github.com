@@ -11,6 +11,16 @@
 
 [3] <https://www.youtube.com/watch?v=MBnnXbOM5S4> " The more general uncertainty principle, regarding Fourier transforms"
 
+### Fourier Transform
+ 
+<https://www.cantorsparadise.com/infinite-secrets-of-the-fourier-transform-b8928e8ce2cb>  
+<https://news.ycombinator.com/item?id=45132810> Fourier Transform  
+
+<https://fasterik.net/blog/where-does-the-fourier-transform-come-from/>
+
+<https://www.youtube.com/watch?v=-j8PzkZ70Lg>  Laplace Transform
+<https://www.jezzamon.com/fourier/> Fourier Transform
+
 ## Fourier Series vs. Fourier Transform
 
 They're two sides of the same coin — the Fourier Transform is essentially the **generalization of the Fourier Series to non-periodic functions**.
@@ -113,12 +123,3 @@ The Unreasonable Effectiveness of the Fourier Transform
 
 <img width="1440" height="1800" alt="image" src="https://github.com/user-attachments/assets/00c9cbe3-90e9-43a1-b040-5bbdbeb19121" />
 
-
-### Furier Transform
- 
-<https://www.cantorsparadise.com/infinite-secrets-of-the-fourier-transform-b8928e8ce2cb>  
-<https://news.ycombinator.com/item?id=45132810> Fourier Transform  
-
-<https://fasterik.net/blog/where-does-the-fourier-transform-come-from/>
-
-<https://www.youtube.com/watch?v=-j8PzkZ70Lg>  Laplace Transform
