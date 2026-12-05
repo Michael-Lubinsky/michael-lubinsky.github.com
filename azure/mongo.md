@@ -1,3 +1,7 @@
+## Mongo
+
+<https://habr.com/ru/companies/k2tech/articles/1114492/>
+
 
 | Concept         | Description                                                  |
 | --------------- | ------------------------------------------------------------ |
@@ -1901,5 +1905,4 @@ logger.info('Scheduler started. Waiting for next hourly run...');
 - **Testing**: Test the change stream script in a staging environment, especially to verify resume token persistence and handling of high change volumes.
 - **Resume Token Storage**: Storing tokens in a JSON file is simple but may not be ideal for distributed systems. Consider storing tokens in MongoDB or another durable store for production.
 - **Change Stream Limitations**: Change streams don’t capture historical data before the script starts. If you need an initial full dump, run the original script once, then switch to change streams.
-
-If you want a hybrid approach (e.g., periodic full dumps plus change streams) or further customization (e.g., filtering specific change types), let me know!
+ 
