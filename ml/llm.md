@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/articles/1098612/>
 
+<https://emil14.github.io/llms-for-the-rest-of-us/>
+
 <https://sebastianraschka.com/llm-architecture-gallery/>
 
 <https://habr.com/ru/articles/1111136/> LLM quality metrics
