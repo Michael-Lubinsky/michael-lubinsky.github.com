@@ -12,7 +12,9 @@
 [3] <https://www.youtube.com/watch?v=MBnnXbOM5S4> " The more general uncertainty principle, regarding Fourier transforms"
 
 ### Fourier Transform
- 
+
+<https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/>
+
 <https://www.cantorsparadise.com/infinite-secrets-of-the-fourier-transform-b8928e8ce2cb>  
 <https://news.ycombinator.com/item?id=45132810> Fourier Transform  
 
