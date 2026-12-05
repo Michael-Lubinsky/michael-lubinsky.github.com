@@ -1,6 +1,6 @@
 ## Fourier 
 
-<https://arxiv.org/abs/2510.18203>
+<https://arxiv.org/abs/2510.18203> A primer on Fourier Series
 
 ### 3blue1brown videos on Fourier Transforms  
 [1] <https://www.youtube.com/watch?v=spUNpyF58BY> "But what is the Fourier Transform? A visual introduction."
