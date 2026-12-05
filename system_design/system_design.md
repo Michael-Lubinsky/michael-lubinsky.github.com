@@ -12,6 +12,9 @@
 
 <https://habr.com/ru/companies/hexlet/articles/1111378/> system design
 
+Domain Driven Development
+<https://habr.com/ru/companies/otus/articles/1113330/> DDD
+
 Caching
 <https://habr.com/ru/companies/psb/articles/1111080/>
 
