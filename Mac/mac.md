@@ -51,6 +51,9 @@ caffeinate -di
 
 https://pastfly.github.io/Selective-Remote/
 
+### Rex terminal
+https://habr.com/ru/articles/1116140/
+
 ## Jupyter
 ```
   ~ % python3 -m venv ~/jupyter-env
