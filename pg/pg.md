@@ -27,7 +27,14 @@ How to Achieve Pruning When Querying by Non-Partitioned Columns
 <https://habr.com/ru/articles/1112922/>
 
 ## GENERATED COLUMNS
-
+```sql
+CREATE TABLE orders (
+    price numeric,
+    quantity integer,
+    total numeric
+        GENERATED ALWAYS AS (price * quantity) VIRTUAL
+);
+```
 <https://habr.com/ru/companies/ppr/articles/1115784/>
 
 ## MERGE and ON CONFLICT
