@@ -191,6 +191,7 @@ Azure Blob Storage
    v
 Snowflake (optimized flat tables)
 ```
+
 | Component                                | Reason to Keep                      |
 | ---------------------------------------- | ----------------------------------- |
 | **Azure Functions** or **Timer Trigger** | Lightweight and cheap orchestration |
