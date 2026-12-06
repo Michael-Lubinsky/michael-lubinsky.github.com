@@ -2,6 +2,8 @@
 
 <https://lambda.com/ai-systems-book>
 
+<https://cs.nyu.edu/~mohri/mlbook/> 
+
  <https://www.di.ens.fr/~fbach/ltfp_book.pdf>
 
 <https://www.manning.com/books/build-a-deepseek-model-from-scratch?continue>
