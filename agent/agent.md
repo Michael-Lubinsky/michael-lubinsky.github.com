@@ -1,5 +1,7 @@
 ## Agents = LLM + Harness
 
+<https://www.manning.com/dashboard>
+
 <https://realpython.com/agentic-loop/>
 
 <https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course>
