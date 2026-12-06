@@ -44,8 +44,10 @@ Think of it as: *“MongoDB in the cloud, production-ready out of the box.”*
 
 In other words, ASP lets you **treat event streams like live collections** and query them in real time with familiar MongoDB syntax.  
 
-## MongoDB change streams have several standard `operationType` values t
-hat indicate what type of operation occurred on the database. Here are the typical values:
+## MongoDB change streams operationType
+There are several standard `operationType` values   
+that indicate what type of operation occurred on the database.   
+Here are the typical values:
 
 ## Core CRUD Operations:
 - **`insert`** - A new document was inserted
@@ -116,7 +118,11 @@ What does your Event Hub message structure look like?
 
 
 
-Azure Event Hubs exposes a **Kafka-compatible endpoint**, so you can run **Kafka Connect** with the **Snowflake Kafka Sink connector** and consume from Event Hubs topics (Event Hubs) as if they were Kafka topics. You deploy Kafka Connect yourself (VM/container/Kubernetes), point the worker at Event Hubs, then add the Snowflake sink. ([Microsoft Learn][1])
+Azure Event Hubs exposes a **Kafka-compatible endpoint**,  
+so you can run **Kafka Connect** with the **Snowflake Kafka Sink connector**   
+and consume from Event Hubs topics (Event Hubs) as if they were Kafka topics.   
+You deploy Kafka Connect yourself (VM/container/Kubernetes), point the worker at Event Hubs,   
+then add the Snowflake sink. ([Microsoft Learn][1])
 
 ---
 Based on the search results, **yes, it is possible to use Snowflake Snowpipe to ingest data from Azure Event Hub**, but there are important nuances to understand:
@@ -280,13 +286,16 @@ If you share your Event Hubs names and desired Snowflake DB/SCHEMA/TABLE names, 
 
 
 
-# Snowflake Sink connector which can read data from MongoDB Atlas and write it to Snowflake.
+### Snowflake Sink connector which can read data from MongoDB Atlas and write it to Snowflake.
  
-This is a multi-step process that involves two separate connectors: a **MongoDB Atlas Source Connector** to read data from MongoDB and send it to a Kafka topic, and a **Snowflake Sink Connector** to read from that Kafka topic and write the data to Snowflake.
+This is a multi-step process that involves two separate connectors:   
+a **MongoDB Atlas Source Connector** to read data from MongoDB and send it to a Kafka topic,   
+and a **Snowflake Sink Connector** to read from that Kafka topic and write the data to Snowflake.
 
 ### Documentation
 
-You need to consult the documentation for both the **MongoDB Kafka Connector** and the **Snowflake Kafka Connector**.
+You need to consult the documentation for both the **MongoDB Kafka Connector**   
+and the **Snowflake Kafka Connector**.
 
   * **MongoDB Kafka Connector:** The official documentation is on the MongoDB website. This documentation covers both the source connector (reading from MongoDB) and the sink connector (writing to MongoDB).
       * **Official Documentation:** [https://www.mongodb.com/docs/kafka-connector/current/](https://www.mongodb.com/docs/kafka-connector/current/)
@@ -296,7 +305,9 @@ You need to consult the documentation for both the **MongoDB Kafka Connector** a
 
 ### Example Configuration
 
-Since this is a two-part process, you'll have two separate connector configuration files. The MongoDB Source Connector will be configured to read from your MongoDB Atlas cluster and write to a Kafka topic. The Snowflake Sink Connector will then be configured to read from that same topic and write to Snowflake.
+Since this is a two-part process, you'll have two separate connector configuration files.   
+The MongoDB Source Connector will be configured to read from your MongoDB Atlas cluster and write to a Kafka topic.   
+The Snowflake Sink Connector will then be configured to read from that same topic and write to Snowflake.
 
 #### MongoDB Atlas Source Connector Configuration
 
