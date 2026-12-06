@@ -1,6 +1,9 @@
 ## Graph  Databases and Visualization
 
-<https://www.amazon.com/dp/1804618039?lv=shuf&channelId=500&plpRedirect=mhFallback>
+Book: Graph Data Modeling in Python: A practical guide to curating, analyzing, and modeling data with graphs
+<https://www.amazon.com/dp/1804618039>
+
+<https://www.cs.mcgill.ca/~wlh/grl_book>
 
 <https://graphframes.io/> Distributed graph processing on top of Apache Spark
 
