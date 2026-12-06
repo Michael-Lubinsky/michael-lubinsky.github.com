@@ -3,6 +3,8 @@
 
 <https://rl-handbook.com/>
 
+<https://rlvrbook.com/>
+
 <https://aatishb.com/myriad/how-brains-learn/>
 
 The abbreviation STAR (or S-A-T-R) translates directly to the core elements of a Markov Decision Process (MDP): [1] 
