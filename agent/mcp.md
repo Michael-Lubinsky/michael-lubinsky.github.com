@@ -3,6 +3,8 @@
 
 <https://habr.com/ru/articles/1116046/>
 
+<https://habr.com/ru/companies/bothub/articles/1116610/>
+
  MCP provides a standardized, portable interface for external data/tools (the infrastructure),  
  while Skills offer project-specific, high-level behavioral context (the orchestration).   
  A robust workflow uses MCP to ensure tool reliability and Skills to define when and how to deploy those tools.
