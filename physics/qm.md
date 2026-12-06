@@ -2,6 +2,9 @@
 
 <https://mgivanov.ru/> Michael Ivanov  
 
+Book: Quantum Mechanics Done Right. James K. Freericks
+https://link.springer.com/book/10.1007/978-3-031-87845-9 
+
 <https://qmmasterclass.org/>
 
 <https://www.youtube.com/watch?v=xEyQwSV3swQ> Matrix Formulation of Quantum Mechanics | Kets & Operators (& Solved Problems)
