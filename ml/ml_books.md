@@ -12,6 +12,8 @@
 
 <https://d2l.ai/>
 
+<https://github.com/fastai/fastbook>
+
 <https://www.manning.com/dashboard/index>
 
 <https://mlsysbook.ai/>  
