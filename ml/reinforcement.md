@@ -4,6 +4,33 @@
 <https://rl-handbook.com/>
 
 <https://rlvrbook.com/>
+```
+Self-supervised learning is generally about learning latent representations of
+the inherent structure of a large dataset without explicit labels.
+You are learning from a static dataset without generating new data.
+RLVR is doing reinforcement learning on verifiable rewards.
+
+Reinforcement learning is a training paradigm where the system learns to maximize the expected return -
+defined as the expectation over the sum of discounted
+ (rewards far ahead in time matter less) future rewards.
+ Verifiable rewards mean that these rewards come from a verifiable source of truth for the task,
+ for example a type checker, a compiler, known-correct static test cases,
+or formal verification systems like Lean.
+Generally, the model will do online RLVR, which means it is generating new trajectories
+(tokens/tool calls in the case of LLMs),
+which are graded by the reward function and in turn update the model.
+
+You can intuitively understand the difference by considering where the signal comes from in each process:
+
+In self-supervised learning, the signal all comes from the data
+(and arguably the choice of algorithm) -
+ in a sense we are uncovering structure that was already present in the data.
+
+In RLVR, the signal primarily comes from the environment via the reward function -
+we are learning how observations and actions relate to success in a given task.
+```
+<https://shwin.co/blog/boosting-small-model-token-efficiency-through-grpo-reinforcement-learning>
+
 
 <https://aatishb.com/myriad/how-brains-learn/>
 
