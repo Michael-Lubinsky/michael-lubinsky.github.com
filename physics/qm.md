@@ -161,3 +161,19 @@ To see how the Lamb shift compares to the structures discussed earlier:
 The Lamb shift sits right between fine and hyperfine structure in magnitude and requires QED to explain, 
 whereas fine and hyperfine structures can be described using relativistic quantum mechanics and nuclear magnetic moments.
 In  1947 Lamb-Retherford experiment measured this shift.
+
+
+### An Interdisciplinary Teaching Design for Quantum Tunneling from One-Dimensional to Multidimensional Systems 
+<https://arxiv.org/abs/2612.05217>
+Truong Tuan Vu, Pham Thi Bich Thao, Vo Khuong Dien, Nguyen Thanh Tien
+```
+This article presents a profession-oriented, interdisciplinary lesson-design study for integrated education in university quantum mechanics.
+The proposed sequence retains the analytical solution of the one-dimensional rectangular barrier and explicitly connects quantum physics, mathematical modeling,
+ Python-based numerical simulation, quantum-circuit representations, and selected semiconductor and quantum-technology contexts.
+Instructor-prepared Qiskit and PennyLane examples support a progression from wave-packet transmission in one dimension to oblique incidence in two dimensions and a separable three-dimensional case.
+The Hamiltonian-to-circuit mapping uses finite grids, diagonal phase operators, quantum Fourier transforms, and symmetric split-operator evolution.
+Reproducible computational examples and suggested student outputs illustrate the intended conceptual connections and the limits of transferring idealized tunneling models to professional applications.
+The proposed lesson design has not yet undergone pedagogical classroom experimentation.
+Its feasibility, instructional duration, and effects on student learning remain to be investigated in future empirical studies.
+Comments: 26 pages, 7 figures
+```
