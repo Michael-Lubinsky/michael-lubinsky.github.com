@@ -15,3 +15,5 @@
 <https://entropicthoughts.com/bayes-rule-odds-form>
 
 <https://habr.com/ru/articles/895332/> Bayes
+
+<https://dataorigami.net/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers/>
