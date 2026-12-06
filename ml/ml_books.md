@@ -6,6 +6,8 @@
 
  <https://www.di.ens.fr/~fbach/ltfp_book.pdf>
 
+ <https://gaussianprocess.org/gpml/> 
+
 <https://www.manning.com/books/build-a-deepseek-model-from-scratch?continue>
 
 <https://d2l.ai/>
