@@ -1,6 +1,8 @@
 ## Reinforcement learning
 <https://habr.com/ru/articles/1075200/>
 
+<https://rltheorybook.github.io/>
+
 <https://rl-handbook.com/>
 
 <https://rlvrbook.com/>
