@@ -1,4 +1,6 @@
-## Mongo
+## MongoDB
+
+<https://www.mongodb.com/docs/>
 
 <https://habr.com/ru/companies/k2tech/articles/1114492/>
 
