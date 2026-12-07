@@ -1,5 +1,7 @@
 ## Databricks
 
+<https://bricksters.org/>
+
 Book:
 <https://github.com/bartosz25/data-engineering-design-patterns-book>
 
