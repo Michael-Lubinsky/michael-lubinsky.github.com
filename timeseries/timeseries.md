@@ -4,6 +4,9 @@
 
 <https://www.plotjuggler.io/>
 
+<https://github.com/rafat/ctsa> ANSI C tine series and ARIMA
+
+
 Time-series forecasting. Starting with the statistical foundations.
 
 <https://machinelearningmastery.com/time-series-forecasting-methods-in-python-cheat-sheet/>
