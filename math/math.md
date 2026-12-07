@@ -8,6 +8,7 @@
 
 <https://www.cis.upenn.edu/~jean/math-deep.pdf>
 
+<https://web.stanford.edu/~boyd/vmls/> Linear Algebra and Vector Calc
 
 <https://www.cis.upenn.edu/~jean/gbooks/home.html> math books
 
