@@ -14,6 +14,8 @@
 
 <http://ciml.info/>
 
+<https://www.cis.upenn.edu/~jean/math-deep.pdf>
+
 <https://github.com/fastai/fastbook>
 
 <https://www.manning.com/dashboard/index>
