@@ -7,6 +7,8 @@
 
 <https://rl-handbook.com/>
 
+<https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning>
+
 <https://rlvrbook.com/>
 ```
 Self-supervised learning is generally about learning latent representations of
