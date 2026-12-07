@@ -1,5 +1,7 @@
 ## Time Series
 
+<https://otexts.com/fpp3>
+
 <https://zerowithdot.com/blog/multi-time-series-data-generator/>
 
 <https://www.plotjuggler.io/>
