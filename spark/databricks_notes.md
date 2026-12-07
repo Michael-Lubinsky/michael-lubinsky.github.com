@@ -1,3 +1,7 @@
+## Databricks Notes
+
+<https://bricksters.org/>
+
 <https://medium.com/@praveenkrishnan_otc/10-databricks-features-that-separate-junior-and-senior-data-engineers-97102775ae29>
 
 ## 10 Databricks Features 
