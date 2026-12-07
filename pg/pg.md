@@ -127,6 +127,11 @@ ON CONFLICT (customer_id) DO NOTHING;
 
 If you do run `MERGE` where sessions can overlap, either make sure only one job writes at a time (for example with an advisory lock) or catch the unique-violation error and retry.
 
+## EXCLUDE USING
+
+<https://habr.com/ru/articles/1117030/>
+
+or use tsrange POSTGRES type
 
 ## Queue in Postgres  SELECT FOR UPDATE SKIP LOCKED
 
