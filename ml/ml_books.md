@@ -1,5 +1,7 @@
 ## ML books
 
+<https://arxiv.org/abs/2310.20360>
+
 <https://lambda.com/ai-systems-book>
 
 <https://cs.nyu.edu/~mohri/mlbook/> 
