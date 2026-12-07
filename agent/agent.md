@@ -4,6 +4,8 @@
 
 <https://realpython.com/agentic-loop/>
 
+<https://hatchery.build/blog/the-bitter-lesson-for-agent-memory>
+
 <https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course>
 
 <https://realpython.com/langgraph-python/>
