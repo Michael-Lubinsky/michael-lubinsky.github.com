@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/companies/bothub/articles/1117006/>
 
+<https://www.kdnuggets.com/build-your-first-mcp-server-in-python-stateless-spec-edition> 
+
 <https://machinelearningmastery.com/building-an-mcp-client-in-python-from-scratch/>
 
 <https://habr.com/ru/articles/1116046/>
