@@ -2,6 +2,8 @@
 
 <https://www.reddit.com/r/databricks/>
 
+<https://bricksters.org/>
+
 <https://dmux.github.io/minilake/>
 
 <https://www.linkedin.com/pulse/navigating-modern-data-platform-landscape-databricks-vs-tony-nguyen-oevic/>
@@ -32,6 +34,8 @@ Databricks Masterclass
 <https://www.youtube.com/playlist?list=PLWAuYt0wgRcJ9tUB9HszUJjzxg4-A4QmV>
 
 <https://dataengineer.wiki/products/>
+
+<https://medium.com/valcon-consulting/enforcing-data-contracts-on-databricks-3802fc873668>
 
 <https://github.com/jrlasak/databricks-code-practice>
 
