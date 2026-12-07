@@ -6,6 +6,9 @@
 
 <https://www.cis.upenn.edu/~jean/gbooks/geomath.html> Huge book
 
+<https://www.cis.upenn.edu/~jean/math-deep.pdf>
+
+
 <https://www.cis.upenn.edu/~jean/gbooks/home.html> math books
 
 <https://www.youtube.com/watch?v=W1p1wpH1ry8> Green Function
