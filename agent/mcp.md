@@ -1,4 +1,7 @@
 ## MCP
+
+<https://habr.com/ru/companies/bothub/articles/1117006/>
+
 <https://machinelearningmastery.com/building-an-mcp-client-in-python-from-scratch/>
 
 <https://habr.com/ru/articles/1116046/>
