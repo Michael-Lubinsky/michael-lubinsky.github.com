@@ -5,6 +5,8 @@
 
 <https://habr.com/ru/companies/alfa/articles/1117288/>
 
+https://habr.com/ru/articles/1117606/
+
 <https://realpython.com/agentic-loop/>
 
 <https://hatchery.build/blog/the-bitter-lesson-for-agent-memory>
