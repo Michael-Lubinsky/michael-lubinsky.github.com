@@ -1,5 +1,6 @@
 ### AWS
  
+<https://www.skool.com/studytechai>
 
 ## Athena
 **Serverless, interactive SQL query engine** for data sitting directly in S3 — no loading, no infrastructure.
