@@ -2,6 +2,8 @@
 
 <https://www.youtube.com/watch?v=soTfFFIQQ8U> Design Software Systems (3 hours)
 
+https://habr.com/ru/articles/1116972/ Event Driven Architecture
+
 <https://www.youtube.com/watch?v=f2xrfP37Q3U> ты готовишься к собеседованиям НЕПРАВИЛЬНО
 
 <https://github.com/liquidslr/system-design-notes>
