@@ -6,6 +6,8 @@
 
 <https://www.linkedin.com/pulse/from-attention-predictions-ffn-output-projection-loss-pooja-gupta-o46tf/>
 
+<https://github.com/Shashwat-19/build-your-own-ai>
+
 <img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/5e1b97e7-d871-491e-a40b-0588be25bf17" />
 
 <https://habr.com/ru/articles/1100314/> Why softmax is loosing gradient
