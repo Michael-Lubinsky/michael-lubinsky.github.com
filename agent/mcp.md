@@ -1,5 +1,7 @@
 ## MCP
 
+<https://habr.com/ru/companies/bothub/articles/1117258/> how to make MCP server
+
 <https://habr.com/ru/companies/bothub/articles/1117006/>
 
 <https://www.kdnuggets.com/build-your-first-mcp-server-in-python-stateless-spec-edition> 
