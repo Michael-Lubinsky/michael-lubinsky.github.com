@@ -15,6 +15,9 @@
 ### Bun - Node.js alternative written in Rust
 <https://habr.com/ru/articles/1072980/>
 
+## TypeScript
+<https://basarat.gitbook.io/typescript>
+
 ## HTML 
 <https://habr.com/ru/companies/ruvds/articles/1045072/>  
 <https://habr.com/ru/companies/ruvds/articles/1080840/> 
