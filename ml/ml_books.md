@@ -6,6 +6,8 @@
 
 <https://cs.nyu.edu/~mohri/mlbook/> 
 
+<https://www.tongzhang-ml.org/lt-book>
+
  <https://www.di.ens.fr/~fbach/ltfp_book.pdf>
 
  <https://gaussianprocess.org/gpml/> 
