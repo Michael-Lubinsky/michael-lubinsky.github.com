@@ -1,6 +1,9 @@
 ## Agents = LLM + Harness
 
-<https://www.manning.com/dashboard>
+
+<https://www.manning.com/dashboard> Manning Books
+
+<https://habr.com/ru/companies/alfa/articles/1117288/>
 
 <https://realpython.com/agentic-loop/>
 
