@@ -6,6 +6,9 @@
 
 <https://habr.com/ru/articles/1039696/>
 
+<https://habr.com/ru/articles/1117194/>
+https://github.com/boracomet/go-anything convert to any language to GO
+
 <https://bhv.ru/product/algoritmy-na-yazyke-go/>
 
 <https://habr.com/ru/companies/lentatech/articles/1049906/>
