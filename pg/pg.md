@@ -13,6 +13,9 @@
 
 <https://habr.com/ru/companies/k2tech/articles/1064474/>
 
+5 types of errors in Postgres SQL
+<https://habr.com/ru/companies/otus/articles/1106840/>
+
 <https://blog.jakesaunders.dev/schemaless-search-in-postgres/> Dynamic Schema Search on Billions of Rows
 
 <https://pgext.cloud/>  PG extenstions catalog
