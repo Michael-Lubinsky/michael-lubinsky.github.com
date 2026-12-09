@@ -1,5 +1,7 @@
 ## LLM 
 
+<https://habr.com/ru/articles/1117688/>
+
 <https://habr.com/ru/articles/1098612/>
 
 <https://emil14.github.io/llms-for-the-rest-of-us/>
