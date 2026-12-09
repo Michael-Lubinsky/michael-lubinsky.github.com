@@ -62,7 +62,17 @@ plus the data services that support them.
 - **Amazon Connect**: AI features for contact centers
 
 ## 5. Ready-made AI services (older, single-purpose)
-**Rekognition** (images and video), **Textract** (documents), **Comprehend** (NLP), **Transcribe** (speech to text), **Polly** (text to speech), **Translate**, **Lex** (chatbots), **Personalize** (recommendations), and **HealthScribe** (clinical notes). Some older services, such as Forecast and Fraud Detector, no longer accept new customers.
+**Rekognition** (images and video),
+**Textract** (documents), 
+**Comprehend** (NLP), 
+**Transcribe** (speech to text), 
+**Polly** (text to speech), 
+**Translate**, 
+**Lex** (chatbots), 
+**Personalize** (recommendations), 
+and **HealthScribe** (clinical notes). 
+
+Some older services, such as Forecast and Fraud Detector, no longer accept new customers.
 
 ## 6. Data for AI
 - **Vector storage**: **S3 Vectors** (cheap, built into S3), OpenSearch, Aurora and RDS (with pgvector), MemoryDB and Neptune Analytics
