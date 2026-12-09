@@ -3,6 +3,8 @@
 
 <https://www.manning.com/dashboard> Manning Books
 
+<https://habr.com/ru/articles/1116592/>
+
 <https://habr.com/ru/companies/alfa/articles/1117288/>
 
 https://habr.com/ru/articles/1117606/
