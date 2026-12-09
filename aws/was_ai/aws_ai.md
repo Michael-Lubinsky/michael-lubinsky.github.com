@@ -3,8 +3,8 @@
 - **Amazon Bedrock** for using foundation models, 
 - **Amazon Bedrock AgentCore** for running AI agents, 
 - **Amazon SageMaker AI** for training and deploying models.
--
-- They sit between AWS’s data and compute infrastructure and its ready-made AI applications.
+
+ They sit between AWS’s data and compute infrastructure and its ready-made AI applications.
 - [AWS generative AI decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html)
 
 | Layer | AWS services | What you use them for |
@@ -62,15 +62,15 @@ plus the data services that support them.
 - **Amazon Connect**: AI features for contact centers
 
 ## 5. Ready-made AI services (older, single-purpose)
-**Rekognition** (images and video),
-**Textract** (documents), 
-**Comprehend** (NLP), 
-**Transcribe** (speech to text), 
-**Polly** (text to speech), 
-**Translate**, 
-**Lex** (chatbots), 
-**Personalize** (recommendations), 
-and **HealthScribe** (clinical notes). 
+- **Rekognition** (images and video),
+- **Textract** (documents), 
+- **Comprehend** (NLP), 
+- **Transcribe** (speech to text), 
+- **Polly** (text to speech), 
+- **Translate**, 
+- **Lex** (chatbots), 
+- **Personalize** (recommendations), 
+- **HealthScribe** (clinical notes). 
 
 Some older services, such as Forecast and Fraud Detector, no longer accept new customers.
 
