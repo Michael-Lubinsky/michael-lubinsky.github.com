@@ -2,6 +2,8 @@
 
 <https://superset.apache.org/>
 
+<https://habr.com/ru/articles/1117780/>
+
 <https://habr.com/ru/articles/1079018/>
 
 <https://habr.com/ru/articles/1010132/>
