@@ -1,6 +1,22 @@
 {% raw %}
 
 ## BigQuery
+https://www.reddit.com/r/bigquery/
+
+https://medium.com/towards-data-engineering/the-bigquery-join-problem-nobody-notices-until-the-data-gets-big-580b82e2e777
+
+https://medium.com/@sendoamoronta/bigquery-slot-contention-is-an-architecture-problem-not-a-query-problem-237685a22366?sharedUserId=sendoamoronta
+
+https://github.com/muchai322/BigQuery-Performance-Cost-Optimization-Security-Reliability
+
+https://www.reddit.com/r/bigquery/comments/1w5iao4/august_2026_bigquery_feature_summary/
+
+BigQuery Release Roundup: November 2026
+https://www.reddit.com/r/bigquery/comments/1yc1g5f/bigquery_release_roundup_november_2026/
+
+
+https://www.reddit.com/r/bigquery/comments/1ya3f3t/free_bigquery_lessons_on_an_inbrowser_bigquery/
+
 
 Free SandBox <https://docs.cloud.google.com/bigquery/docs/sandbox>
 
