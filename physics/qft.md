@@ -38,6 +38,8 @@ https://habr.com/ru/companies/ddosguard/articles/942712/
 ###  Naumov
 <https://www.youtube.com/@dmitrynaumov6099>
 
+https://neutrinohit.github.io/en/education.html 
+
 <https://neutrinohit.github.io/en/materials.html>
 
 <https://www.rospexpublishing.com/books/qft-bundle.html> 
