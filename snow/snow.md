@@ -29,9 +29,10 @@ FROM customer;
 ```
 
 ## Accessing S3 files
- Snowflake normally **does not treat a CSV file on S3 as a regular external table directly** in quite the same way you may expect from Spark. You typically create a **stage + file format**, then either query/load the files. Snowflake external tables are another option.
+ Snowflake normally **does not treat a CSV file on S3 as a regular external table directly** in quite the same way you may expect from Spark.  
+ You typically create a **stage + file format**, then either query/load the files. Snowflake external tables are another option.
 
-aws_integration is a Snowflake object for example:
+**aws_integration** is a Snowflake object for example:
 ```sql
 CREATE STORAGE INTEGRATION aws_integration
     TYPE = EXTERNAL_STAGE
@@ -163,9 +164,14 @@ So for interview purposes, remember the distinction:
 | Data physically copied | No                       | Yes                        |
 | Typical purpose        | Query external lake data | Analytics/warehouse tables |
 
-One terminology point: in Snowflake interviews, I would usually say **“Snowflake table” or “regular/internal table”** rather than “managed table.” “Managed table” is terminology you'll hear more often in Databricks/Spark.
+One terminology point:   
+in Snowflake interviews,   
+I would usually say **“Snowflake table” or “regular/internal table”**   
+rather than “managed table”.   
+“Managed table” is terminology you'll hear more often in Databricks/Spark.
 
-In Snowflake, `@` means **“stage”**. It tells Snowflake that the object/path refers to staged files rather than a table.
+In Snowflake, `@` means **“stage”**.   
+It tells Snowflake that the object/path refers to staged files rather than a table.
 
 For example:
 
