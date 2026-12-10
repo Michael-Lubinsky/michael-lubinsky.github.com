@@ -1,4 +1,10 @@
 ## Ontology
+OpenMetadata
+
+https://habr.com/ru/companies/flowwow/articles/1118478/
+
+Начали делать Text2SQL, закончили ИИ-агентом-аналитиком
+https://habr.com/ru/companies/alfa/articles/1117868/
 
 https://habr.com/ru/companies/airi/articles/1114002/
 
