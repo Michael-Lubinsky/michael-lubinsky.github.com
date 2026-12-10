@@ -9,6 +9,7 @@ https://medium.com/@sendoamoronta/bigquery-slot-contention-is-an-architecture-pr
 
 https://github.com/muchai322/BigQuery-Performance-Cost-Optimization-Security-Reliability
 
+BigQuery Release Roundup: Aug 2026
 https://www.reddit.com/r/bigquery/comments/1w5iao4/august_2026_bigquery_feature_summary/
 
 BigQuery Release Roundup: November 2026
