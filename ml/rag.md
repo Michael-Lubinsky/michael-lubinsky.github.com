@@ -15,6 +15,10 @@ https://habr.com/ru/articles/1110658/ локальный RAG на 72 000 чан�
 <https://habr.com/ru/companies/raft/articles/1109666/> BM25 и RAG
 
 
+<https://habr.com/ru/companies/itglobalcom/articles/1114482/>
+
+<https://habr.com/ru/companies/itglobalcom/articles/1118346/>
+
 <https://habr.com/ru/companies/selectel/articles/1106740/>
 
 https://habr.com/ru/companies/otus/articles/1106704/
