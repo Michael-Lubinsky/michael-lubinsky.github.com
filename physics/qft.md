@@ -38,6 +38,8 @@ https://habr.com/ru/companies/ddosguard/articles/942712/
 ###  Naumov
 <https://www.youtube.com/@dmitrynaumov6099>
 
+<https://neutrinohit.github.io/en/materials.html>
+
 <https://www.rospexpublishing.com/books/qft-bundle.html> 
 
 <https://shop.rcd.ru/catalog/fizika/20099/> Naumov 2 volumes
