@@ -526,27 +526,20 @@ Snowflake has many `CREATE` commands:
 
 ```sql
 CREATE DATABASE analytics;
-
 CREATE SCHEMA analytics.gold;
-
 CREATE TABLE customer (...);
-
 CREATE VIEW customer_view AS
 SELECT ...;
 
 CREATE MATERIALIZED VIEW ...;
-
 CREATE STAGE my_stage ...;
-
 CREATE FILE FORMAT my_csv_format ...;
 
 CREATE WAREHOUSE etl_wh ...;
 
-CREATE STREAM customer_stream
-ON TABLE customer;
+CREATE STREAM customer_stream ON TABLE customer;
 
 CREATE TASK load_customer ...;
-
 CREATE PIPE customer_pipe ...;
 ```
 
@@ -572,23 +565,14 @@ WAREHOUSE = compute
 
 ```sql
 SHOW DATABASES;
-
 SHOW SCHEMAS;
-
 SHOW TABLES;
-
 SHOW VIEWS;
-
 SHOW WAREHOUSES;
-
 SHOW STAGES;
-
 SHOW FILE FORMATS;
-
 SHOW STREAMS;
-
 SHOW TASKS;
-
 SHOW PIPES;
 ```
 
@@ -616,13 +600,9 @@ Also:
 
 ```sql
 DESC WAREHOUSE etl_wh;
-
 DESC STAGE my_stage;
-
 DESC FILE FORMAT my_csv_format;
 ```
-
-A common interview comparison:
 
 ```text
 SHOW TABLES
@@ -674,11 +654,8 @@ You will frequently see:
 
 ```sql
 USE DATABASE analytics;
-
 USE SCHEMA gold;
-
 USE WAREHOUSE etl_wh;
-
 USE ROLE data_engineer;
 ```
 
@@ -1484,6 +1461,7 @@ Open the "Query Profile" tab.
 Review stages: SCANS → JOINS → AGGREGATES → SORTS → RESULT
 
 🔍 Look for:
+
 | Symbol         | Meaning                                  |
 | -------------- | ---------------------------------------- |
 | 🧱 Table Scan  | May indicate a full scan (optimize this) |
