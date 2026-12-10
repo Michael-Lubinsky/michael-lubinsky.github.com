@@ -102,17 +102,7 @@ https://habr.com/ru/companies/otus/articles/1090656/
 ML interview
 <https://www.youtube.com/@mark_mirgaleev_mentori>
 
-## Text to SQL
 
-<https://habr.com/ru/companies/otus/articles/1088874/>
-
-<https://habr.com/ru/companies/yoomoney/articles/1095462/>
-
-<https://medium.com/@daudzai656/building-a-text-to-sql-transformer-from-scratch-737f5d3873fb>
-
-<https://cacm.acm.org/blogcacm/if-you-think-you-can-do-real-world-text-to-sql/>
-
-<https://arxiv.org/abs/2608.16663> Test to SQL
 
 <https://arxiv.org/abs/2607.11938> Math of ML
 
