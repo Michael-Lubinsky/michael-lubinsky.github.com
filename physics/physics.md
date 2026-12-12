@@ -2,6 +2,8 @@
 
 <https://physin.org/>
 
+<https://phys.libretexts.org/Bookshelves>
+
 <https://curtjaimungal.substack.com/>
 
 <https://www.youtube.com/@acephysics123/courses>
