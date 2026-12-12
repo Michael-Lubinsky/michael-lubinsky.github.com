@@ -1,7 +1,11 @@
 ## Agents = LLM + Harness
 
 
-<https://www.manning.com/dashboard> Manning Books
+<https://www.manning.com/dashboard> I bough many Manning Books about Agents
+
+<https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses>
+Translation:
+<https://habr.com/ru/articles/1119184/>
 
 <https://habr.com/ru/articles/1116592/>
 
