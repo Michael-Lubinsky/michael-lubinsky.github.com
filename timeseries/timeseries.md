@@ -2,6 +2,8 @@
 
 <https://otexts.com/fpp3>
 
+<https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Time_Series_Analysis_for_Data_Scientists_(Forgy)>
+
 <https://zerowithdot.com/blog/multi-time-series-data-generator/>
 
 <https://www.plotjuggler.io/>
