@@ -4,7 +4,9 @@ Agent = LLM + Harness
 
 <https://habr.com/ru/companies/speshu_ai/articles/1114144/>
 
-<https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses>
+<https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses>  
+Translation:
+<https://habr.com/ru/articles/1119184/>
 
 <https://github.com/walkinglabs/learn-harness-engineering>
 
