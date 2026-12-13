@@ -2,6 +2,8 @@
 
 <https://arxiv.org/abs/2206.13446> Pen and Paper Exercises in ML
 
+<https://lambda.com/ai-systems-book>
+
 <https://arxiv.org/abs/2310.20360>
 
 <https://lambda.com/ai-systems-book>
