@@ -16,6 +16,8 @@
 
 <https://sheyk.in/>
 
+<https://habr.com/ru/articles/1119522/> Излучение черного тела и производство энтропии
+
 Physics of Life
 <https://habr.com/ru/articles/1108746/>
 <https://blog.rudnyi.site/ru/2026/06/on-the-statistical-mechanics-of-life.html>
