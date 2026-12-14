@@ -4,6 +4,8 @@
 
 <https://lambda.com/ai-systems-book>
 
+<https://dataminingbook.info/book_html/>
+
 <https://github.com/merlihson/scientific-resources/tree/main/learning-materials/machine%20learning>
 
 <https://github.com/merlihson/scientific-resources/blob/main/learning-materials>
