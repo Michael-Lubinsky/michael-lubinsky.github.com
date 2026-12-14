@@ -128,3 +128,5 @@ The Unreasonable Effectiveness of the Fourier Transform
 
 <img width="1440" height="1800" alt="image" src="https://github.com/user-attachments/assets/00c9cbe3-90e9-43a1-b040-5bbdbeb19121" />
 
+
+<img width="363" height="500" alt="image" src="https://github.com/user-attachments/assets/adaef68e-6aa7-4a54-813b-661c1727550d" />
