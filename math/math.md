@@ -6,6 +6,8 @@
 
 <https://www.cis.upenn.edu/~jean/gbooks/geomath.html> Huge book
 
+<https://github.com/merlihson/scientific-resources/tree/main/learning-materials/math>
+
 <https://www.cis.upenn.edu/~jean/math-deep.pdf>
 
 <https://web.stanford.edu/~boyd/vmls/> Linear Algebra and Vector Calc
