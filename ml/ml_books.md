@@ -4,6 +4,8 @@
 
 <https://arxiv.org/abs/1805.05052> ML basics
 
+<https://huyenchip.com/ml-interviews-book>
+
 <https://lambda.com/ai-systems-book>
 
 <https://dataminingbook.info/book_html/>
