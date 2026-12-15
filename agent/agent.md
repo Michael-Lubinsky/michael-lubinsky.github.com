@@ -135,11 +135,51 @@ Agent coding in Databricks
 
 <https://en.wikipedia.org/wiki/Simplified_Technical_English> ask LLM use ASD-STE100 Simplified Technical English (STE) to save tokens
 
-How to Enable Concise ModeType:
+### How to Enable Concise ModeType:
 
 /config inside Claude Code, navigate to output style, and select Concise.  
 Alternatively, add "outputStyle": "Concise" directly to your settings.json file.
 
+
+1. Chain-of-Thought Prompting
+→ Step-by-step reasoning, the foundation every agent builds on
+→ https://lnkd.in/etQ_7JNG
+
+2. ReAct
+→ Reason-then-act loop that powers most agent frameworks today
+→ https://lnkd.in/eqvFNsjT
+
+3. Toolformer
+→ LLMs to call APIs on their own & kicks off the tool-use era
+→ https://lnkd.in/efT3TEnx
+
+4. Generative Agents
+→ Simulates 25 agents living in a town & shows emergent social behavior
+→ https://lnkd.in/eX53uz7T
+
+5. Reflexion
+→ Makes agents learn from verbal self-feedback instead of weight updates
+→ https://lnkd.in/eF8MW7-g
+
+6. Tree of Thoughts
+→ LLMs explore & backtrack across reasoning paths like a search tree
+→ https://lnkd.in/eid5YyPx
+
+7. HuggingGPT
+→ Turns an LLM into a controller that picks & runs other AI models
+→ https://lnkd.in/eiiJvHCN
+
+8. Voyager
+→ Lifelong-learning agent that explores Minecraft & writes its own skill library
+→ https://lnkd.in/e2ibDHTb
+
+9. AutoGen
+→ Multi-agent conversation framework behind Microsoft's AutoGen library
+→ https://lnkd.in/e_CPCAj4
+
+10. A Survey on LLM-Based Autonomous Agents
+→ Maps the entire field into construction, application & evaluation
+→ https://lnkd.in/e48npwRB
 
 ## Agents Management
 <https://agentmgmt.dev/>. 
