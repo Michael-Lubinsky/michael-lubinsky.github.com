@@ -2,6 +2,8 @@
 
 <https://arxiv.org/abs/2206.13446> Pen and Paper Exercises in ML
 
+<https://arxiv.org/abs/1805.05052> ML basics
+
 <https://lambda.com/ai-systems-book>
 
 <https://dataminingbook.info/book_html/>
