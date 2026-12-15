@@ -4,6 +4,8 @@
 
 <https://bricksters.org/>
 
+<https://www.oreilly.com/library/view/databricks-certified-data/9781098166823/>
+
 <https://dmux.github.io/minilake/>
 
 <https://www.linkedin.com/pulse/navigating-modern-data-platform-landscape-databricks-vs-tony-nguyen-oevic/>
