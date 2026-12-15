@@ -4,6 +4,8 @@
 
 <https://habr.com/ru/companies/bothub/articles/1117006/>
 
+<https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro>
+
 <https://www.kdnuggets.com/build-your-first-mcp-server-in-python-stateless-spec-edition> 
 
 <https://machinelearningmastery.com/building-an-mcp-client-in-python-from-scratch/>
