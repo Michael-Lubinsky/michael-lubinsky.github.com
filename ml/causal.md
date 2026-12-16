@@ -1,7 +1,9 @@
 ### Causality
 <img width="712" height="929" alt="image" src="https://github.com/user-attachments/assets/dcd32a8c-9622-4242-bc89-c63d3ac13f36" />
 
-<https://arxiv.org/abs/2511.21516>
+<https://arxiv.org/abs/2403.02467> Applied Causal Inference Powered by ML and AI
+
+<https://arxiv.org/abs/2511.21516> Causal Inference: A Tale of Three Frameworks
 
 <https://plato.stanford.edu/entries/causation-counterfactual/>
 
