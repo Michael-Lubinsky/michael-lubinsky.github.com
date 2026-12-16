@@ -17,6 +17,8 @@ data lakes, and AI workloads without requiring you to manage servers.
 
 <img width="574" height="409" alt="image" src="https://github.com/user-attachments/assets/e534a08e-4326-4ce7-9ae4-59325c6cfcf2" />
 
+<img width="155" height="97" alt="image" src="https://github.com/user-attachments/assets/57c024f0-6cd9-4b01-affb-4bcece2bb874" />
+
 ## ETL Job and Transformation
 
 <img width="379" height="428" alt="image" src="https://github.com/user-attachments/assets/97816db3-d665-435c-a259-75936f812301" />
