@@ -11,6 +11,9 @@ data lakes, and AI workloads without requiring you to manage servers.
 
 <https://atlan.com/know/aws-glue-data-catalog-limitations/>
 
+
+<img width="307" height="300" alt="image" src="https://github.com/user-attachments/assets/46676644-dfaa-4d54-b4f5-ab4106b4fb58" />
+
 <https://www.youtube.com/watch?v=k7sfv_JO-qE>  
 <https://en.wikipedia.org/wiki/AWS_Glue>
 
