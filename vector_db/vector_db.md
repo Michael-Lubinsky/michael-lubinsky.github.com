@@ -154,8 +154,11 @@ Let’s look into how one would interact with a Vector Database:
 Some popular Vector Databases: Qdrant, Pinecone, Weviate, Milvus, Faiss, Vespa.
 
 ### Vector embedding and databases
+Hierarchical Navigable Small World - HNSW
 
- https://arxiv.org/abs/2401.09350
+ <https://arxiv.org/abs/2401.09350> Foundations of Vector Retrieval
+
+<https://arxiv.org/abs/1603.09320> Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs
 
 https://news.ycombinator.com/item?id=47000535 
 
