@@ -2,55 +2,85 @@
 ## AWS Glue is a serverless data integration and ETL (extract, transform, load) service 
 
 <https://aws.amazon.com/glue/>
-<https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>
-
+<https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>  
+<https://www.youtube.com/watch?v=Pigx0gReuT4>
+ 
 from Amazon Web Services that discovers, prepares, and combines data for analytics, warehouses, 
 data lakes, and AI workloads without requiring you to manage servers. 
-See the AWS Glue official page for connectors, worker options, and documentation. 
 
-[1] (https://aws.amazon.com/glue/), 
-[2] (https://www.youtube.com/watch?v=k7sfv_JO-qE), 
-[3] (https://en.wikipedia.org/wiki/AWS_Glue)
+<https://atlan.com/know/aws-glue-data-catalog-limitations/>
+
+<https://www.youtube.com/watch?v=k7sfv_JO-qE>  
+<https://en.wikipedia.org/wiki/AWS_Glue>
 
 
 How It Works
 
 • Crawlers & Data Catalog: Crawlers scan sources (such as Amazon S3 and databases) to infer schemas and store metadata in a centralized catalog that services like Amazon Athena, EMR, and Redshift can query. 
-[1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/).  
-[2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83) 
-[3] (https://www.youtube.com/shorts/4I7b5fa5iLk)  
-[4] (https://en.wikipedia.org/wiki/AWS_Glue) 
+
+[1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/).   
+[2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83)  
+[3] (https://www.youtube.com/shorts/4I7b5fa5iLk)   
+[4] (https://en.wikipedia.org/wiki/AWS_Glue)  
 
 • Jobs & Engines: ETL jobs run transformations using Spark, SQL, Python, or visual pipelines in AWS Glue Studio, with options for event-driven triggers (for example, reacting to new S3 files) and workflows. 
-[1] (https://www.youtube.com/watch?v=EIMf_xiZN18), 
-[2] (https://www.youtube.com/watch?v=pl4MWkk5opM), 
-[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), 
-[4] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83), 
+
+[1] (https://www.youtube.com/watch?v=EIMf_xiZN18),  
+[2] (https://www.youtube.com/watch?v=pl4MWkk5opM),  
+[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/),  
+[4] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83),  
 [5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
 
-• Observability & Governance: Built-in lineage tracking and Lake Formation integration support fine-grained access controls and auditability.
-[1] (https://aws.amazon.com/glue/),
-[2] (https://www.youtube.com/watch?v=k7sfv_JO-qE), 
-[3] (https://www.youtube.com/watch?v=EIMf_xiZN18)
+• Observability & Governance:   
+Built-in lineage tracking and Lake Formation integration support fine-grained access controls and auditability.
+[1] (https://aws.amazon.com/glue/),  
+[2] (https://www.youtube.com/watch?v=k7sfv_JO-qE),  
+[3] (https://www.youtube.com/watch?v=EIMf_xiZN18)  
 
 Key Benefits
 
-• Zero cluster management: Provisioning, scaling, and patching are handled automatically. [1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83)
-• Broad connectivity: Connects across S3, RDS, Aurora, Redshift, VPC databases, and SaaS/external sources. [1] (https://aws.amazon.com/glue/), [2] (https://www.youtube.com/watch?v=k7sfv_JO-qE), [3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [4] (https://www.youtube.com/watch?v=EIMf_xiZN18)
-• Productivity & cost levers: Supports visual authoring, job bookmarks (to avoid reprocessing), and Graviton-based workers (advertised at up to 34% lower cost). [1] (https://aws.amazon.com/glue/), [2] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [3] (https://www.youtube.com/shorts/4I7b5fa5iLk)
+• Zero cluster management: Provisioning, scaling, and patching are handled automatically.
+[1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/),  
+[2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83). 
+
+• Broad connectivity: Connects across S3, RDS, Aurora, Redshift, VPC databases, and SaaS/external sources. 
+[1] (https://aws.amazon.com/glue/),  
+[2] (https://www.youtube.com/watch?v=k7sfv_JO-qE),   
+[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/),   
+[4] (https://www.youtube.com/watch?v=EIMf_xiZN18)
+
+• Productivity & cost levers: Supports visual authoring, job bookmarks (to avoid reprocessing), and Graviton-based workers (advertised at up to 34% lower cost). 
+[1] (https://aws.amazon.com/glue/),   
+[2] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/),  
+[3] (https://www.youtube.com/shorts/4I7b5fa5iLk)
 
 Common Use Cases
 
-• Building data lakes and lakehouses on S3 with schema discovery. [1] (https://www.youtube.com/shorts/NvLTfOG5OJM), [2] (https://aws.amazon.com/glue/), [3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/)
-• Event-driven ingestion and cleansing pipelines feeding Redshift or Athena. [1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [2] (https://www.youtube.com/shorts/4I7b5fa5iLk), [3] (https://www.youtube.com/shorts/NvLTfOG5OJM)
-• Preparing datasets and cataloging assets for ML/AI workflows (including SageMaker integrations). [1] (https://www.youtube.com/watch?v=ZvJSaioPYyo&t=5), [2] (https://aws.amazon.com/glue/), [3] (https://www.youtube.com/watch?v=pl4MWkk5opM)
+• Building data lakes and lakehouses on S3 with schema discovery. 
+[1] (https://www.youtube.com/shorts/NvLTfOG5OJM), 
+[2] (https://aws.amazon.com/glue/), 
+[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/)
+
+• Event-driven ingestion and cleansing pipelines feeding Redshift or Athena. 
+[1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), 
+[2] (https://www.youtube.com/shorts/4I7b5fa5iLk), 
+[3] (https://www.youtube.com/shorts/NvLTfOG5OJM)
+
+• Preparing datasets and cataloging assets for ML/AI workflows (including SageMaker integrations). 
+[1] (https://www.youtube.com/watch?v=ZvJSaioPYyo&t=5), 
+[2] (https://aws.amazon.com/glue/), 
+[3] (https://www.youtube.com/watch?v=pl4MWkk5opM)
 
 Pricing & Limitations to Watch
 
-• Pricing: Pay-as-you-go compute billing (with a 1-minute minimum on jobs) tied to worker/DPU usage rather than idle clusters; storage/catalog and add-ons have separate considerations.
-• Limitations & lifecycle: Cold starts/tuning can still matter for latency-sensitive workloads, and older runtimes are retired over time (for example, Glue 0.9, 1.0, and 2.0 reached end of life on April 1, 2026, requiring migration to supported versions). For a walkthrough of setup and comparisons against EMR or Batch, see the GeeksforGeeks AWS Glue ETL guide. [1] (https://repost.aws/articles/ARjELjm9_jRxejMb1havX8xg/breaking-changes-checklist-migrating-aws-glue-jobs-to-version-5-0-5-1), [2] (https://en.wikipedia.org/wiki/AWS_Glue), [3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [4] (https://www.youtube.com/watch?v=EIMf_xiZN18), [5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
-Sponsored
-You might consider these options:
-Amazon.com
-Automate Data Pipelines - Matillion Data & ETL for AWS
-Matillion Data Productivity Cloud Accelerates Your Data Work with Transparent Pricing.
+• Pricing:   
+Pay-as-you-go compute billing (with a 1-minute minimum on jobs) tied to worker/DPU usage rather than idle clusters; storage/catalog and add-ons have separate considerations.
+• Limitations & lifecycle:   
+Cold starts/tuning can still matter for latency-sensitive workloads, and older runtimes are retired over time (for example, Glue 0.9, 1.0, and 2.0 reached end of life on April 1, 2026, requiring migration to supported versions). 
+For a walkthrough of setup and comparisons against EMR or Batch, see the GeeksforGeeks AWS Glue ETL guide. 
+[1] (https://repost.aws/articles/ARjELjm9_jRxejMb1havX8xg/breaking-changes-checklist-migrating-aws-glue-jobs-to-version-5-0-5-1),   
+[2] (https://en.wikipedia.org/wiki/AWS_Glue),   
+[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/),   
+[4] (https://www.youtube.com/watch?v=EIMf_xiZN18), 
+[5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
+ 
