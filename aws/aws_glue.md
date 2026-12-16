@@ -4,9 +4,9 @@
 <https://aws.amazon.com/glue/>. 
 <https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>   
 
-<https://www.youtube.com/watch?v=Pigx0gReuT4>    
+<https://www.youtube.com/watch?v=Pigx0gReuT4>   AWS Glue Full Course For Beginners (2026). 4 hours 
   
-<https://www.youtube.com/watch?v=ZvJSaioPYyo> WS Glue Tutorial for Beginners [NEW 2024 - FULL COURSE]
+<https://www.youtube.com/watch?v=ZvJSaioPYyo> AWS Glue Tutorial for Beginners [2024] 50 min
  
 from Amazon Web Services that discovers, prepares, and combines data for analytics, warehouses, 
 data lakes, and AI workloads without requiring you to manage servers. 
