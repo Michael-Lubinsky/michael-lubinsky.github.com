@@ -40,8 +40,7 @@ CREATE TABLE orders (
 ```
 <https://habr.com/ru/companies/ppr/articles/1115784/>
 
-## MERGE and ON CONFLICT
-
+## MERGE 
  `MERGE` has been in PostgreSQL since **version 15** (2022), and version 17 extended it.
 
 ```sql
@@ -63,7 +62,10 @@ WHEN NOT MATCHED THEN
 - `MERGE` on updatable views.
 
 ### ON CONFLICT
-`EXCLUDED` is a special table name that stands for **the row you tried to insert**, the one rejected because of the conflict. Here, `EXCLUDED.name` is `'Alice'` and `EXCLUDED.customer_id` is `101`.
+`EXCLUDED` is a special table name that stands for **the row you tried to insert**, 
+the one rejected because of the conflict. 
+Here, `EXCLUDED.name` is `'Alice'` and `EXCLUDED.customer_id` is `101`.
+
 
 Inside `DO UPDATE` you can refer to two rows:
 
@@ -107,6 +109,24 @@ WHERE customers.name IS DISTINCT FROM EXCLUDED.name;
 ON CONFLICT (customer_id) DO NOTHING;
 ```
 
+```sql
+WITH latest AS (
+  SELECT *,
+     	ROW_NUMBER() OVER (
+       	PARTITION BY order_id ORDER BY updated_at DESC
+ 	 	) AS rn
+  FROM stg.orders
+)
+INSERT INTO dwh.orders AS t (order_id, status, amount, updated_at)
+SELECT order_id, status, amount, updated_at
+FROM latest
+WHERE rn = 1
+ON CONFLICT (order_id) DO UPDATE
+SET status  	= EXCLUDED.status,
+       	amount = EXCLUDED.amount,
+       	updated_at = EXCLUDED.updated_at
+WHERE EXCLUDED.updated_at > t.updated_at;
+```
 **Things to know:**
 
 - The conflict target (`customer_id`) needs a **unique index or constraint** on it. Without one, Postgres raises an error.
