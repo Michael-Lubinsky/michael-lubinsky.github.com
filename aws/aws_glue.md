@@ -1,9 +1,10 @@
 
 ## AWS Glue is a serverless data integration and ETL (extract, transform, load) service 
 
-<https://aws.amazon.com/glue/>
-<https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>  
-<https://www.youtube.com/watch?v=Pigx0gReuT4>
+<https://aws.amazon.com/glue/>. 
+<https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>    
+<https://www.youtube.com/watch?v=Pigx0gReuT4>    
+<https://www.youtube.com/watch?v=ZvJSaioPYyo&pp=ugUHEgVlbi1HQg%3D%3D>
  
 from Amazon Web Services that discovers, prepares, and combines data for analytics, warehouses, 
 data lakes, and AI workloads without requiring you to manage servers. 
