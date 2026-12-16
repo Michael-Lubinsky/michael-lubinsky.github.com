@@ -85,7 +85,6 @@ So `SET name = EXCLUDED.name` means "overwrite the existing name with the new on
 **Useful patterns ON CONFLICT :**
 
 ```sql
-
 INSERT INTO customers (customer_id, name)
 VALUES (101, 'Alice')
 ON CONFLICT (customer_id)
