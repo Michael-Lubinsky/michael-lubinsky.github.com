@@ -2,6 +2,19 @@
  
 <https://www.skool.com/studytechai>
 
+```
+ В декабре 2024 года AWS выпустил S3 Tables — бакеты, 
+ где само хранилище ведет Iceberg-таблицы и обслуживает их. 
+ Через год таблиц там было уже больше 400 000. 
+ Рядом появился S3 Vectors — векторный индекс прямо внутри хранилища: 
+ до 2 млрд векторов в одном индексе и до 20 трлн в бакете. 
+ По заявлению AWS, это до 90% дешевле специализированных решений на основе СУБД вроде Qdrant или Milvus. 
+ Бакет перестает быть просто контейнером для файлов — у него появляются типы: 
+ объект, таблица, вектор.
+ 
+S3 становится доступен даже из традиционных реляционных баз данных:
+расширение pg_duckdb встраивает аналитический движок DuckDB в PostgreSQL и позволяет выполнять SQL-запросы непосредственно к Parquet-файлам в S3, а также работать с Iceberg и Delta Lake.
+```
 ## Athena
 **Serverless, interactive SQL query engine** for data sitting directly in S3 — no loading, no infrastructure.
 - Runs on Presto/Trino under the hood; queries data in-place using schemas registered in the **Glue Data Catalog**.
