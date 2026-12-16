@@ -13,6 +13,9 @@ data lakes, and AI workloads without requiring you to manage servers.
 
 <https://atlan.com/know/aws-glue-data-catalog-limitations/>
 
+<img width="267" height="859" alt="image" src="https://github.com/user-attachments/assets/85def0f4-0347-4f4a-b59d-3e6a1cc02c2e" />
+
+
 ## Athena
 <img width="307" height="300" alt="image" src="https://github.com/user-attachments/assets/46676644-dfaa-4d54-b4f5-ab4106b4fb58" />
 
