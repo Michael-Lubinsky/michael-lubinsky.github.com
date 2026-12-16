@@ -13,7 +13,9 @@
  объект, таблица, вектор.
  
 S3 становится доступен даже из традиционных реляционных баз данных:
-расширение pg_duckdb встраивает аналитический движок DuckDB в PostgreSQL и позволяет выполнять SQL-запросы непосредственно к Parquet-файлам в S3, а также работать с Iceberg и Delta Lake.
+расширение pg_duckdb встраивает аналитический движок DuckDB в PostgreSQL
+и позволяет выполнять SQL-запросы непосредственно к Parquet-файлам в S3,
+а также работать с Iceberg и Delta Lake.
 ```
 ## Athena
 **Serverless, interactive SQL query engine** for data sitting directly in S3 — no loading, no infrastructure.
