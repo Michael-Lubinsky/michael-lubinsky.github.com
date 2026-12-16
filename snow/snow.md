@@ -154,7 +154,7 @@ FROM @my_s3_stage
 FILE_FORMAT = my_csv_format;
 ```
 
-So for interview purposes, remember the distinction:
+Remember the distinction:
 
 |                        | External table           | Regular Snowflake table    |
 | ---------------------- | ------------------------ | -------------------------- |
@@ -374,9 +374,7 @@ So remember:
 
 @~            current user's stage
 ```
-
-These three forms are good Snowflake interview material.
-
+ 
 ---
 
 ### 7. Unload table data to a stage
@@ -413,7 +411,7 @@ COPY INTO customer
 FROM @my_s3_stage;
 ```
 
-A useful interview trick is remembering that `COPY INTO` can work in **both directions**:
+Remember  that `COPY INTO` can work in **both directions**:
 
 ```text
 COPY INTO table
@@ -458,16 +456,13 @@ FROM @my_s3_stage/customers.csv
 (FILE_FORMAT => my_csv_format);
 ```
 
-The key interview rule is:
-
+ 
 > **In Snowflake, `@` is the prefix used to reference a stage or staged file location.**
 
 It is not a general SQL variable prefix. If you see `@something` in Snowflake SQL, your first thought should be **stage/files**.
 
 Yes. Snowflake has standard SQL commands (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `CREATE`, etc.) plus a number of Snowflake-specific or particularly important commands.
-
-For a **Snowflake interview**, I would know the following groups.
-
+ 
 ### 1. Stage/file commands
 
 These are related to what we just discussed:
@@ -549,7 +544,7 @@ CREATE TASK load_customer ...;
 CREATE PIPE customer_pipe ...;
 ```
 
-For interviews, especially remember:
+ 
 
 ```text
 DATABASE
@@ -812,9 +807,8 @@ DROP      delete object
 UNDROP    recover supported dropped object
 ```
 
-### What I would memorize for the interview
-
-You don't need to memorize every Snowflake command. For a Data Engineer interview, this set covers a lot:
+### Memorize
+ 
 
 ```text
 Data:
@@ -1747,8 +1741,7 @@ tables updated
 ```
 
 ### Tasks + Streams
-
-This is one of the most important combinations for a Data Engineer interview.
+ 
 
 A **Stream** tracks changes. A **Task** processes those changes.
 
@@ -1915,9 +1908,7 @@ CALL process_telemetry();
 The stored procedure could perform data-quality checks, deduplication and then `MERGE` into the final analytical tables.
 
 ### Task vs Snowpipe
-
-This distinction is worth remembering for interviews:
-
+ 
 |                | Snowpipe           | Task                             |
 | -------------- | ------------------ | -------------------------------- |
 | Main purpose   | Ingest files       | Execute processing               |
@@ -1925,9 +1916,7 @@ This distinction is worth remembering for interviews:
 | Typical action | Load into table    | SQL/procedure                    |
 | Example        | S3 → staging       | staging → analytics              |
 | Scheduling     | File/event driven  | Schedule/dependencies/conditions |
-
-So a concise interview answer is:
-
+ 
 > **A Snowflake Task is an orchestration/scheduling object that automatically executes SQL or stored procedures. Tasks can run on schedules, conditionally process Streams, and be connected into task graphs. A common ELT pattern is Snowpipe → staging table → Stream → Task → MERGE into final tables.**
 
 #### Tasks + Streams:
