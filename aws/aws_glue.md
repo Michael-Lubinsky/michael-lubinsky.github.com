@@ -1,5 +1,9 @@
 
 ## AWS Glue is a serverless data integration and ETL (extract, transform, load) service 
+
+<https://aws.amazon.com/glue/>
+<https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/>
+
 from Amazon Web Services that discovers, prepares, and combines data for analytics, warehouses, 
 data lakes, and AI workloads without requiring you to manage servers. 
 See the AWS Glue official page for connectors, worker options, and documentation. 
@@ -11,9 +15,23 @@ See the AWS Glue official page for connectors, worker options, and documentation
 
 How It Works
 
-• Crawlers & Data Catalog: Crawlers scan sources (such as Amazon S3 and databases) to infer schemas and store metadata in a centralized catalog that services like Amazon Athena, EMR, and Redshift can query. [1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83), [3] (https://www.youtube.com/shorts/4I7b5fa5iLk), [4] (https://en.wikipedia.org/wiki/AWS_Glue)
-• Jobs & Engines: ETL jobs run transformations using Spark, SQL, Python, or visual pipelines in AWS Glue Studio, with options for event-driven triggers (for example, reacting to new S3 files) and workflows. [1] (https://www.youtube.com/watch?v=EIMf_xiZN18), [2] (https://www.youtube.com/watch?v=pl4MWkk5opM), [3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), [4] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83), [5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
-• Observability & Governance: Built-in lineage tracking and Lake Formation integration support fine-grained access controls and auditability. [1] (https://aws.amazon.com/glue/), [2] (https://www.youtube.com/watch?v=k7sfv_JO-qE), [3] (https://www.youtube.com/watch?v=EIMf_xiZN18)
+• Crawlers & Data Catalog: Crawlers scan sources (such as Amazon S3 and databases) to infer schemas and store metadata in a centralized catalog that services like Amazon Athena, EMR, and Redshift can query. 
+[1] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/).  
+[2] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83) 
+[3] (https://www.youtube.com/shorts/4I7b5fa5iLk)  
+[4] (https://en.wikipedia.org/wiki/AWS_Glue) 
+
+• Jobs & Engines: ETL jobs run transformations using Spark, SQL, Python, or visual pipelines in AWS Glue Studio, with options for event-driven triggers (for example, reacting to new S3 files) and workflows. 
+[1] (https://www.youtube.com/watch?v=EIMf_xiZN18), 
+[2] (https://www.youtube.com/watch?v=pl4MWkk5opM), 
+[3] (https://www.geeksforgeeks.org/devops/introduction-to-aws-glue-etl/), 
+[4] (https://www.youtube.com/watch?v=weWeaM5-EHc&t=83), 
+[5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
+
+• Observability & Governance: Built-in lineage tracking and Lake Formation integration support fine-grained access controls and auditability.
+[1] (https://aws.amazon.com/glue/),
+[2] (https://www.youtube.com/watch?v=k7sfv_JO-qE), 
+[3] (https://www.youtube.com/watch?v=EIMf_xiZN18)
 
 Key Benefits
 
