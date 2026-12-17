@@ -1,7 +1,9 @@
 ## Snowflake
 
 <https://www.youtube.com/watch?v=pO0mKdK6YGs> 
-Advanced Snowflake Interview Questions:
+Advanced Snowflake Interview Questions
+<img width="477" height="355" alt="image" src="https://github.com/user-attachments/assets/cb0f045b-2b24-4f67-891a-075336774e35" />
+
 
 ```sql
 SHOW WAREHOUSES;
