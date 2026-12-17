@@ -1,4 +1,206 @@
-### AWS
+## AWS
+
+### S3 tables
+
+<https://aws.amazon.com/s3/features/tables/>
+**Amazon S3 Tables is a managed storage service for Apache Iceberg tables built directly into Amazon S3.** It allows you to store and manage large analytical datasets with database-like capabilities while AWS automatically handles table maintenance.
+
+Think of it as a way to build a **data lakehouse on S3** with less operational overhead.
+
+## 1. Traditional S3 vs. S3 Tables
+
+| Feature | Traditional S3 | S3 Tables |
+|---|---|---|
+| Storage unit | Objects/files | Tables |
+| Data format | Any | Apache Iceberg |
+| Schema management | External | Built-in table metadata |
+| ACID transactions | Requires additional table layer | Supported through Iceberg |
+| SQL queries | Through external engines | Through external engines |
+| UPDATE, DELETE, MERGE | Requires additional table layer | Supported with compatible engines |
+| Time travel | Requires additional table layer | Supported |
+| File compaction | User-managed or external service | Automatic |
+| Snapshot expiration | User-managed or external service | Automatic |
+| Orphan file cleanup | User-managed or external service | Automatic |
+
+## 2. Architecture
+
+### Traditional data lake
+
+```text
+        Athena / Spark / Trino
+                  |
+            Glue Catalog
+                  |
+          Apache Iceberg
+                  |
+        Regular S3 Bucket
+                  |
+          Parquet files
+
+     Separate maintenance jobs
+```
+
+### S3 Tables
+
+```text
+       Athena / Spark / Redshift
+                  |
+        Catalog / Iceberg API
+                  |
+      +--------------------------+
+      |     S3 Table Bucket      |
+      |                          |
+      |   Namespace: sales       |
+      |      ├── customers       |
+      |      ├── orders          |
+      |      └── products        |
+      |                          |
+      |   Iceberg metadata       |
+      |   Parquet data files     |
+      |                          |
+      |   Automatic maintenance  |
+      +--------------------------+
+```
+
+AWS introduces a special type of S3 bucket called a **table bucket**.
+
+Its logical hierarchy is:
+
+```text
+Table Bucket
+    └── Namespace (similar to database/schema)
+          └── Table
+                ├── Data files
+                ├── Metadata
+                ├── Manifests
+                └── Snapshots
+```
+
+## 3. What problem does it solve?
+
+Suppose you receive streaming data every minute and write it into S3 as Parquet files.
+
+After one year, you could accumulate:
+
+```text
+60 × 24 × 365 = 525,600 files
+```
+
+Reading hundreds of thousands of small files can significantly degrade query performance.
+
+Normally, a data engineering team would implement maintenance jobs to:
+
+- Compact small files into larger files.
+- Expire old snapshots.
+- Remove unreferenced files.
+- Optimize storage and query performance.
+
+**S3 Tables automates these maintenance operations.**
+
+[AWS S3 Tables overview](https://aws.amazon.com/s3/features/tables/)
+
+## 4. SQL example
+
+Using a compatible SQL engine such as Athena, you can perform operations like:
+
+```sql
+INSERT INTO sales.orders
+VALUES (1001, '2026-01-01', 150.00);
+```
+
+```sql
+UPDATE sales.orders
+SET amount = 200.00
+WHERE order_id = 1001;
+```
+
+```sql
+DELETE FROM sales.orders
+WHERE order_id = 1001;
+```
+
+You can also query historical snapshots using Iceberg time travel.
+
+```sql
+SELECT *
+FROM sales.orders
+FOR TIMESTAMP AS OF TIMESTAMP '2026-01-01 12:00:00 UTC';
+```
+
+Historical queries depend on the relevant snapshots still being retained.
+
+## 5. S3 Tables vs. Iceberg vs. Athena vs. Redshift
+
+These technologies serve different purposes.
+
+| Technology | Purpose |
+|---|---|
+| Amazon S3 | Object storage |
+| Apache Parquet | Columnar file format |
+| Apache Iceberg | Open table format |
+| AWS Glue Data Catalog | Metadata catalog |
+| Amazon S3 Tables | Managed Iceberg table storage |
+| Amazon Athena | Serverless SQL query engine |
+| Apache Spark | Distributed data processing engine |
+| Amazon Redshift | Data warehouse |
+
+**S3 Tables does not execute SQL itself.** You still need a compute engine such as Athena or Spark.
+
+## 6. S3 Tables vs. PostgreSQL
+
+| Feature | S3 Tables | PostgreSQL |
+|---|---|---|
+| Primary workload | OLAP | OLTP |
+| Storage format | Columnar Parquet | Primarily row-oriented |
+| Single-row lookup | Relatively expensive | Fast with indexes |
+| Large analytical scans | Excellent fit | Workload-dependent |
+| Frequent individual updates | Poor fit | Excellent fit |
+| Petabyte-scale analytics | Designed for it | Challenging |
+| Compute included | No | Yes |
+| Primary key enforcement | No | Yes |
+| Foreign key enforcement | No | Yes |
+
+## 7. Pricing considerations
+
+S3 Tables has separate charges for several components:
+
+- Data storage.
+- API requests.
+- Table monitoring.
+- Compaction.
+- Other applicable management operations.
+- Query execution through Athena, Spark or another engine.
+
+Automatic maintenance comes with additional costs, but it can reduce engineering effort and query costs.
+
+[AWS S3 pricing](https://aws.amazon.com/s3/pricing/)
+
+## 8. When would I use it?
+
+**Good candidates**
+
+- Large-scale analytical datasets.
+- Streaming event ingestion.
+- CDC (Change Data Capture) pipelines.
+- Historical financial or transaction data.
+- Data lakehouses.
+- Machine learning datasets.
+- IoT and application logs.
+
+**Poor candidates**
+
+- Backend databases for transactional applications.
+- Low-latency individual record lookups.
+- High-frequency single-row updates.
+- Small datasets that fit comfortably in PostgreSQL.
+
+## Bottom line
+
+If you are already familiar with Apache Iceberg, the simplest way to understand S3 Tables is:
+
+**S3 Tables ≈ S3 + Apache Iceberg + managed table maintenance + table-level APIs.**
+
+The main innovation is that AWS moves much of the Iceberg maintenance responsibility from the data engineering team into the storage service itself.
  
 <https://www.skool.com/studytechai>
 
