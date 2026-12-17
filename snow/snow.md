@@ -1,5 +1,8 @@
 ## Snowflake
 
+<https://www.youtube.com/watch?v=pO0mKdK6YGs> 
+Advanced Snowflake Interview Questions:
+
 ```sql
 SHOW WAREHOUSES;
 SHOW SCHEMAS;
