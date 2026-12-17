@@ -26,6 +26,7 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 
 <https://docs.snowflake.com/en/user-guide/data-load-snowpipe-rest-apis>
 
+## COPY INTO
 
 ## Migration
 
