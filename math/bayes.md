@@ -1,4 +1,6 @@
 ## Bayes
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/e6c04c41-263f-4ee0-a762-39f95b0de329" />
+
 
 <https://medium.com/@anupamapb/bayesian-inference-learning-by-combining-prior-knowledge-with-evidence-2057017695a1>
 
