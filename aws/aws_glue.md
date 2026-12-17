@@ -15,6 +15,9 @@ data lakes, and AI workloads without requiring you to manage servers.
 
 <img width="267" height="859" alt="image" src="https://github.com/user-attachments/assets/85def0f4-0347-4f4a-b59d-3e6a1cc02c2e" />
 
+
+<img width="234" height="291" alt="image" src="https://github.com/user-attachments/assets/4470f69d-ce97-4d92-8808-cd6428d1402f" />
+
 <img width="574" height="409" alt="image" src="https://github.com/user-attachments/assets/e534a08e-4326-4ce7-9ae4-59325c6cfcf2" />
 
 <img width="155" height="97" alt="image" src="https://github.com/user-attachments/assets/57c024f0-6cd9-4b01-affb-4bcece2bb874" />
