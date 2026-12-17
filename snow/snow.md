@@ -8,6 +8,8 @@ Advanced Snowflake Interview Questions
 
 <img width="657" height="537" alt="image" src="https://github.com/user-attachments/assets/a6a56821-3b5f-41a2-a423-c4b98739f738" />
 
+<img width="510" height="372" alt="image" src="https://github.com/user-attachments/assets/a0c47a15-7fdf-48dc-8ffd-b45cfed9a1ea" />
+
 # --
 
 <img width="510" height="355" alt="image" src="https://github.com/user-attachments/assets/829863c1-fba7-4f9d-9fee-00fb9879842e" />
