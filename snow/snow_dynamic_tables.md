@@ -169,12 +169,11 @@ especially for a **bronze → silver → gold** pipeline like you’re building.
 ---
 
 
-Great question 👍 — this goes to the **heart of how Snowflake dynamic tables work under the hood**.
+ 
 
-The short answer:
-➡️ **Dynamic Tables do *incremental refreshes***, not full rebuilds.
+## **Dynamic Tables do *incremental refreshes***, not full rebuilds.
 
----
+
 
 ### How Refresh Works
 
