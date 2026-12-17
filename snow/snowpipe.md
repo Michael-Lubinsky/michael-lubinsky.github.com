@@ -1,5 +1,7 @@
 ## Snowflake Integration with external datasources
 
+<https://b-art-b.github.io/snowflake-ecosystem-2026/topics/snowflake-topic-2026-data-engineering.html#decide>
+
 <https://www.ukfirmiq.com/blog/reading-append-only-aws-data-in-snowflake-with-iceberg>
 
 ## Snowpipe
