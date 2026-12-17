@@ -25,3 +25,8 @@ The request sends **the file path**. Snowpipe reads the CSV directly from S3. An
 Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded. 
 
 <https://docs.snowflake.com/en/user-guide/data-load-snowpipe-rest-apis>
+
+
+## Migration
+
+<https://medium.com/every-day-about-data-engineering/blog-1-database-migration-to-snowflake-a-complete-roadmap-for-planning-and-execution-success-6c18f0ac8da2>
