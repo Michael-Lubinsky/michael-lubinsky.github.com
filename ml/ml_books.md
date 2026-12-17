@@ -4,6 +4,8 @@
 
 <https://arxiv.org/abs/1805.05052> ML basics
 
+<https://arxiv.org/abs/2201.00650> ML Interview
+
 <https://huyenchip.com/ml-interviews-book>
 
 <https://lambda.com/ai-systems-book>
