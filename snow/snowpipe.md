@@ -33,4 +33,4 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 
 <https://www.snowflake.com/en/data-engineering/data-migration/>
 
-<https://www.youtube.com/watch?v=NO-qxVVedMM>
+<https://www.youtube.com/watch?v=NO-qxVVedMM>  Legacy To Snowflake
