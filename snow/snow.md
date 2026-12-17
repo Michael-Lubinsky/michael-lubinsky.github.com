@@ -1,5 +1,6 @@
 ## Snowflake
 
+<https://www.youtube.com/playlist?list=PLyaMF7QTJ6a8UZGhtGW3vNv5h6ctxDZxo>
 <https://www.youtube.com/watch?v=pO0mKdK6YGs> 
 Advanced Snowflake Interview Questions
 <img width="653" height="487" alt="image" src="https://github.com/user-attachments/assets/f2efdd37-5cbd-46f2-9a58-bd9938fe16d6" />
