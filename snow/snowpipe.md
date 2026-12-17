@@ -1,3 +1,7 @@
+## Snowflake Integration with external datasources
+
+<https://www.ukfirmiq.com/blog/reading-append-only-aws-data-in-snowflake-with-iceberg>
+
 ## Snowpipe
 
 <https://www.snowflake.com/en/developers/guides/getting-started-with-snowpipe/>
