@@ -2,6 +2,8 @@
 
 <https://www.youtube.com/@snowflakedevelopers>
 
+<https://snowflakewiki.medium.com/>
+
 <https://blog.augustorosa.com/>
 
 <img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/1b5e347d-7f82-4391-8a99-722951dcffb0" />
