@@ -56,10 +56,8 @@ It’s basically a **materialized table** (not just a view) that Snowflake autom
 👉 Since you’re already doing bronze/silver/gold pipelines in Snowflake:
 Dynamic tables can often replace your **Snowflake tasks + streams** logic for incremental refresh.
 
-Do you want me to compare **dynamic tables vs tasks+streams** (pros/cons, when to use each)?
-
-
-Got it — let’s compare **Snowflake Dynamic Tables vs. Tasks + Streams** in detail, especially for a **bronze → silver → gold** pipeline like you’re building.
+Compare **Snowflake Dynamic Tables vs. Tasks + Streams** in detail,   
+especially for a **bronze → silver → gold** pipeline like you’re building.
 
 ---
 
