@@ -2,6 +2,7 @@
 
 <https://www.youtube.com/watch?v=pO0mKdK6YGs> 
 Advanced Snowflake Interview Questions
+<img width="510" height="355" alt="image" src="https://github.com/user-attachments/assets/829863c1-fba7-4f9d-9fee-00fb9879842e" />
 
 
 <img width="746" height="517" alt="image" src="https://github.com/user-attachments/assets/6dea2f71-1142-49df-b320-3ff445b1326c" />
