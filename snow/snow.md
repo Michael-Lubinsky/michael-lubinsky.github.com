@@ -1,5 +1,7 @@
 ## Snowflake
-
+```
+Snowflake supports PRIMARY KEY, FOREIGN KEY, and UNIQUE constraints — but only as metadata. They are not enforced. 
+```
 <https://www.youtube.com/@snowflakedevelopers>
 
 <https://snowflakewiki.medium.com/>
