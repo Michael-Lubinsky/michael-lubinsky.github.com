@@ -1,5 +1,7 @@
 ## Snowpipe
 
+<https://www.snowflake.com/en/developers/guides/getting-started-with-snowpipe/>
+
 Your application calls the **Snowpipe REST API** to tell Snowflake which files to load. 
 For y  `@my_s3_stage` example, the flow is:
 
@@ -7,7 +9,7 @@ For y  `@my_s3_stage` example, the flow is:
 2. Call the pipe’s `insertFiles` endpoint with the file path **relative to the stage**.
 3. Snowpipe queues the file and runs the `COPY INTO` statement defined in the pipe.  
 
-<https://docs.snowflake.com/en/user-guide/data-load-snowpipe-rest-overview)>
+<https://docs.snowflake.com/en/user-guide/data-load-snowpipe-rest-overview>
 
 Assuming `ORDERS_PIPE` already exists and `JWT` contains a valid Snowflake key-pair authentication token:
 
