@@ -32,3 +32,5 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 <https://medium.com/every-day-about-data-engineering/blog-1-database-migration-to-snowflake-a-complete-roadmap-for-planning-and-execution-success-6c18f0ac8da2>
 
 <https://www.snowflake.com/en/data-engineering/data-migration/>
+
+<https://www.youtube.com/watch%3Fv%3DNO-qxVVedMM&ved=2ahUKEwipifmntNuYAxWMGDQIHb26NFg4ChC3AnoECAwQAg&usg=AOvVaw287dqO9CJ3KmKIK3Xg3J-J>
