@@ -2,6 +2,8 @@
 
 <https://github.com/yukinarit/pyserde>
 
+<https://github.com/PacktPublishing/Python-Automation-Cookbook-Third-Edition>
+
 <https://realpython.com/tinydb-python/> TinyDB
 
 <https://unqlite.symisc.net/>
