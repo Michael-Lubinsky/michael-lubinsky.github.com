@@ -10,6 +10,8 @@ Advanced Snowflake Interview Questions
 
 <img width="688" height="296" alt="image" src="https://github.com/user-attachments/assets/781ea4b1-e8b4-4783-a1ac-2a385e58dd57" />
 
+<img width="898" height="476" alt="image" src="https://github.com/user-attachments/assets/5ff53e5a-ae2c-4c09-bafa-c1a5b49abb87" />
+
 ```sql
 SHOW WAREHOUSES;
 SHOW SCHEMAS;
