@@ -38,3 +38,5 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 <https://www.diacto.com/feeds/blog/snowflake-migration-guide/>
 
 <https://www.ness.com/blog/data-modernization-with-snowflake/>
+
+<https://dataconsultingfirms.com/insights/snowflake-migration-guide>
