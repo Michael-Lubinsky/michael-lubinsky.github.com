@@ -466,6 +466,9 @@ For someone familiar with open-source data engineering tools, the simplest menta
 
 Its biggest advantage is the combination of prebuilt connectors and the flexibility to develop custom data pipelines using the underlying NiFi framework.
 
+## DCM
+
+<https://medium.com/towards-data-engineering/snowflake-dcm-projects-a-production-ready-infrastructure-as-code-pattern-without-terraform-91e16b985c87>
 
 **DCM stands for Database Change Management.** Snowflake DCM Projects is a native Snowflake framework for managing database objects as code using a declarative approach.
 
