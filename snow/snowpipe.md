@@ -84,9 +84,9 @@ so all the snowpipe referring to the same S3 bucket will have the same ARN
 Snowpipe metadata
 
 To validate snowpipe, we can query stage with these two inbuilt fields.
-
+```
 METADATA$FILENAME, METADATA$FILE_ROW_NUMBER,
-
+```
 Snowpipe validation Vs implementation
 ```
 We can run a copy command to validate our load but we can’t create a snowpipe in validation mode.
@@ -120,7 +120,7 @@ function validate(tableName, stageName, fileFormatName) {
 ```
 ### Snowpipe notification in case of error
 
-Snowflake has some metadata tables in INFORMATION_SCHEMA.PIPE_USAGE_HISTORY and. 
+Snowflake has some metadata tables in `INFORMATION_SCHEMA.PIPE_USAGE_HISTORY` and. 
 INFORMATION_SCHEMA.COPY_HISTORY has a copy history but it's available only for 14 days.
 
 Adding metadata columns in your landing tables
