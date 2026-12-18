@@ -236,3 +236,230 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 
 <img width="1138" height="1550" alt="image" src="https://github.com/user-attachments/assets/fcbb445b-bc23-4ad2-a78c-cc38a8047c89" />
 
+
+**Snowflake Openflow is a managed data integration platform based on Apache NiFi** that allows you to ingest, transform, route and deliver data from multiple sources into Snowflake and other destinations.
+
+It supports both **batch and real-time streaming pipelines**, with a visual, low-code development interface.
+
+It competes with tools such as Fivetran, Airbyte, AWS Glue and Informatica.
+
+## 1. Openflow architecture
+
+```text
+        DATA SOURCES
+   ┌──────────────────────┐
+   │ PostgreSQL           │
+   │ MySQL                │
+   │ SQL Server           │
+   │ Kafka                │
+   │ REST APIs            │
+   │ Google Drive         │
+   │ Amazon S3            │
+   │ SaaS applications    │
+   └──────────┬───────────┘
+              │
+              ▼
+   ┌──────────────────────┐
+   │  Snowflake Openflow  │
+   │                      │
+   │  Apache NiFi         │
+   │  Connectors          │
+   │  CDC                 │
+   │  Filtering           │
+   │  Transformation      │
+   │  Routing             │
+   │  Error handling      │
+   │  Monitoring          │
+   └──────────┬───────────┘
+              │
+              ▼
+   ┌──────────────────────┐
+   │ Snowflake Tables     │
+   │ Iceberg Tables*      │
+   │ Object Storage       │
+   │ Other destinations   │
+   └──────────────────────┘
+```
+
+*Destination support depends on the connector and flow configuration.
+
+## 2. What is Apache NiFi?
+
+Apache NiFi is an open-source data integration framework that allows developers to build data pipelines visually.
+
+A pipeline consists of connected components called **processors**.
+
+For example:
+
+```text
+GetFile
+   │
+   ▼
+ConvertRecord
+   │
+   ▼
+QueryRecord
+   │
+   ▼
+UpdateAttribute
+   │
+   ▼
+PutDatabaseRecord
+```
+
+Each processor performs a particular operation. Connections between processors act as queues.
+
+NiFi provides:
+
+- Visual drag-and-drop development
+- Parallel processing
+- Backpressure
+- Data provenance and lineage
+- Retry mechanisms
+- Error handling
+- Data routing
+- Data transformation
+
+Snowflake Openflow brings these capabilities into a managed platform integrated with Snowflake.
+
+[Snowflake Openflow documentation](https://docs.snowflake.com/en/user-guide/data-integration/openflow/about)
+
+## 3. Example — PostgreSQL to Snowflake using CDC
+
+Suppose you have a production PostgreSQL database and want to continuously replicate it into Snowflake for analytics.
+
+```text
+       PostgreSQL
+            │
+            │ WAL
+            ▼
+    Openflow PostgreSQL
+         Connector
+            │
+            │ CDC events
+            │ INSERT
+            │ UPDATE
+            │ DELETE
+            ▼
+        Snowflake
+            │
+            ▼
+     Analytics / BI
+```
+
+The connector can perform an initial data load and subsequently capture incremental changes using **Change Data Capture (CDC)**.
+
+You can avoid building and maintaining your own custom replication application.
+
+## 4. Openflow vs. other technologies
+
+| Technology | Primary purpose |
+|---|---|
+| **Snowflake Openflow** | Data ingestion, integration and routing |
+| Apache NiFi | Open-source dataflow engine |
+| Apache Airflow | Workflow orchestration |
+| Apache Kafka | Distributed event streaming |
+| Apache Spark | Distributed data processing |
+| Debezium | Change Data Capture |
+| Fivetran | Managed data replication |
+| Airbyte | Connector-based data integration |
+| AWS Glue | Serverless data integration and ETL |
+| dbt | SQL-based data transformation |
+| Snowpipe | Continuous file ingestion into Snowflake |
+| Snowpipe Streaming | Low-latency ingestion into Snowflake |
+
+## 5. Openflow vs. Snowpipe
+
+This is an important distinction.
+
+| Feature | Openflow | Snowpipe |
+|---|---|---|
+| Database CDC | Yes, via connectors | No native database CDC |
+| REST API extraction | Yes | No |
+| SaaS connectors | Yes | No |
+| File ingestion | Yes | Yes |
+| Complex data routing | Yes | No |
+| Transformation | Flexible | Limited |
+| Visual pipeline designer | Yes | No |
+| Multiple destinations | Yes | Snowflake |
+| Underlying technology | Apache NiFi | Snowflake ingestion service |
+
+Openflow and Snowpipe Streaming can also work together.
+
+## 6. Openflow vs. Airflow
+
+Despite similar names, they serve different purposes.
+
+**Apache Airflow** orchestrates tasks.
+
+```text
+Task 1: Extract data
+       ↓
+Task 2: Run Spark job
+       ↓
+Task 3: Execute dbt
+       ↓
+Task 4: Send notification
+```
+
+**Snowflake Openflow** processes and moves the actual data.
+
+```text
+Read records
+       ↓
+Filter records
+       ↓
+Transform records
+       ↓
+Route records
+       ↓
+Write records
+```
+
+You can use both in the same architecture.
+
+## 7. Deployment options
+
+Snowflake provides two deployment models.
+
+| Feature | Snowflake-hosted | BYOC |
+|---|---|---|
+| Full name | Openflow – Snowflake | Bring Your Own Cloud |
+| Runtime location | Snowflake infrastructure | Customer cloud environment |
+| Compute | Snowflake compute pools | Customer cloud resources |
+| Infrastructure management | Primarily Snowflake | Shared responsibility |
+| Network control | Snowflake environment | Greater customer control |
+
+[Official Openflow architecture and deployment documentation](https://docs.snowflake.com/en/user-guide/data-integration/openflow/about#architecture)
+
+## 8. How does it relate to AWS S3 Tables?
+
+Since you previously asked about S3 Tables, these technologies occupy different layers of a modern data architecture.
+
+| Layer | Technologies |
+|---|---|
+| Data sources | PostgreSQL, Kafka, APIs |
+| **Data ingestion** | **Openflow**, Fivetran, Airbyte |
+| Storage | S3, **S3 Tables**, Snowflake |
+| Table format | Apache Iceberg |
+| Query engine | Snowflake, Athena, Trino |
+| Transformation | dbt, Spark, Snowflake SQL |
+| Orchestration | Airflow, Dagster |
+| Visualization | Tableau, Power BI |
+
+## 9. When would I use Openflow?
+
+- Replicating operational databases into Snowflake.
+- Ingesting data from multiple REST APIs.
+- Building near-real-time CDC pipelines.
+- Processing structured and unstructured data.
+- Replacing custom Python ingestion scripts.
+- Building pipelines that require conditional routing and error handling.
+
+## Bottom line
+
+For someone familiar with open-source data engineering tools, the simplest mental model is:
+
+**Snowflake Openflow ≈ Managed Apache NiFi + prebuilt connectors + CDC + Snowflake integration.**
+
+Its biggest advantage is the combination of prebuilt connectors and the flexibility to develop custom data pipelines using the underlying NiFi framework.
