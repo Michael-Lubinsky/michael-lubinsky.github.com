@@ -6,7 +6,187 @@
 
 ## Snowpipe
 
+Snowpipe as a wrapper around the COPY command which can be called based on an event.
 <https://www.snowflake.com/en/developers/guides/getting-started-with-snowpipe/>
+
+
+When to choose snowpipe
+
+When you need Near Real-time Data
+When you need internal tables/views
+How it works
+
+1. Create storage integration
+```sql
+create storage integration s3_int
+type = external_stage storage_provider = s3
+storage_aws_role_arn = 'arn:aws:iam::001234567890:role/myrole'
+enabled = true
+storage_allowed_locations = ('*')
+storage_blocked_locations = ('s3://mybucket3/path3/', 's3://mybucket4/path4/');
+```
+2. Create stages
+
+Can create internal or external stages. Here is an example of external stages
+```
+create stage my_ext_stage
+url='s3://load/files/' storage_integration = myint;
+```
+3. Create File Format
+```
+CREATE FILE FORMAT if not exists file_format_csv
+TYPE = 'CSV'
+COMPRESSION = 'AUTO'
+FIELD_DELIMITER = ','
+RECORD_DELIMITER = '\n'
+SKIP_HEADER = 1
+FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+TRIM_SPACE = FALSE
+ERROR_ON_COLUMN_COUNT_MISMATCH = TRUE
+ESCAPE = 'NONE'
+ESCAPE_UNENCLOSED_FIELD = '\134'
+DATE_FORMAT = 'AUTO'
+TIMESTAMP_FORMAT = 'AUTO'
+NULL_IF = ('\\N');
+```
+4. Create a target table structure
+
+Define your target table structure. We can create a sample table
+```sql
+CREATE TABLE Sample_Load IF NOT EXISTS
+( column1 varchar, column2 varchar);
+```
+5. Create snow pipes
+```
+COPY INTO ${databaseName}.${validationSchema}.${tableName}
+FROM (@${databaseName}.${schemaName}.${stageName}
+(FILE_FORMAT => ${databaseName}.${schemaName}.${fileFormatName} ,
+PATTERN => '[^/]+/${filepatternName}' )) T )
+ON_ERROR = 'CONTINUE';
+```
+Create event notifications on the storage bucket (Considered S3 as the source here)
+```
+Configure event notifications for your S3 bucket to notify Snowpipe when new data is available to load. 
+The auto-ingest feature relies on SQS queues to deliver event notifications from S3 to Snowpipe. 
+For ease of use, Snowpipe SQS queues are created and managed by Snowflake. 
+The SHOW PIPES command output displays the Amazon Resource Name (ARN) of your SQS queue in notification_channel columns.
+```
+Log in to the Amazon S3 console.
+```
+Configure an event notification for your S3 bucket with the ARN you got from Snowpipe
+Note: We can create event notifications on an S3 bucket(Not a folder), 
+so all the snowpipe referring to the same S3 bucket will have the same ARN
+```
+Snowpipe metadata
+
+To validate snowpipe, we can query stage with these two inbuilt fields.
+
+METADATA$FILENAME, METADATA$FILE_ROW_NUMBER,
+
+Snowpipe validation Vs implementation
+```
+We can run a copy command to validate our load but we can’t create a snowpipe in validation mode.
+Though we can write a custom procedure to check the quality of source data.
+Check these functions for writing custom solutions.
+```
+
+```
+function getPipeValidateQuery(tableName, stageName, fileFormatName) {
+  return
+   `COPY INTO ${databaseName}.${validationSchema}.${tableName}
+    FROM @${databaseName}.${schemaName}.${stageName}
+    FILE_FORMAT = ${databaseName}.${schemaName}.${fileFormatName}
+    VALIDATION_MODE = RETURN_ALL_ERRORS ON_ERROR = SKIP_FILE_100000;`
+}
+```
+
+```
+function validate(tableName, stageName, fileFormatName) {
+   let validationQuery =
+     getPipeValidateQuery(tableName, stageName, fileFormatName)  executeSql(validationQuery);
+   executeSql(
+    `INSERT INTO ${databaseName}.${vallogSchema}.SNOWPIPE_VALIDATION_LOGS
+    SELECT current_timestamp,last_query_id(),current_session(), '${schemaName}',
+    ERROR,
+    FILE,
+    ROW_NUMBER,
+    CATEGORY,
+    COLUMN_NAME,
+    REJECTED_RECORD from table(result_scan(last_query_id()));`) }
+```
+### Snowpipe notification in case of error
+
+Snowflake has some metadata tables in INFORMATION_SCHEMA.PIPE_USAGE_HISTORY and. 
+INFORMATION_SCHEMA.COPY_HISTORY has a copy history but it's available only for 14 days.
+
+Adding metadata columns in your landing tables
+
+We can create a sample table with metadata columns
+```sql
+CREATE TABLE SAMPLE_TABLE_WITH_METADATA_COLS IF NOT EXISTS
+(FILE_NAME VARCHAR,
+FILE_ROW_NUMBER BIGINT,
+LOAD_TIME TIMESTAMP,
+column1 varchar,
+column2 varchar);
+```
+Create snowpipe
+```
+CREATE PIPE SAMPLE_SNOWPIPE_WITH_METADATA_COLS IF NOT EXISTS
+  AUTO_INGEST = true AS COPY INTO SAMPLE_TABLE_WITH_METADATA_COLS (
+   FILE_NAME,
+   FILE_ROW_NUMBER,
+   LOAD_TIME,
+   COLUMN1 ,
+   COLUMN2 )
+FROM (
+  SELECT METADATA$FILENAME, METADATA$FILE_ROW_NUMBER, CURRENT_TIMESTAMP, T.$1 , T.$2
+  FROM (@${databaseName}.${schemaName}.${stageName}
+(FILE_FORMAT => ${databaseName}.${schemaName}.${fileFormatName} ,
+PATTERN => '[^/]+/${filepatternName}' )) T )
+ON_ERROR = 'CONTINUE';
+```
+Note: Adding pattern if you have files with different structures and don’t have schema definition to proceed
+
+### Choosing external Vs internal tables for snowpipe
+
+#### Internal tables:
+Most Snowflake customers load into snowflake internal (rather than external table)   
+because the following features that can only be used in internal tables. 
+(not available in the external tables):
+
+- Encryption
+- Anonymization
+- Data masking
+- Column/row-level security
+
+Increased costs due to the duplication of the data have been considered but storage in Snowflake costs a fraction of compute and   
+external tables, in fact, are 20–30% slower than an internal table and will end up costing much more if we optimize it with more compute.
+
+External tables could still be used for ad-hoc queryings, like Athena.
+
+### How Does snowpipe keep track of files it has processed?
+
+Snowflake keeps track of which files have been loaded via Snowpipe with an internal metadata table.   
+Once files have been processed, they are added to the metadata table.   
+If a file that has already been processed is updated, it will not be reprocessed.   
+By default, this metadata is stored for 14 days.   
+If you need to reload modified data files, you will need to recreate the pipe objects.
+
+### How to Optimize your snowpipe load
+
+•File Size: 100–250MB compressed, however, if data is arriving continuously, then try to stage the data within one-minute intervals.
+
+•Snowpipe Auto Ingest or REST API: Snowflake’s auto ingest feature uses an event notification as to the default option when files are arriving continuously.   
+REST API can be an option when data arrives randomly and if there should be pre-processing to be done using some ETL or ELT tool
+
+•Purging your S3 Files:
+
+•Compare the stage reference in the pipe definition with existing pipes. Verify that the directory paths for the same S3 bucket do not overlap.
+
+•Define the post-load validation process to ensure all files are successfully loaded into target tables.
+
+
 
 Your application calls the **Snowpipe REST API** to tell Snowflake which files to load. 
 For y  `@my_s3_stage` example, the flow is:
