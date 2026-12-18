@@ -584,8 +584,67 @@ Potentially faster and cheaper queries
 **My recommendation:** Always examine actual query history, partition pruning and clustering depth before adding a clustering key. The performance savings should justify the automatic reclustering and storage costs.
 
 
-## SOS
+# Hybrid Tables in Snowflake
 
+Hybrid Tables are still evolving (regions, limits, supported features), so check [docs.snowflake.com](https://docs.snowflake.com) before designing around them.
+
+**Hybrid Tables** are a Snowflake table type built for **transactional (OLTP) workloads**: fast single-row reads and writes, many small concurrent updates, and enforced keys. Normal Snowflake tables are built for **analytics (OLAP)**. Hybrid Tables are part of what Snowflake calls **Unistore**: transactions and analytics in one platform.
+
+## How they differ from standard tables
+| | Standard table | Hybrid table |
+|---|---|---|
+| Storage | Columnar micro-partitions | **Row store** as primary, plus a columnar copy for analytics |
+| Best for | Large scans and aggregations | **Point lookups and single-row inserts/updates** |
+| Latency | Seconds | **About 10 ms** for key lookups |
+| Primary key | Not enforced | **Required and enforced** |
+| Unique and foreign keys | Not enforced | **Enforced** |
+| Indexes | None (micro-partition pruning) | **Secondary indexes** supported |
+| Locking | Table/partition-level for DML | **Row-level locking**, so many concurrent writers |
+
+## Example
+```sql
+CREATE HYBRID TABLE orders (
+  order_id     INT PRIMARY KEY,
+  customer_id  INT NOT NULL,
+  status       VARCHAR(20),
+  amount       NUMBER(10,2),
+  created_at   TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+  INDEX idx_customer (customer_id),
+  CONSTRAINT fk_cust FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+-- Fast point read via primary key
+SELECT * FROM orders WHERE order_id = 1001;
+
+-- Fast single-row update with row-level locking
+UPDATE orders SET status = 'SHIPPED' WHERE order_id = 1001;
+
+-- Joins with normal analytic tables work as usual
+SELECT c.region, SUM(o.amount)
+FROM orders o JOIN customers_analytics c USING (customer_id)
+GROUP BY c.region;
+```
+
+## Good use cases
+- **Application state**: user sessions, shopping carts, workflow and job status
+- **Serving data to apps**: fast lookups of features, profiles or recommendations computed in Snowflake
+- **Metadata and control tables** for pipelines (watermarks, run logs) that need many small updates
+- **Lightweight apps** (e.g. Streamlit or Native Apps) that read and write data without a separate database
+- **Enforced integrity**: when duplicate keys aren't acceptable
+
+## Limitations to know
+- **Not a full replacement for an OLTP database.** Throughput and storage have quotas per account or database (historically a few TB of hybrid data per database and thousands of operations per second). High-volume production OLTP still belongs in Postgres, MySQL and similar systems.
+- **Some Snowflake features aren't supported or are limited**, such as clustering keys, some cloning and replication scenarios, some streams and Time Travel behavior, and Snowpipe. The list changes, so check it.
+- **Availability depends on cloud and region.** They started on AWS and were not available in trial accounts at first.
+- **Large analytic scans** on hybrid tables are slower than on standard tables. Keep big analytical data in standard tables.
+- **Cost model:** hybrid storage costs more per TB than standard storage, plus warehouse compute and a charge for hybrid table requests.
+
+## Compared with Snowflake Postgres
+In 2025 Snowflake also announced **Snowflake Postgres**, a fully managed PostgreSQL inside Snowflake, built on its acquisition of Crunchy Data. Roughly:
+- **Hybrid Tables:** you want transactions *inside* Snowflake SQL, joined directly with analytic data and covered by the same governance.
+- **Snowflake Postgres:** you need a real Postgres-compatible database for an application, with its ecosystem, extensions and higher OLTP scale.
+
+**In short:** Hybrid Tables let you do fast, small, transactional reads and writes in Snowflake, next to your analytics, without moving data to a separate database. They work best for moderate-scale app and operational workloads, not as a replacement for a large OLTP database.
 # Search Optimization Service (SOS) in Snowflake
 
 This is from my training knowledge. Check [docs.snowflake.com](https://docs.snowflake.com) for current details and supported predicates.
