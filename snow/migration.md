@@ -3217,6 +3217,130 @@ Since we have also discussed Snowflake Streams, there is a useful conceptual sim
 | Checkpoint management | Consumer-managed | Snowflake-managed on committed consumption |
 | Typical consumer | Glue, SSIS, ETL | Snowflake Tasks and MERGE |
 
-## Interview answer
+ 
 
 **SQL Server CDC is a transaction-log-based, asynchronous mechanism that captures committed INSERT, UPDATE and DELETE operations from selected source tables and stores them in dedicated change tables. It uses Log Sequence Numbers (LSNs) to support incremental data extraction, replication and data warehouse synchronization without requiring application changes or triggers.**
+
+
+There are several APIs at different points in this workflow. **Snowpipe can use a REST API, but in the most common setup (auto-ingest from S3) you don't call it yourself.**
+
+This is from my training knowledge. Check the Snowpipe and SQL API pages at [docs.snowflake.com](https://docs.snowflake.com) for exact endpoints and authentication options.
+
+## Where APIs appear in the workflow
+```
+                  AWS APIs (StartJobRun)
+Step Functions / EventBridge ─────────► Glue job
+                                          │ JDBC (not REST) to SQL Server
+                                          ▼
+                                    S3 (Parquet)  ◄── S3 REST API (Glue writes files)
+                                          │
+              ┌───────────────────────────┼───────────────────────────┐
+     Option 1: Auto-ingest       Option 2: Snowpipe REST API    Option 3: Snowflake SQL API
+  S3 event → SQS (Snowflake's)   POST .../insertFiles           POST /api/v2/statements
+              │                           │                     ("COPY INTO ...", "MERGE ...")
+              ▼                           ▼                           ▼
+                                   Snowflake tables
+```
+
+| Step | Communication |
+|---|---|
+| Glue ↔ SQL Server | **JDBC**, not REST |
+| Glue → S3 | AWS S3 API (handled for you by Spark) |
+| Starting Glue jobs | **AWS Glue API** (`StartJobRun`), called by Step Functions, EventBridge, Lambda or Airflow |
+| S3 → Snowflake (Snowpipe) | **SQS notifications** (auto-ingest) **or** the **Snowpipe REST API** |
+| Running `COPY INTO` / `MERGE` from AWS | **Snowflake SQL API** (REST), or a driver (Python connector, JDBC) |
+| Snowflake reading S3 | Snowflake calls AWS APIs internally through the **storage integration** |
+
+## Snowpipe: two ways to trigger it
+
+### Option 1: Auto-ingest (most common, no REST calls by you)
+S3 sends an **event notification** to an **SQS queue owned by Snowflake** whenever a new file arrives. Snowpipe then loads it automatically.
+```sql
+CREATE PIPE RAW.ORDERS_PIPE
+  AUTO_INGEST = TRUE
+AS
+COPY INTO RAW.ORDERS
+FROM @RAW.SQLSERVER_STAGE/orders/
+FILE_FORMAT = (TYPE = PARQUET)
+MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
+
+SHOW PIPES;   -- copy the "notification_channel" (an SQS ARN)
+```
+Then in AWS: **S3 bucket → Event notifications → "All object create events" → destination SQS → paste that ARN.**
+
+✅ Simplest, fully automatic, nothing to code.
+
+### Option 2: Snowpipe REST API (you tell Snowpipe which files to load)
+You call a REST endpoint with a list of files. This is useful when **Glue finishes a job** and you want to load **exactly those files**, or when S3 event notifications aren't possible (e.g. policies on a shared bucket).
+
+```sql
+CREATE PIPE RAW.ORDERS_PIPE_API      -- AUTO_INGEST = FALSE (the default)
+AS
+COPY INTO RAW.ORDERS
+FROM @RAW.SQLSERVER_STAGE/orders/
+FILE_FORMAT = (TYPE = PARQUET)
+MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
+```
+
+**REST call** (e.g. from a Lambda that runs after the Glue job):
+```http
+POST https://<account_identifier>.snowflakecomputing.com/v1/data/pipes/ANALYTICS.RAW.ORDERS_PIPE_API/insertFiles?requestId=<uuid>
+Authorization: Bearer <JWT signed with your private key>
+X-Snowflake-Authorization-Token-Type: KEYPAIR_JWT
+Content-Type: application/json
+
+{
+  "files": [
+    {"path": "orders/part-00000.parquet"},
+    {"path": "orders/part-00001.parquet"}
+  ]
+}
+```
+Related endpoints:
+- **`insertReport`**: which files were loaded recently, and any errors
+- **`loadHistoryScan`**: load history for a time range
+
+Authentication is **key-pair JWT**. The **`snowflake-ingest` SDK** (Python or Java) creates the JWT and makes these calls for you:
+```python
+from snowflake.ingest import SimpleIngestManager, StagedFile
+
+mgr = SimpleIngestManager(account="<account>", host="<account_identifier>.snowflakecomputing.com",
+                          user="LOADER_USER", pipe="ANALYTICS.RAW.ORDERS_PIPE_API",
+                          private_key=private_key_pem)
+resp = mgr.ingest_files([StagedFile("orders/part-00000.parquet", None)])
+print(resp["responseCode"])   # "SUCCESS" means the request was accepted, not that loading finished
+```
+A successful response only means the files were **queued**. Use `insertReport` or `COPY_HISTORY` to check that they actually loaded.
+
+## Option 3: Snowflake SQL API (REST for any SQL)
+Snowflake's **SQL API** runs any SQL statement over HTTPS without a driver. It's useful from **Lambda or Step Functions** to run a **batch `COPY INTO` followed by `MERGE`** after Glue finishes:
+```http
+POST https://<account_identifier>.snowflakecomputing.com/api/v2/statements
+Authorization: Bearer <OAuth token, key-pair JWT, or programmatic access token>
+Content-Type: application/json
+
+{
+  "statement": "COPY INTO RAW.ORDERS_STG FROM @RAW.SQLSERVER_STAGE/orders_incr/ MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE",
+  "warehouse": "LOAD_WH",
+  "database": "ANALYTICS",
+  "schema": "RAW",
+  "timeout": 600
+}
+```
+Long-running statements return a **handle** that you check later with `GET /api/v2/statements/<handle>`.
+
+## Snowpipe Streaming (no files at all)
+A different feature: **Snowpipe Streaming** writes **rows directly into tables** through an SDK (and, in the newer high-performance version, a REST API), with **no files in S3**. It fits Kafka and real-time apps, not the Glue → S3 batch design discussed here.
+
+## Which to use
+
+| Situation | Recommendation |
+|---|---|
+| Files land in S3 and should load automatically | **Snowpipe auto-ingest** (no REST) |
+| Load exactly the files a Glue job produced, or no S3 events available | **Snowpipe REST API** (`insertFiles`) |
+| Batch load plus `MERGE`, controlled by Step Functions or Airflow | **Snowflake SQL API**, or the Python connector in Lambda or Glue |
+| Real-time rows, no files | **Snowpipe Streaming** |
+
+**For your migration:**
+- **Bulk historical load:** Glue → S3 → **`COPY INTO`**, run through the **SQL API** or a connector, because it's simple to control and retry.
+- **Ongoing changes until cutover:** Glue or DMS → S3 → **Snowpipe auto-ingest** into staging tables → scheduled **`MERGE`**, using a Snowflake task.
