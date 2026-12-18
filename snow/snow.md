@@ -10,7 +10,13 @@ Snowflake supports PRIMARY KEY, FOREIGN KEY, and UNIQUE constraints
 <https://blog.augustorosa.com/>
 
 <img width="807" height="366" alt="image" src="https://github.com/user-attachments/assets/a07f5928-73ff-4063-9b25-8a4b9d9bbd8c" />
+
 <img width="920" height="556" alt="image" src="https://github.com/user-attachments/assets/087ff0af-6bb8-4b15-a3af-028d45c66fd7" />
+
+<img width="934" height="712" alt="image" src="https://github.com/user-attachments/assets/8f1bb035-b458-47fd-954c-46f03f274188" />
+
+<img width="917" height="610" alt="image" src="https://github.com/user-attachments/assets/aaeeeb17-40ad-4e00-982a-8b154ed80f41" />
+
 
 ## CLI
 <https://sfc-repo.snowflakecomputing.com/snowflake-cli/index.html>
