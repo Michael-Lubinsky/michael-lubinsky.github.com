@@ -113,3 +113,153 @@ For a walkthrough of setup and comparisons against EMR or Batch, see the Geeksfo
 [4] (https://www.youtube.com/watch?v=EIMf_xiZN18), 
 [5] (https://www.youtube.com/shorts/4I7b5fa5iLk)
  
+**Yes.** Crawlers are optional. Many teams prefer to **define schemas explicitly**, because inferred schemas can be wrong: a column gets the wrong type, CSV headers are misread, or an unexpected file changes the table. You then handle **partitions** separately, as shown in step 2.
+
+## 1. Ways to define a table explicitly
+
+### Option A: Athena DDL (simplest)
+Athena writes the table definition straight into the **Glue Data Catalog**.
+```sql
+CREATE EXTERNAL TABLE sales_db.sales (
+  sale_id     BIGINT,
+  customer_id BIGINT,
+  amount      DECIMAL(12,2),
+  payload     STRING
+)
+PARTITIONED BY (sale_date STRING)
+STORED AS PARQUET
+LOCATION 's3://my-bucket/sales/';
+```
+
+### Option B: Infrastructure as Code (recommended for production)
+Version-controlled and reviewable.
+
+**Terraform:**
+```hcl
+resource "aws_glue_catalog_table" "sales" {
+  name          = "sales"
+  database_name = "sales_db"
+  table_type    = "EXTERNAL_TABLE"
+
+  parameters = { classification = "parquet" }
+
+  partition_keys {
+    name = "sale_date"
+    type = "string"
+  }
+
+  storage_descriptor {
+    location      = "s3://my-bucket/sales/"
+    input_format  = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
+    output_format = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
+
+    ser_de_info {
+      serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
+    }
+
+    columns {
+      name = "sale_id"
+      type = "bigint"
+    }
+    columns {
+      name = "customer_id"
+      type = "bigint"
+    }
+    columns {
+      name = "amount"
+      type = "decimal(12,2)"
+    }
+  }
+}
+```
+**CloudFormation** (`AWS::Glue::Table`) and **AWS CDK** (`glue.CfnTable` / `@aws-cdk/aws-glue-alpha`) work the same way.
+
+### Option C: Glue API (boto3)
+```python
+import boto3
+glue = boto3.client("glue")
+
+glue.create_table(
+    DatabaseName="sales_db",
+    TableInput={
+        "Name": "sales",
+        "TableType": "EXTERNAL_TABLE",
+        "PartitionKeys": [{"Name": "sale_date", "Type": "string"}],
+        "StorageDescriptor": {
+            "Columns": [
+                {"Name": "sale_id", "Type": "bigint"},
+                {"Name": "customer_id", "Type": "bigint"},
+                {"Name": "amount", "Type": "decimal(12,2)"},
+            ],
+            "Location": "s3://my-bucket/sales/",
+            "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+            "SerdeInfo": {"SerializationLibrary":
+                "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"},
+        },
+    },
+)
+```
+
+### Option D: Let the ETL job create and update the table
+A Glue job can write data **and** register the table and new partitions itself:
+```python
+sink = glueContext.getSink(
+    connection_type="s3", path="s3://my-bucket/sales/",
+    enableUpdateCatalog=True, updateBehavior="UPDATE_IN_DATABASE",
+    partitionKeys=["sale_date"])
+sink.setFormat("glueparquet")
+sink.setCatalogInfo(catalogDatabase="sales_db", catalogTableName="sales")
+sink.writeFrame(dynamic_frame)
+```
+
+### Option E: Console
+In the Glue console, go to **Tables → Add table** and enter the columns by hand. This is fine for one-off tables.
+
+## 2. Handling partitions without crawlers
+This is the main thing crawlers did for you.
+| Method | How | Notes |
+|---|---|---|
+| **Partition projection** (best for Athena) | Table properties describe the partition pattern, so no partitions are stored at all | Athena only. Redshift Spectrum and EMR don't use it. |
+| **Add partitions from the pipeline** | `ALTER TABLE ... ADD PARTITION`, or `batch_create_partition` in boto3 after each load | Precise and cheap |
+| **Glue job with `enableUpdateCatalog`** | Option D above | Automatic when Glue writes the data |
+| **`MSCK REPAIR TABLE`** | Scans S3 for Hive-style `key=value` folders | Simple but slow on large tables |
+| **Use Apache Iceberg** | Iceberg tracks its own files and partitions | Removes the partition problem completely |
+
+**Partition projection example:**
+```sql
+ALTER TABLE sales_db.sales SET TBLPROPERTIES (
+  'projection.enabled'          = 'true',
+  'projection.sale_date.type'   = 'date',
+  'projection.sale_date.range'  = '2023-01-01,NOW',
+  'projection.sale_date.format' = 'yyyy-MM-dd',
+  'storage.location.template'   = 's3://my-bucket/sales/sale_date=${sale_date}/'
+);
+```
+
+**Iceberg table** (no crawler and no partition maintenance):
+```sql
+CREATE TABLE sales_db.sales_iceberg (
+  sale_id BIGINT, customer_id BIGINT, amount DECIMAL(12,2), sale_date DATE
+)
+PARTITIONED BY (day(sale_date))
+LOCATION 's3://my-bucket/sales_iceberg/'
+TBLPROPERTIES ('table_type' = 'ICEBERG');
+```
+
+## 3. Trade-offs
+| | Crawlers | Explicit schema |
+|---|---|---|
+| Effort to start | Low | Higher at first |
+| Accuracy of types | Can guess wrong | Exactly what you specify |
+| Schema changes | Detected automatically (sometimes unexpectedly) | You change the schema on purpose (with review) |
+| Cost | Crawler DPU charges | No crawler cost |
+| Best for | Exploring unknown data | Production pipelines |
+
+## Recommendation
+For **production**:
+- **Define tables in Terraform or CloudFormation** (or with Athena DDL).
+- **Use Iceberg**, or **partition projection** if you query with Athena.
+- **Have your pipeline register partitions** for other cases.
+
+Keep crawlers only for **exploring new or unknown data sources**, then turn what you find into an explicit definition.
