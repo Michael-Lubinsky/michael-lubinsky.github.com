@@ -659,3 +659,563 @@ The two can be **used together**, for example clustering by date plus SOS on `us
 
 **Rule of thumb:** If a query on a huge table takes seconds or minutes but returns only a handful of rows, and its query profile shows it scanning most partitions, Search Optimization is likely to help.
 
+# Snowflake Search Optimization Service (SOS)
+
+**Search Optimization Service (SOS)** is a Snowflake feature that improves query performance for highly selective queries that retrieve a small number of rows from large tables.
+
+It creates and maintains a persistent data structure called a **Search Access Path**, which helps Snowflake identify which micro-partitions might contain the requested values.
+
+It is conceptually similar to a secondary index in a traditional relational database.
+
+**Requires Snowflake Enterprise Edition or higher.**
+
+[Official Snowflake Search Optimization documentation](https://docs.snowflake.com/en/user-guide/search-optimization-service)
+
+## 1. What problem does it solve?
+
+Suppose you have an `ORDERS` table containing 10 billion rows.
+
+```sql
+CREATE TABLE orders (
+    order_id     NUMBER,
+    customer_id  NUMBER,
+    order_date   DATE,
+    country      VARCHAR,
+    email        VARCHAR,
+    amount       NUMBER(12,2)
+)
+CLUSTER BY (order_date);
+```
+
+The table is well clustered by `order_date`.
+
+This query will benefit from clustering:
+
+```sql
+SELECT *
+FROM orders
+WHERE order_date = '2025-06-15';
+```
+
+However, what happens when you execute:
+
+```sql
+SELECT *
+FROM orders
+WHERE order_id = 987654321;
+```
+
+If order IDs are randomly distributed across micro-partitions, Snowflake might need to scan almost the entire table to retrieve a single row.
+
+This is where Search Optimization becomes useful.
+
+## 2. How Search Optimization works
+
+### Without Search Optimization
+
+Suppose the table has five micro-partitions containing randomly distributed order IDs.
+
+```text
+Query: WHERE order_id = 555
+
+MP-1   [101, 789, 345, 901]    SCAN
+MP-2   [222, 888, 456, 999]    SCAN
+MP-3   [111, 555, 777, 333]    SCAN  ← Found
+MP-4   [123, 888, 234, 678]    SCAN
+MP-5   [100, 900, 444, 666]    SCAN
+```
+
+The minimum and maximum values of every micro-partition include 555 within their ranges.
+
+Snowflake cannot eliminate any of them using min/max metadata.
+
+### With Search Optimization
+
+Enable Search Optimization:
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION ON EQUALITY(order_id);
+```
+
+Snowflake builds a Search Access Path.
+
+Conceptually, it works like this:
+
+```text
+         Search Access Path
+        ┌──────────┬───────────┐
+        │ Order ID │ Partition │
+        ├──────────┼───────────┤
+        │ 101      │ MP-1      │
+        │ 222      │ MP-2      │
+        │ 555      │ MP-3      │
+        │ 678      │ MP-4      │
+        │ 900      │ MP-5      │
+        └──────────┴───────────┘
+```
+
+This is a simplified conceptual representation of the internal structure.
+
+```text
+Query: WHERE order_id = 555
+                │
+                ▼
+        Search Access Path
+                │
+                ▼
+MP-1   [101, 789, 345, 901]    SKIP
+MP-2   [222, 888, 456, 999]    SKIP
+MP-3   [111, 555, 777, 333]    SCAN
+MP-4   [123, 888, 234, 678]    SKIP
+MP-5   [100, 900, 444, 666]    SKIP
+```
+
+Snowflake can now skip unnecessary micro-partitions.
+
+The access path identifies candidate micro-partitions rather than exact physical row addresses.
+
+## 3. Performance example
+
+Suppose a table contains 10 TB of data.
+
+| Metric | Without SOS | With SOS |
+|---|---:|---:|
+| Total micro-partitions | 100,000 | 100,000 |
+| Partitions scanned | 95,000 | 10 |
+| Partitions pruned | 5,000 | 99,990 |
+| Rows returned | 1 | 1 |
+| Execution time | 90 seconds | 0.8 seconds |
+
+These are hypothetical numbers illustrating potential benefits.
+
+## 4. How to enable Search Optimization
+
+### Enable for the entire table
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION;
+```
+
+This enables equality search optimization on supported columns.
+
+### Enable for a specific column
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(order_id);
+```
+
+### Enable for multiple columns
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(order_id, customer_id, email);
+```
+
+### Enable substring search
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON SUBSTRING(email);
+```
+
+### Combine different search methods
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(order_id, customer_id),
+   SUBSTRING(email);
+```
+
+### Remove Search Optimization
+
+```sql
+ALTER TABLE orders
+DROP SEARCH OPTIMIZATION;
+```
+
+I recommend enabling it selectively on columns that benefit from it to minimize maintenance costs.
+
+## 5. What types of queries benefit?
+
+### A. Equality searches
+
+```sql
+SELECT *
+FROM orders
+WHERE order_id = 123456789;
+```
+
+```sql
+SELECT *
+FROM customers
+WHERE email = 'john@gmail.com';
+```
+
+Configuration:
+
+```sql
+ALTER TABLE customers
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(email);
+```
+
+### B. IN conditions
+
+```sql
+SELECT *
+FROM orders
+WHERE order_id IN (
+    123456,
+    789012,
+    345678
+);
+```
+
+Especially useful when the list of values is relatively small.
+
+### C. Substring searches
+
+Traditional B-tree indexes generally struggle with leading wildcards.
+
+Snowflake Search Optimization can accelerate supported substring searches.
+
+```sql
+SELECT *
+FROM customers
+WHERE email ILIKE '%gmail.com%';
+```
+
+```sql
+SELECT *
+FROM application_logs
+WHERE message LIKE '%connection timeout%';
+```
+
+Configuration:
+
+```sql
+ALTER TABLE application_logs
+ADD SEARCH OPTIMIZATION
+ON SUBSTRING(message);
+```
+
+Substring search generally requires a searchable literal substring of at least five characters.
+
+### D. Regular expressions
+
+```sql
+SELECT *
+FROM application_logs
+WHERE REGEXP_LIKE(
+    message,
+    '.*ERROR[0-9]+.*'
+);
+```
+
+Supported regular expressions can benefit when Snowflake can extract a sufficiently long required literal substring.
+
+### E. JSON and semi-structured data
+
+Suppose you have a `VARIANT` column:
+
+```sql
+CREATE TABLE events (
+    event_time TIMESTAMP,
+    payload VARIANT
+);
+```
+
+Example JSON:
+
+```json
+{
+    "user_id": 123456,
+    "country": "USA",
+    "device": "iPhone"
+}
+```
+
+Enable Search Optimization:
+
+```sql
+ALTER TABLE events
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(payload:user_id);
+```
+
+Query:
+
+```sql
+SELECT *
+FROM events
+WHERE payload:user_id::NUMBER = 123456;
+```
+
+### F. Join optimization
+
+Search Optimization can also accelerate certain equality joins.
+
+```sql
+SELECT o.*
+FROM orders o
+JOIN customers c
+    ON o.customer_id = c.customer_id
+WHERE c.email = 'john@gmail.com';
+```
+
+Suppose:
+
+- `orders` contains 10 billion rows.
+- `customers` contains 100 million rows.
+- The email filter returns one customer.
+
+Enable Search Optimization on the large table's join column:
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(customer_id);
+```
+
+Snowflake can use the small set of customer IDs produced by the filtered side of the join to locate matching micro-partitions in the large table.
+
+## 6. Search Optimization vs. Clustering
+
+This is the most important comparison.
+
+| Feature | Clustering | Search Optimization |
+|---|---|---|
+| Physical data reorganization | Yes | No |
+| Additional search structure | No | Yes |
+| Micro-partition pruning | Yes | Yes |
+| Equality searches | Good when clustered appropriately | Excellent for selective lookups |
+| Range searches | Excellent | Generally less suitable |
+| High-cardinality columns | Potentially expensive | Good candidates |
+| Low-cardinality columns | Sometimes useful | Usually limited benefit |
+| Substring searches | Limited | Supported |
+| Regular expressions | Limited | Supported patterns |
+| Selective joins | Can help | Can help |
+| Additional storage | Rewritten data retention | Search access paths |
+| Maintenance credits | Yes | Yes |
+| Automatic maintenance | Yes | Yes |
+
+### When to use clustering
+
+```sql
+SELECT SUM(amount)
+FROM orders
+WHERE order_date BETWEEN '2025-01-01'
+                     AND '2025-01-31';
+```
+
+```sql
+CLUSTER BY (order_date)
+```
+
+### When to use Search Optimization
+
+```sql
+SELECT *
+FROM orders
+WHERE order_id = 987654321;
+```
+
+```sql
+ADD SEARCH OPTIMIZATION ON EQUALITY(order_id);
+```
+
+## 7. Can you use both together?
+
+**Yes. This is particularly useful for large fact tables with different query patterns.**
+
+```sql
+CREATE TABLE orders (
+    order_id     NUMBER,
+    customer_id  NUMBER,
+    order_date   DATE,
+    country      VARCHAR,
+    email        VARCHAR,
+    amount       NUMBER(12,2)
+)
+CLUSTER BY (order_date);
+```
+
+```sql
+ALTER TABLE orders
+ADD SEARCH OPTIMIZATION
+ON EQUALITY(order_id, customer_id),
+   SUBSTRING(email);
+```
+
+Now you have three different optimization strategies:
+
+```text
+                  ORDERS TABLE
+                       │
+       ┌───────────────┼─────────────────┐
+       ▼               ▼                 ▼
+   Clustering      Search Path       Search Path
+   order_date      order_id          email
+                   customer_id
+       │               │                 │
+       ▼               ▼                 ▼
+   Date ranges     Point lookups     Substrings
+```
+
+| Query | Potential optimization |
+|---|---|
+| `WHERE order_date BETWEEN ...` | Clustering |
+| `WHERE order_id = 123` | SOS |
+| `WHERE customer_id = 456` | SOS |
+| `WHERE email LIKE '%gmail.com%'` | SOS |
+| `WHERE order_date = ... AND customer_id = ...` | Both |
+
+The Snowflake optimizer automatically decides whether to use the available access paths.
+
+## 8. Search Optimization vs. traditional indexes
+
+| Feature | PostgreSQL B-tree Index | Snowflake SOS |
+|---|---|---|
+| Separate data structure | Yes | Yes |
+| Identifies individual rows | Yes, via tuple references | Identifies candidate micro-partitions |
+| Equality lookup | Yes | Yes |
+| Range lookup | Yes | Limited suitability |
+| Leading wildcard search | Generally no | Yes, with substring optimization |
+| Enforces uniqueness | Can | No |
+| Maintenance | During database modifications | Asynchronous background service |
+| Manual rebuilding | Sometimes needed | Automatically managed |
+| Optimizer selects usage | Yes | Yes |
+
+## 9. How to estimate Search Optimization cost
+
+Before enabling it, use:
+
+```sql
+SELECT SYSTEM$ESTIMATE_SEARCH_OPTIMIZATION_COSTS(
+    'ORDERS'
+);
+```
+
+For specific columns:
+
+```sql
+SELECT SYSTEM$ESTIMATE_SEARCH_OPTIMIZATION_COSTS(
+    'ORDERS',
+    'ON EQUALITY(ORDER_ID, CUSTOMER_ID)'
+);
+```
+
+Search Optimization has three main cost components:
+
+- Initial creation of search access paths.
+- Background maintenance when data changes.
+- Additional storage for search access paths.
+
+## 10. How to monitor Search Optimization
+
+### Check configuration
+
+```sql
+SHOW TABLES LIKE 'ORDERS';
+```
+
+Look for these columns:
+
+| Column | Description |
+|---|---|
+| `search_optimization` | Whether SOS is enabled |
+| `search_optimization_progress` | Percentage of initialization completed |
+| `search_optimization_bytes` | Storage used by SOS |
+
+### Check optimized columns
+
+```sql
+DESCRIBE SEARCH OPTIMIZATION ON orders;
+```
+
+### Monitor credit consumption
+
+```sql
+SELECT
+    table_name,
+    SUM(credits_used) AS total_credits
+FROM snowflake.account_usage.search_optimization_history
+WHERE start_time >= DATEADD(
+    day, -30, CURRENT_TIMESTAMP()
+)
+GROUP BY table_name
+ORDER BY total_credits DESC;
+```
+
+### Verify query performance
+
+For controlled testing, disable persisted query result reuse:
+
+```sql
+ALTER SESSION SET USE_CACHED_RESULT = FALSE;
+```
+
+Execute your test query before and after enabling SOS, allowing initialization to finish.
+
+Compare:
+
+- Partitions scanned.
+- Bytes scanned.
+- Execution time.
+- Search Optimization access in Query Profile.
+
+Warehouse caching can still affect benchmark results.
+
+## 11. When should you use Search Optimization?
+
+| Scenario | Recommendation |
+|---|---|
+| Find one transaction among billions | ✅ Excellent |
+| Search by UUID | ✅ Excellent |
+| Search by email | ✅ Excellent |
+| Search by order ID | ✅ Excellent |
+| Search application logs by substring | ✅ Good |
+| Search JSON attributes | ✅ Good |
+| Selective fact-to-dimension join | ✅ Good |
+| Search by Boolean flag | ❌ Usually poor |
+| Full table aggregation | ❌ No benefit |
+| Retrieve 50% of a table | ❌ Usually poor |
+| Small tables | ❌ Usually unnecessary |
+| Date range reporting | Prefer clustering |
+| Heavy continuous updates | Evaluate maintenance costs |
+
+## 12. Snowflake performance optimization cheat sheet
+
+| Performance problem | Consider |
+|---|---|
+| Slow date-range queries | Clustering |
+| Slow point lookups | Search Optimization |
+| Slow substring searches | Search Optimization |
+| Repeated expensive aggregations | Materialized Views |
+| Repeated identical queries | Result Cache |
+| Insufficient memory and disk spilling | Larger warehouse |
+| High query concurrency | Multi-cluster warehouse |
+| Large eligible scans and aggregations | Query Acceleration Service |
+| Low-latency transactional lookups | Hybrid Tables |
+
+## Interview question
+
+**Does Snowflake support indexes?**
+
+A good answer is:
+
+> Standard Snowflake tables do not support traditional user-defined B-tree indexes. Snowflake uses micro-partition metadata, automatic pruning, clustering keys and Search Optimization Service to accelerate queries. Search Optimization maintains additional access paths for selective searches. Snowflake Hybrid Tables also support traditional secondary indexes.
+
+### Official documentation
+
+- [Search Optimization Service](https://docs.snowflake.com/en/user-guide/search-optimization-service)
+- [Search Optimization for joins](https://docs.snowflake.com/en/user-guide/search-optimization/join-queries)
+- [Search Optimization cost estimation](https://docs.snowflake.com/en/user-guide/search-optimization/cost-estimation)
+- [Clustering keys](https://docs.snowflake.com/en/user-guide/tables-clustering-keys)
