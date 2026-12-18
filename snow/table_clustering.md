@@ -1,6 +1,8 @@
 # Snowflake Tables
 
-Here are `CREATE TABLE` examples for each main Snowflake table type, with a comparison table at the end. The syntax is from my training knowledge, so check [docs.snowflake.com](https://docs.snowflake.com) for every option.
+<https://docs.snowflake.com>
+
+Here are `CREATE TABLE` examples for each main Snowflake table type, with a comparison table at the end.  
 
 ## 1. Permanent table (the default)
 Full Time Travel (up to 90 days on Enterprise Edition) plus Fail-safe (7 days).
