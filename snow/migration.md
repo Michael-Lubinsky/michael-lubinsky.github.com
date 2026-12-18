@@ -748,6 +748,7 @@ Also check:
 - **Special characters** (Unicode in `NVARCHAR`) and **time zones** in timestamps
 
 ## Common pitfalls
+
 | Issue | Fix |
 |---|---|
 | Glue can't connect to SQL Server | Security group self-referencing rule, routing to on-premises, port 1433 open |
@@ -768,8 +769,7 @@ Also check:
 7. Cut over: stop writes to SQL Server, run a final incremental load, validate, and switch the applications.
 
 
-# ChatGPT
-# Migrating Microsoft SQL Server to Snowflake using AWS Glue
+# ChatGPT: Migrating Microsoft SQL Server to Snowflake using AWS Glue
 
 AWS Glue provides native connectors for both Microsoft SQL Server and Snowflake. You can create a serverless ETL pipeline using **AWS Glue, PySpark, JDBC and the Snowflake connector**.
 
