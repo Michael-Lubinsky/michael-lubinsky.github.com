@@ -13,9 +13,8 @@ The AIM Migration Agent is how you drive it: an AI assistant that guides you thr
 
 **SnowConvert AI** is Snowflake's **free migration tool**. It analyzes your existing database code and **automatically converts it to Snowflake**: tables, views, stored procedures, functions and scripts. The newer "AI" version adds **AI-assisted conversion and checking** on top of the rule-based conversion engine.
 
-This is from my training knowledge. Snowflake has expanded SnowConvert quickly (it came from Snowflake's 2023 acquisition of Mobilize.Net and was rebranded "SnowConvert AI" in 2025). Check [docs.snowflake.com](https://docs.snowflake.com) for the current list of features and supported sources.
 
-## What it does
+## What SnowConvert AI does
 
 ### 1. Assessment
 - Scans your source code and produces an **inventory**: number of tables, views, procedures and lines of code
