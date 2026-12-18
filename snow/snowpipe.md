@@ -2,6 +2,8 @@
 
 <https://b-art-b.github.io/snowflake-ecosystem-2026/topics/snowflake-topic-2026-data-engineering.html#decide>
 
+<https://medium.com/towards-data-engineering/snowflake-connections-killed-our-ingestion-pipeline-heres-the-architecture-that-replaced-it-b642589d4d1f>
+
 <https://medium.com/codetodeploy/snowflake-s3-tables-iceberg-rest-catalog-2862e1f5629a>
 
 <https://www.ukfirmiq.com/blog/reading-append-only-aws-data-in-snowflake-with-iceberg>
