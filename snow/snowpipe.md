@@ -721,3 +721,338 @@ You describe **what the database should look like**, and Snowflake determines ho
 - [DCM Projects overview](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-overview)
 - [Create and deploy DCM Projects](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-use)
 - [Supported objects and limitations](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-supported-entities)
+
+  A **Snowflake Task Graph** is a collection of interconnected Snowflake tasks that execute according to defined dependencies.
+
+It is Snowflake's native implementation of a **DAG (Directed Acyclic Graph)** for workflow orchestration, conceptually similar to an Apache Airflow DAG.
+
+It allows you to build ETL/ELT pipelines entirely inside Snowflake using SQL.
+
+## 1. Example of a Task Graph
+
+Suppose you have an ETL pipeline that processes customer and order data.
+
+```text
+                 LOAD_RAW_DATA
+                  (Root Task)
+                       │
+           ┌───────────┴───────────┐
+           ▼                       ▼
+    CLEAN_CUSTOMERS           CLEAN_ORDERS
+           │                       │
+           ▼                       ▼
+   TRANSFORM_CUSTOMERS     TRANSFORM_ORDERS
+           │                       │
+           └───────────┬───────────┘
+                       ▼
+              BUILD_SALES_REPORT
+                       │
+                       ▼
+                FINALIZER_TASK
+             (Cleanup / Notify)
+```
+
+The two branches can execute in parallel.
+
+`BUILD_SALES_REPORT` waits for both transformations to complete successfully.
+
+The finalizer can execute even if a task fails.
+
+## 2. Main components
+
+| Component | Description |
+|---|---|
+| Root task | Starts the workflow |
+| Child task | Executes after its predecessors |
+| Predecessor | An upstream task dependency |
+| Parallel tasks | Independent tasks that can execute concurrently |
+| Finalizer task | Performs cleanup, logging or notifications |
+| Schedule | Determines when the root task executes |
+| WHEN | Defines a conditional execution rule |
+| AFTER | Defines dependencies between tasks |
+
+## 3. Complete SQL example
+
+Assume the stored procedures and warehouse already exist.
+
+### Step 1. Create the root task
+
+```sql
+CREATE OR REPLACE TASK load_raw_data
+    WAREHOUSE = ETL_WH
+    SCHEDULE = '60 MINUTE'
+AS
+    CALL load_raw_data_sp();
+```
+
+This task runs every hour once enabled.
+
+### Step 2. Create two parallel tasks
+
+```sql
+CREATE OR REPLACE TASK clean_customers
+    WAREHOUSE = ETL_WH
+    AFTER load_raw_data
+AS
+    CALL clean_customers_sp();
+```
+
+```sql
+CREATE OR REPLACE TASK clean_orders
+    WAREHOUSE = ETL_WH
+    AFTER load_raw_data
+AS
+    CALL clean_orders_sp();
+```
+
+Both tasks depend on `load_raw_data`.
+
+### Step 3. Create a task with multiple dependencies
+
+```sql
+CREATE OR REPLACE TASK build_sales_report
+    WAREHOUSE = ETL_WH
+    AFTER clean_customers, clean_orders
+AS
+    CALL build_sales_report_sp();
+```
+
+This task waits for both predecessor tasks.
+
+### Step 4. Create a finalizer
+
+```sql
+CREATE OR REPLACE TASK cleanup_task
+    WAREHOUSE = ETL_WH
+    FINALIZE = load_raw_data
+AS
+    CALL cleanup_sp();
+```
+
+### Step 5. Enable the entire task graph
+
+Snowflake creates tasks in a suspended state by default.
+
+```sql
+SELECT SYSTEM$TASK_DEPENDENTS_ENABLE(
+    'LOAD_RAW_DATA'
+);
+```
+
+### Step 6. Execute manually
+
+```sql
+EXECUTE TASK load_raw_data;
+```
+
+This triggers the graph without waiting for the next scheduled execution.
+
+[Snowflake Task Graph documentation](https://docs.snowflake.com/en/user-guide/tasks-graphs)
+
+## 4. Conditional execution using Streams
+
+A particularly useful combination is **Snowflake Streams + Tasks**.
+
+```sql
+CREATE OR REPLACE TASK process_orders
+    WAREHOUSE = ETL_WH
+    SCHEDULE = '5 MINUTE'
+    WHEN SYSTEM$STREAM_HAS_DATA('ORDERS_STREAM')
+AS
+    CALL process_orders_sp();
+```
+
+Snowflake checks every five minutes whether the stream potentially contains changes.
+
+You can also create a triggered task by omitting the schedule.
+
+```sql
+CREATE OR REPLACE TASK process_orders
+    WAREHOUSE = ETL_WH
+    WHEN SYSTEM$STREAM_HAS_DATA('ORDERS_STREAM')
+AS
+    CALL process_orders_sp();
+```
+
+This enables event-driven processing.
+
+```text
+       Source Table
+            │
+       INSERT/UPDATE
+            │
+            ▼
+       Snowflake Stream
+            │
+            ▼
+       Triggered Task
+            │
+       ┌────┴────┐
+       ▼         ▼
+     Task A    Task B
+       │         │
+       └────┬────┘
+            ▼
+          Task C
+```
+
+[Snowflake triggered tasks](https://docs.snowflake.com/en/user-guide/tasks-triggered)
+
+## 5. What happens if a task fails?
+
+Consider this graph:
+
+```text
+              A ✓
+             /   \
+           B ✓   C ✗
+            │     │
+           D ✓   E skipped
+             \   /
+            F skipped
+                │
+           Finalizer ✓
+```
+
+- Task C fails.
+- Task E cannot execute because its predecessor failed.
+- The independent B-D branch can continue.
+- Task F cannot execute because its dependencies were not satisfied.
+- The finalizer can still execute.
+
+### Retry a failed graph
+
+```sql
+EXECUTE TASK load_raw_data
+    RETRY LAST;
+```
+
+Snowflake can restart execution from failed tasks without rerunning previously successful tasks.
+
+### Configure automatic retries
+
+Set the following parameter on the root task:
+
+```sql
+ALTER TASK load_raw_data
+SET TASK_AUTO_RETRY_ATTEMPTS = 3;
+```
+
+[Snowflake EXECUTE TASK reference](https://docs.snowflake.com/en/sql-reference/sql/execute-task)
+
+## 6. Monitoring Task Graphs
+
+### List tasks
+
+```sql
+SHOW TASKS;
+```
+
+### View execution history
+
+```sql
+SELECT
+    name,
+    state,
+    scheduled_time,
+    completed_time,
+    error_message
+FROM TABLE(
+    INFORMATION_SCHEMA.TASK_HISTORY()
+)
+ORDER BY scheduled_time DESC;
+```
+
+### View dependencies
+
+```sql
+SELECT *
+FROM TABLE(
+    INFORMATION_SCHEMA.TASK_DEPENDENTS(
+        TASK_NAME => 'LOAD_RAW_DATA',
+        RECURSIVE => TRUE
+    )
+);
+```
+
+You can also visualize task graphs and execution history in Snowsight.
+
+## 7. Snowflake Task Graph vs. Apache Airflow
+
+| Feature | Snowflake Task Graph | Apache Airflow |
+|---|---|---|
+| Workflow definition | SQL | Python |
+| DAG dependencies | Yes | Yes |
+| Parallel execution | Yes | Yes |
+| Automatic retries | Yes | Yes |
+| Conditional execution | Yes | Yes |
+| Event-driven execution | Yes | Yes |
+| Visual monitoring | Yes | Yes |
+| External system orchestration | More limited | Extensive |
+| Dynamic task generation | Limited | Extensive |
+| Infrastructure management | Snowflake-managed | Self-hosted or managed |
+| Native Snowflake integration | Excellent | Via providers |
+| Best use case | Snowflake-centric pipelines | Cross-platform pipelines |
+
+## 8. Task Graph vs. Dynamic Tables
+
+This is another important Snowflake distinction.
+
+| Feature | Task Graph | Dynamic Tables |
+|---|---|---|
+| Approach | Procedural | Declarative |
+| Execution | Explicit tasks | Automated refresh |
+| Dependencies | Explicit `AFTER` | Inferred from queries |
+| Scheduling | Schedule or trigger | Target lag and refresh policy |
+| Stored procedures | Yes | No direct `CALL` |
+| Custom error handling | Flexible | More limited |
+| Incremental processing | Developer-defined | Managed when supported |
+| Best for | Complex workflows | SQL transformation pipelines |
+
+## 9. How it relates to Openflow and DCM
+
+Combining the Snowflake technologies we discussed:
+
+```text
+       PostgreSQL / Kafka / APIs
+                   │
+                   ▼
+           Snowflake Openflow
+             Data ingestion
+                   │
+                   ▼
+              RAW TABLES
+                   │
+                   ▼
+                STREAMS
+            Change tracking
+                   │
+                   ▼
+              TASK GRAPH
+             Orchestration
+                   │
+           ┌───────┴───────┐
+           ▼               ▼
+       Customers         Orders
+           │               │
+           └───────┬───────┘
+                   ▼
+           Analytical Tables
+                   │
+                   ▼
+              Tableau / BI
+
+    DCM manages database object definitions
+    Git manages source code versions
+```
+
+| Snowflake technology | Responsibility |
+|---|---|
+| **Openflow** | Data ingestion and integration |
+| **Streams** | Change tracking |
+| **Tasks** | Execution of SQL or procedures |
+| **Task Graphs** | Workflow orchestration |
+| **Dynamic Tables** | Declarative data transformations |
+| **DCM** | Database object deployment and change management |
+
+**My recommendation:** If your entire ETL pipeline runs inside Snowflake, consider Task Graphs before introducing Airflow. If your workflow coordinates AWS Glue, Spark, REST APIs, Kubernetes, Snowflake and other external systems, Airflow is generally a better fit.
