@@ -19,6 +19,7 @@ they are always enforced, and they close a real gap that existed at the DDL laye
 <https://medium.com/towards-data-engineering/check-constraints-are-now-generally-available-in-snowflake-heres-everything-you-need-to-know-e95c6375dcaa>
 
 <https://www.youtube.com/@snowflakedevelopers>
+<https://www.youtube.com/watch?v=tpwOkgplZls>
 
 <https://snowflakewiki.medium.com/>
 
