@@ -227,3 +227,6 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 <https://www.ness.com/blog/data-modernization-with-snowflake/>
 
 <https://dataconsultingfirms.com/insights/snowflake-migration-guide>
+
+## Migrating From SQL Server
+https://blog.devgenius.io/python-byte-loading-data-to-snowflake-from-sql-server-07a45986b21d
