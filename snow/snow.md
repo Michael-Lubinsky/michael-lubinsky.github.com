@@ -1785,6 +1785,16 @@ SQL-first transformation layer
 Version-controlled  
 Supports incremental models, tests, and documentation
 
+## Task
+
+```sql
+CREATE OR REPLACE TASK raw_to_staging
+  WAREHOUSE = transform_wh
+  SCHEDULE = 'USING CRON 0 * * * * America/New_York'  -- Every hour
+AS
+  INSERT INTO staging.events
+  SELECT * FROM raw.events_stream;
+```
 
 A **Snowflake Task** is a Snowflake object used to **automatically execute SQL or a stored procedure**, either on a schedule or when triggered by conditions/dependencies.
 
