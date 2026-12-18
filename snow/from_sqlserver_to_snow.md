@@ -1,3 +1,5 @@
+<https://dataconsultingfirms.com/insights/snowflake-migration-guide>
+
 # SnowConvert AI
 
 **SnowConvert AI** is Snowflake's **free migration tool**. It analyzes your existing database code and **automatically converts it to Snowflake**: tables, views, stored procedures, functions and scripts. The newer "AI" version adds **AI-assisted conversion and checking** on top of the rule-based conversion engine.
