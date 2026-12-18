@@ -1,4 +1,165 @@
-# Snowflake Table Clustering
+# Snowflake Tables
+
+Here are `CREATE TABLE` examples for each main Snowflake table type, with a comparison table at the end. The syntax is from my training knowledge, so check [docs.snowflake.com](https://docs.snowflake.com) for every option.
+
+## 1. Permanent table (the default)
+Full Time Travel (up to 90 days on Enterprise Edition) plus Fail-safe (7 days).
+```sql
+CREATE TABLE sales (
+  sale_id      NUMBER AUTOINCREMENT START 1 INCREMENT 1,
+  customer_id  NUMBER NOT NULL,
+  sale_date    DATE,
+  amount       NUMBER(12,2) DEFAULT 0,
+  email        VARCHAR WITH MASKING POLICY mask_email,   -- Horizon masking
+  payload      VARIANT,                                  -- semi-structured JSON
+  CONSTRAINT pk_sales PRIMARY KEY (sale_id)              -- informational only, not enforced
+)
+CLUSTER BY (sale_date)
+DATA_RETENTION_TIME_IN_DAYS = 30
+CHANGE_TRACKING = TRUE
+WITH TAG (governance.tags.sensitivity = 'confidential')
+COMMENT = 'Fact table of sales';
+```
+
+## 2. Transient table
+No Fail-safe and at most 1 day of Time Travel. Cheaper storage, good for staging or easily rebuilt data.
+```sql
+CREATE TRANSIENT TABLE stg_sales (
+  sale_id NUMBER,
+  raw     VARIANT
+)
+DATA_RETENTION_TIME_IN_DAYS = 0;
+```
+
+## 3. Temporary table
+Visible only in the current session and dropped automatically when the session ends.
+```sql
+CREATE TEMPORARY TABLE tmp_top_customers AS
+SELECT customer_id, SUM(amount) AS total
+FROM sales
+GROUP BY customer_id
+ORDER BY total DESC
+LIMIT 100;
+```
+
+## 4. Hybrid table (transactional / Unistore)
+Requires a primary key. Keys are enforced, and it supports indexes and row-level locking.
+```sql
+CREATE HYBRID TABLE orders (
+  order_id     NUMBER PRIMARY KEY,
+  customer_id  NUMBER NOT NULL,
+  status       VARCHAR(20),
+  updated_at   TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+  INDEX idx_customer (customer_id)
+);
+```
+
+## 5. Dynamic table (declarative pipeline)
+Snowflake refreshes it automatically from the query to stay within `TARGET_LAG`.
+```sql
+CREATE DYNAMIC TABLE daily_revenue
+  TARGET_LAG = '15 minutes'
+  WAREHOUSE  = transform_wh
+  REFRESH_MODE = AUTO          -- INCREMENTAL / FULL / AUTO
+AS
+SELECT sale_date, SUM(amount) AS revenue
+FROM sales
+GROUP BY sale_date;
+```
+
+## 6. External table
+Read-only and queried in place, with files staying in S3, GCS or Azure.
+```sql
+CREATE EXTERNAL TABLE ext_events (
+  event_date DATE    AS (VALUE:"event_date"::DATE),
+  user_id    NUMBER  AS (VALUE:"user_id"::NUMBER),
+  event_type VARCHAR AS (VALUE:"event_type"::VARCHAR)
+)
+PARTITION BY (event_date)
+LOCATION = @my_s3_stage/events/
+FILE_FORMAT = (TYPE = PARQUET)
+AUTO_REFRESH = TRUE;
+```
+
+## 7. Iceberg tables (open table format)
+
+**Snowflake-managed.** Snowflake is the catalog, and data is stored as Iceberg/Parquet in your own cloud storage.
+```sql
+CREATE ICEBERG TABLE iceberg_sales (
+  sale_id   NUMBER,
+  sale_date DATE,
+  amount    NUMBER(12,2)
+)
+CATALOG         = 'SNOWFLAKE'
+EXTERNAL_VOLUME = 'my_s3_volume'
+BASE_LOCATION   = 'iceberg/sales/';
+```
+
+**External catalog** (e.g. AWS Glue or Open Catalog). Read-only in Snowflake.
+```sql
+CREATE ICEBERG TABLE glue_orders
+  EXTERNAL_VOLUME    = 'my_s3_volume'
+  CATALOG            = 'glue_catalog_integration'
+  CATALOG_TABLE_NAME = 'orders';
+```
+
+## 8. Event table (logs and traces)
+Stores logs, metrics and traces from UDFs, procedures and Native Apps.
+```sql
+CREATE EVENT TABLE observability.telemetry.app_events;
+
+ALTER ACCOUNT SET EVENT_TABLE = observability.telemetry.app_events;
+```
+
+## 9. Ways to create a table from something else
+
+**CTAS (Create Table As Select):** copies structure and data.
+```sql
+CREATE TABLE sales_2025 AS
+SELECT * FROM sales WHERE YEAR(sale_date) = 2025;
+```
+
+**LIKE:** copies the structure only, with no data.
+```sql
+CREATE TABLE sales_empty LIKE sales;
+```
+
+**CLONE (zero-copy):** instant and uses no extra storage until the data changes. It can also clone a past point in time.
+```sql
+CREATE TABLE sales_dev CLONE sales;
+CREATE TABLE sales_before_fix CLONE sales AT (OFFSET => -3600);   -- 1 hour ago
+```
+
+**Schema inferred from files (`INFER_SCHEMA`):**
+```sql
+CREATE TABLE raw_customers
+USING TEMPLATE (
+  SELECT ARRAY_AGG(OBJECT_CONSTRUCT(*))
+  FROM TABLE(INFER_SCHEMA(
+    LOCATION    => '@my_s3_stage/customers/',
+    FILE_FORMAT => 'my_parquet_format'))
+);
+```
+
+**CREATE OR REPLACE / IF NOT EXISTS:**
+```sql
+CREATE OR REPLACE TABLE t (id INT);     -- drops and recreates
+CREATE TABLE IF NOT EXISTS t (id INT);  -- no-op if it already exists
+```
+
+## Quick comparison
+| Type | Data stored in | Time Travel | Fail-safe | Main use |
+|---|---|---|---|---|
+| **Permanent** | Snowflake | 0–90 days | 7 days | Production data |
+| **Transient** | Snowflake | 0–1 day | ❌ | Staging, rebuildable data |
+| **Temporary** | Snowflake (session) | 0–1 day | ❌ | Scratch work in one session |
+| **Hybrid** | Snowflake row store | Limited | Limited | Transactional, low-latency apps |
+| **Dynamic** | Snowflake | ✅ | ✅ | Auto-refreshing pipelines |
+| **External** | Your cloud storage | ❌ | ❌ | Query files in place (read-only) |
+| **Iceberg** | Your cloud storage (open format) | ✅ (managed) | ❌ | Interoperability with Spark, Trino and others |
+| **Event** | Snowflake | — | — | Logs, traces, telemetry |
+
+## Tables Clustering
 
 **Clustering in Snowflake is a technique for physically organizing table data so that rows with similar column values are stored in the same or nearby micro-partitions.**
 
