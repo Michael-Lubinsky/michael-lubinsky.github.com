@@ -1786,6 +1786,7 @@ Version-controlled
 Supports incremental models, tests, and documentation
 
 ## Task
+<https://medium.com/codex/automations-snowflake-tasks-alerts-scheduled-pipelines-from-your-ide-ffe1f7837867>
 
 ```sql
 CREATE OR REPLACE TASK raw_to_staging
