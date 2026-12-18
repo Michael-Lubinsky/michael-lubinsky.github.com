@@ -1,3 +1,483 @@
+# SnowConvert AI
+
+**SnowConvert AI** is Snowflake's **free migration tool**. It analyzes your existing database code and **automatically converts it to Snowflake**: tables, views, stored procedures, functions and scripts. The newer "AI" version adds **AI-assisted conversion and checking** on top of the rule-based conversion engine.
+
+This is from my training knowledge. Snowflake has expanded SnowConvert quickly (it came from Snowflake's 2023 acquisition of Mobilize.Net and was rebranded "SnowConvert AI" in 2025). Check [docs.snowflake.com](https://docs.snowflake.com) for the current list of features and supported sources.
+
+## What it does
+
+### 1. Assessment
+- Scans your source code and produces an **inventory**: number of tables, views, procedures and lines of code
+- Gives a **conversion readiness score** and complexity per object
+- Shows **dependencies** between objects and what can't be converted automatically
+- Helps you **estimate the effort and plan** the migration
+
+### 2. Code conversion
+- **DDL**: tables, views, sequences and constraints, with data types mapped
+- **Procedural code**: e.g. T-SQL stored procedures, functions and triggers converted to **Snowflake Scripting (SQL)** or JavaScript
+- **Scripts** such as Teradata BTEQ and SQL files
+- It parses the code properly rather than doing find-and-replace, so it understands the logic
+
+### 3. AI-assisted conversion and checking
+- Uses **Snowflake Cortex AI** to handle code the rule-based engine can't convert
+- **AI verification**: checks converted code and suggests fixes
+- Explains issues and differences in plain language
+
+### 4. Migration and validation (for some sources, e.g. SQL Server and Redshift)
+- **Deploys** converted objects into your Snowflake account
+- **Migrates data** from the source to Snowflake
+- **Validates data**: compares row counts and values between source and target
+
+### 5. Beyond database code (newer)
+- Conversion of **ETL code** (e.g. SSIS packages) to Snowflake-native pipelines or dbt
+- Repointing **BI reports** (e.g. Power BI) to Snowflake
+
+## Supported sources
+Commonly listed sources include **SQL Server**, Azure Synapse, **Oracle**, **Teradata**, Amazon **Redshift**, Google **BigQuery**, Netezza, Greenplum, Sybase IQ, PostgreSQL, Databricks SQL and Spark SQL/Hive. Check the docs for the current list and depth of support for each.
+
+## Example: SQL Server (T-SQL) → Snowflake
+**Source (T-SQL):**
+```sql
+CREATE PROCEDURE dbo.UpdateOrderStatus
+  @OrderID INT,
+  @Status  VARCHAR(20)
+AS
+BEGIN
+  SET NOCOUNT ON;
+  UPDATE dbo.Orders
+  SET Status = @Status, ModifiedAt = GETDATE()
+  WHERE OrderID = @OrderID;
+
+  IF @@ROWCOUNT = 0
+    RAISERROR('Order not found', 16, 1);
+END
+```
+
+**Converted (Snowflake Scripting).** This is an illustration. Actual SnowConvert output differs in details and adds comments.
+```sql
+CREATE OR REPLACE PROCEDURE dbo.UpdateOrderStatus (ORDERID INT, STATUS VARCHAR(20))
+RETURNS VARCHAR
+LANGUAGE SQL
+EXECUTE AS CALLER
+AS
+$$
+DECLARE
+  order_not_found EXCEPTION (-20001, 'Order not found');
+BEGIN
+  UPDATE dbo.Orders
+  SET Status = :STATUS, ModifiedAt = CURRENT_TIMESTAMP()
+  WHERE OrderID = :ORDERID;
+
+  IF (SQLROWCOUNT = 0) THEN
+    RAISE order_not_found;
+  END IF;
+END;
+$$;
+```
+
+## Markers in the converted code
+SnowConvert adds comments where you need to look:
+| Marker | Meaning |
+|---|---|
+| **EWI** (Early Warning Issue) | Couldn't convert this fully. **Must review and fix.** |
+| **FDM** (Functional Difference Message) | Converted, but may **behave slightly differently** in Snowflake |
+| **PRF** (Performance Review) | Works, but could be **slow**. Consider rewriting. |
+
+## How you use it
+- **Desktop app** (Windows/macOS) and a **CLI**, plus integration with Snowflake's VS Code extension in newer versions
+- It's **free**. You register for an access code.
+- Typical workflow: **extract the code** from the source (scripts are provided for this) → **assess** → **convert** → **fix EWIs** → **deploy** → **migrate and validate the data** → test
+
+## How it fits the SQL Server migration discussed earlier
+| Task | Tool |
+|---|---|
+| Convert DDL, views, stored procedures and functions | **SnowConvert AI** |
+| Move the data (bulk) | **AWS Glue** → S3 → `COPY INTO` (or SnowConvert's own data migration) |
+| Ongoing changes until cutover | **AWS DMS** CDC, or Snowflake Openflow / connectors |
+| Check that the data matches | SnowConvert data validation, or your own count and checksum scripts |
+
+## Limitations
+- **Not 100% automatic.** Complex procedures, dynamic SQL, cursors and some system functions often need manual work.
+- **Converted code still needs testing.** "Compiles" doesn't mean "gives the same results."
+- Code that converts to a **line-by-line translation** of procedural logic may run slowly. Sometimes it's better to rewrite it as set-based SQL.
+- AI-assisted features use **Cortex**, which may cost Snowflake credits.
+
+**In short:** SnowConvert AI handles most of the code migration (assessment, conversion and, for some sources, data migration and validation), so your team can focus on the parts that need human judgment.
+
+**SnowConvert AI is Snowflake's AI-powered database migration tool** that automates the conversion of database schemas, SQL code, stored procedures, functions and other database objects from existing database platforms to Snowflake.
+
+It can also migrate data from supported source databases, including Microsoft SQL Server.
+
+It is particularly useful when migrating legacy enterprise data warehouses and databases.
+
+[Official SnowConvert AI documentation](https://docs.snowflake.com/en/migrations/snowconvert-docs/general/about)
+
+## 1. What problem does SnowConvert AI solve?
+
+Suppose your SQL Server environment contains:
+
+- 2,000 tables
+- 500 views
+- 300 stored procedures
+- 150 user-defined functions
+- 100,000 lines of T-SQL code
+- 20 TB of data
+
+Manually converting all these objects into Snowflake-compatible SQL would require significant development and testing effort.
+
+SnowConvert AI automates much of this process.
+
+```text
+          Microsoft SQL Server
+                   │
+       Tables, Views, Procedures
+       Functions, SQL Scripts
+                   │
+                   ▼
+        ┌─────────────────────┐
+        │   SnowConvert AI    │
+        │                     │
+        │  Code assessment    │
+        │  Syntax conversion  │
+        │  Data type mapping  │
+        │  Dependency analysis│
+        │  AI remediation     │
+        │  Test generation    │
+        │  Data migration     │
+        └──────────┬──────────┘
+                   │
+                   ▼
+          Snowflake SQL Code
+                   │
+             Review / Test
+                   │
+                   ▼
+               Snowflake
+```
+
+## 2. Supported source platforms
+
+Examples of supported source technologies include:
+
+- Microsoft SQL Server
+- Oracle
+- Teradata
+- Amazon Redshift
+- PostgreSQL
+- IBM Db2
+- Google BigQuery
+- Azure Synapse Analytics
+
+The supported object types, AI conversion capabilities and data migration features vary by source platform.
+
+For **Microsoft SQL Server**, Snowflake lists the following capabilities:
+
+| Capability | Supported |
+|---|---|
+| Table conversion | Yes |
+| View conversion | Yes |
+| Stored procedure conversion | Yes |
+| Function conversion | Yes |
+| Direct database connection | Yes |
+| Extraction scripts | Yes |
+| Data migration | Yes |
+| Deployment to Snowflake | Yes |
+| AI code conversion | Yes |
+
+[SnowConvert AI supported technologies](https://docs.snowflake.com/en/migrations/snowconvert-docs/general/about)
+
+## 3. Example — SQL Server table conversion
+
+### Original SQL Server DDL
+
+```sql
+CREATE TABLE dbo.Customers (
+    CustomerID INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerName NVARCHAR(200) NOT NULL,
+    Email NVARCHAR(255),
+    Balance MONEY,
+    IsActive BIT,
+    CreatedDate DATETIME DEFAULT GETDATE()
+);
+```
+
+### Illustrative Snowflake equivalent
+
+```sql
+CREATE TABLE CUSTOMERS (
+    CUSTOMERID NUMBER(10,0) AUTOINCREMENT PRIMARY KEY,
+    CUSTOMERNAME VARCHAR(200) NOT NULL,
+    EMAIL VARCHAR(255),
+    BALANCE NUMBER(19,4),
+    ISACTIVE BOOLEAN,
+    CREATEDDATE TIMESTAMP_NTZ
+        DEFAULT CURRENT_TIMESTAMP()
+);
+```
+
+SnowConvert can automate many of these conversions.
+
+| SQL Server | Snowflake |
+|---|---|
+| `INT` | `NUMBER(10,0)` |
+| `NVARCHAR` | `VARCHAR` |
+| `MONEY` | `NUMBER(19,4)` |
+| `BIT` | `BOOLEAN` |
+| `DATETIME` | `TIMESTAMP_NTZ` |
+| `GETDATE()` | `CURRENT_TIMESTAMP()` or equivalent |
+| `IDENTITY` | `AUTOINCREMENT` |
+
+Some semantic differences require review. For example, a Snowflake standard table does not enforce primary key uniqueness.
+
+## 4. Example — Stored procedure conversion
+
+### SQL Server T-SQL
+
+```sql
+CREATE PROCEDURE dbo.GetCustomerBalance
+    @CustomerID INT
+AS
+BEGIN
+    DECLARE @Balance DECIMAL(18,2);
+
+    SELECT @Balance = SUM(Amount)
+    FROM dbo.Orders
+    WHERE CustomerID = @CustomerID;
+
+    SELECT ISNULL(@Balance, 0) AS Balance;
+END;
+```
+
+### Illustrative Snowflake Scripting equivalent
+
+```sql
+CREATE OR REPLACE PROCEDURE GetCustomerBalance(
+    P_CUSTOMERID NUMBER
+)
+RETURNS TABLE (BALANCE NUMBER(18,2))
+LANGUAGE SQL
+AS
+$$
+DECLARE
+    RES RESULTSET;
+BEGIN
+    RES := (
+        SELECT
+            COALESCE(SUM(AMOUNT), 0)::NUMBER(18,2)
+                AS BALANCE
+        FROM ORDERS
+        WHERE CUSTOMERID = :P_CUSTOMERID
+    );
+
+    RETURN TABLE(RES);
+END;
+$$;
+```
+
+Execute:
+
+```sql
+CALL GetCustomerBalance(101);
+```
+
+These examples illustrate the expected conversion. Actual generated code may differ.
+
+## 5. Common T-SQL conversions
+
+| SQL Server T-SQL | Snowflake SQL |
+|---|---|
+| `ISNULL(a,b)` | `COALESCE(a,b)` |
+| `GETDATE()` | `CURRENT_TIMESTAMP()` |
+| `LEN()` | `LENGTH()` with trailing-space considerations |
+| `NEWID()` | `UUID_STRING()` |
+| `TOP 10` | `LIMIT 10` or `TOP 10` |
+| `CHARINDEX()` | `CHARINDEX()` or `POSITION()` |
+| `CONVERT()` | `CAST()` or conversion functions |
+| `TRY_CONVERT()` | `TRY_CAST()` or `TRY_TO_*()` |
+| `#TempTable` | Temporary table |
+| `DECLARE @x INT` | `DECLARE x INTEGER` |
+| `WHILE` | Snowflake Scripting `WHILE` |
+| `TRY...CATCH` | `EXCEPTION` handling |
+| `EXEC` procedure | `CALL` |
+| Dynamic SQL | `EXECUTE IMMEDIATE` |
+| `CROSS APPLY` | Often `LATERAL` |
+| `NOLOCK` | Remove and review isolation semantics |
+
+## 6. What does AI add to SnowConvert?
+
+SnowConvert combines automated code conversion with AI-assisted remediation.
+
+### Automated conversion
+
+- SQL syntax conversion.
+- Data type mapping.
+- Database object conversion.
+- Detection of unsupported functionality.
+- Identification of behavioral differences.
+
+### AI-assisted conversion
+
+- Suggesting solutions for unsupported SQL constructs.
+- Rewriting complex procedural logic.
+- Resolving conversion issues.
+- Generating test cases.
+- Assisting with functional validation.
+
+SnowConvert reports conversion problems using categories including:
+
+| Acronym | Meaning |
+|---|---|
+| EWI | Errors, Warnings and Issues |
+| FDM | Functional Difference Messages |
+
+These help identify code requiring additional attention.
+
+## 7. Migration assessment
+
+One useful feature is assessing the migration effort before starting implementation.
+
+An illustrative assessment might look like this:
+
+| Object type | Total | Automatically converted | Requires review |
+|---|---:|---:|---:|
+| Tables | 2,000 | 1,980 | 20 |
+| Views | 500 | 460 | 40 |
+| Stored procedures | 300 | 210 | 90 |
+| Functions | 150 | 120 | 30 |
+| **Total** | **2,950** | **2,770** | **180** |
+
+These are hypothetical numbers, not guaranteed conversion rates.
+
+An assessment helps estimate:
+
+- Migration complexity.
+- Manual development effort.
+- Testing requirements.
+- Unsupported features.
+- Project duration and staffing.
+
+## 8. SnowConvert AI vs. AWS Glue vs. AWS DMS
+
+This is particularly relevant to your previous questions about SQL Server migration.
+
+| Feature | SnowConvert AI | AWS Glue | AWS DMS |
+|---|---|---|---|
+| Schema conversion | Primary capability | Custom implementation | Limited basic mapping |
+| Stored procedure conversion | Yes | No native conversion | No native conversion |
+| View conversion | Yes | Custom implementation | Limited |
+| T-SQL rewriting | Yes | No native conversion | No |
+| AI-assisted remediation | Yes | Not its primary purpose | No |
+| Initial data migration | Yes, supported sources | Yes | Yes |
+| Custom transformations | Limited compared with Spark | Excellent | Limited |
+| Continuous CDC | Use a dedicated pipeline | Custom implementation | Native |
+| PySpark processing | No | Yes | No |
+| Migration assessment | Yes | Custom implementation | Separate assessment capabilities |
+
+## 9. SnowConvert AI vs. Cortex Code
+
+Both use AI, but they address different development needs.
+
+| Feature | SnowConvert AI | Cortex Code |
+|---|---|---|
+| Primary purpose | Database migration | General Snowflake development |
+| Bulk legacy SQL conversion | Specialized | AI-assisted |
+| Migration assessment | Built-in capabilities | Can assist |
+| T-SQL conversion | Specialized | Can assist |
+| Generate new SQL | Migration-focused | Yes |
+| Develop Snowpark code | Limited focus | Yes |
+| Debug existing pipelines | Limited focus | Yes |
+| Optimize Snowflake queries | Migration-focused | Yes |
+| Develop DCM projects | Indirect workflow | Yes |
+
+## 10. Recommended architecture for your SQL Server migration
+
+Since you want to use **AWS Glue without AWS DMS**, I would combine SnowConvert AI with your native SQL Server CDC implementation.
+
+```text
+                  MS SQL SERVER
+                        │
+          ┌─────────────┴──────────────┐
+          │                            │
+    Schema and Code                   Data
+          │                            │
+          ▼                            ▼
+    SnowConvert AI             SQL Server Native CDC
+          │                            │
+    Convert T-SQL                  LSN Tracking
+          │                            │
+          ▼                            ▼
+    Snowflake SQL                  AWS Glue
+          │                         PySpark
+          ▼                            │
+       Git Repo                        ▼
+          │                       Amazon S3
+          ▼                         Parquet
+      DCM / CI-CD                      │
+          │                            ▼
+          │                     Snowflake Staging
+          │                            │
+          │                          MERGE
+          │                            │
+          └──────────────┬─────────────┘
+                         ▼
+                     SNOWFLAKE
+```
+
+### Division of responsibilities
+
+| Migration activity | Tool |
+|---|---|
+| Analyze SQL Server database | SnowConvert AI |
+| Convert table definitions | SnowConvert AI |
+| Convert views | SnowConvert AI |
+| Convert T-SQL stored procedures | SnowConvert AI |
+| Resolve complex conversion issues | SnowConvert AI / Cortex Code |
+| Version control | Git |
+| Manage Snowflake object deployments | DCM, after adapting definitions |
+| Initial data extraction | AWS Glue |
+| Capture incremental changes | SQL Server native CDC |
+| Track LSN checkpoints | Snowflake control tables |
+| Transform data | AWS Glue PySpark |
+| Persist historical batches | Amazon S3 |
+| Apply inserts, updates and deletes | Snowflake MERGE |
+| Validate migrated data | AWS Glue + Snowflake SQL |
+| Schedule pipelines | EventBridge / Step Functions |
+
+## 11. What still requires manual review?
+
+Even with AI-assisted conversion, pay particular attention to:
+
+- SQL Server clustered and nonclustered indexes.
+- Triggers.
+- SQL Server Agent jobs.
+- SSIS packages.
+- Linked servers.
+- Dynamic SQL.
+- Cursors and row-by-row processing.
+- Transaction isolation and locking.
+- Identity column behavior.
+- Collation and case sensitivity.
+- Primary and foreign key enforcement.
+- Cross-database dependencies.
+- SQL Server-specific system functions.
+
+Some legacy functionality is better redesigned using Snowflake-native features such as Streams, Tasks, Dynamic Tables, Snowpark and Hybrid Tables.
+
+## Bottom line
+
+**SnowConvert AI is a database migration accelerator that automates legacy database code conversion, assessment, remediation, testing and supported data migration.**
+
+For your specific project, I would use:
+
+- **SnowConvert AI** — schema and stored procedure migration.
+- **AWS Glue** — initial data loading and incremental CDC processing.
+- **SQL Server native CDC** — transaction log-based change capture.
+- **Snowflake MERGE** — target synchronization.
+- **DCM + Git** — deployment and version control.
+- **Cortex Code** — subsequent development and optimization.
+
+This architecture allows you to migrate SQL Server to Snowflake without requiring AWS DMS.
+
 # Migrating from SQL Server to Snowflake with AWS Glue
 
 <https://snowflakewiki.medium.com/migrating-from-sql-server-to-snowflake-handling-collation-and-constraints-b38f3390fa81>
