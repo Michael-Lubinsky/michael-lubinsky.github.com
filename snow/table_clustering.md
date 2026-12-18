@@ -582,3 +582,80 @@ Potentially faster and cheaper queries
 ```
 
 **My recommendation:** Always examine actual query history, partition pruning and clustering depth before adding a clustering key. The performance savings should justify the automatic reclustering and storage costs.
+
+
+## SOS
+
+# Search Optimization Service (SOS) in Snowflake
+
+This is from my training knowledge. Check [docs.snowflake.com](https://docs.snowflake.com) for current details and supported predicates.
+
+**Search Optimization Service** is a table-level feature that speeds up **"needle-in-a-haystack" queries**: queries on large tables that return only a few rows, such as looking up one customer, ID, email or error message among billions of rows.
+
+It needs **Enterprise Edition or higher**.
+
+## How it works
+- Snowflake stores tables in **micro-partitions** and normally skips partitions using min/max statistics. That works for ranges and sorted data, but not for finding a random value like `email = 'x@y.com'`.
+- SOS builds and maintains an extra **search access path**, a persistent index-like structure that records which micro-partitions *might* contain each value.
+- At query time, Snowflake uses it to **skip almost all partitions** and scan only the few that may match.
+- Snowflake **builds and keeps it up to date automatically** in the background, using serverless compute.
+
+## Which queries it speeds up
+| Query type | Example |
+|---|---|
+| **Equality and IN** | `WHERE user_id = 12345`, `WHERE id IN (...)` |
+| **Substring and regex** | `WHERE msg LIKE '%timeout%'`, `ILIKE`, `RLIKE` |
+| **Semi-structured fields (VARIANT, OBJECT, ARRAY)** | `WHERE payload:device.id = 'abc'`, `ARRAY_CONTAINS(...)` |
+| **Geospatial** | `ST_INTERSECTS`, `ST_CONTAINS` on GEOGRAPHY columns |
+| **Full-text search** | the `SEARCH()` function on text and log data |
+| **Some joins** | a large table joined on a selective key from a small table |
+
+## How to turn it on
+```sql
+-- For the whole table (all supported columns)
+ALTER TABLE events ADD SEARCH OPTIMIZATION;
+
+-- Better: only specific columns and methods (cheaper)
+ALTER TABLE events ADD SEARCH OPTIMIZATION
+  ON EQUALITY(user_id, email),
+     SUBSTRING(error_message),
+     EQUALITY(payload:device.id);
+
+-- Estimate the cost before enabling
+SELECT SYSTEM$ESTIMATE_SEARCH_OPTIMIZATION_COSTS('events');
+
+-- Check status and build progress
+DESCRIBE SEARCH OPTIMIZATION ON events;
+SHOW TABLES LIKE 'events';   -- search_optimization_progress column
+
+-- Remove it
+ALTER TABLE events DROP SEARCH OPTIMIZATION;
+```
+
+## Costs
+- **Storage** for the search access path. It can be noticeable, sometimes a sizable fraction of the table's size.
+- **Serverless compute** for the first build and for maintenance after every insert, update or delete. Tables that change often cost more.
+- Enabling it only on specific columns (`ON EQUALITY(col)`) keeps both costs down.
+
+## Compared with clustering
+| | Clustering key | Search Optimization |
+|---|---|---|
+| Best for | **Range** filters (dates, ranges) on 1–3 columns | **Point lookups** on many high-cardinality columns |
+| Typical query | `WHERE event_date BETWEEN ...` | `WHERE session_id = '...'` |
+| Data order | Physically re-sorts the data | Leaves data alone and adds an index-like structure |
+
+The two can be **used together**, for example clustering by date plus SOS on `user_id`.
+
+## When to use it
+✅ **Good fit:**
+- Large tables (hundreds of GB or more)
+- Selective queries that return few rows
+- Queries that run often and need to be fast, such as dashboards, APIs, log search and customer lookups
+
+❌ **Poor fit:**
+- Small tables
+- Queries that return a large share of the table
+- Tables that change constantly where lookups are rare (maintenance costs more than it saves)
+
+**Rule of thumb:** If a query on a huge table takes seconds or minutes but returns only a handful of rows, and its query profile shows it scanning most partitions, Search Optimization is likely to help.
+
