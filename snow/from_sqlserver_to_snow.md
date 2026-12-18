@@ -1,5 +1,9 @@
 # Migrating from SQL Server to Snowflake with AWS Glue
 
+<https://snowflakewiki.medium.com/migrating-from-sql-server-to-snowflake-handling-collation-and-constraints-b38f3390fa81>
+
+<https://blog.devgenius.io/python-byte-loading-data-to-snowflake-from-sql-server-07a45986b21d>
+
 ## Architecture
 There are two common designs. **Option A is recommended**, especially for large tables:
 
