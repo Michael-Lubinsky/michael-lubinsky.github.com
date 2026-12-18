@@ -10,9 +10,11 @@
 
 ## Snowpipe
 
-Snowpipe as a wrapper around the COPY command which can be called based on an event.
-<https://www.snowflake.com/en/developers/guides/getting-started-with-snowpipe/>
 
+Snowpipe as a wrapper around the COPY command which can be called based on an event.
+
+<https://www.snowflake.com/en/developers/guides/getting-started-with-snowpipe/>
+<https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro>
 
 When to choose snowpipe
 
