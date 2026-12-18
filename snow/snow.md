@@ -2,10 +2,20 @@
 ```
 Snowflake supports PRIMARY KEY, FOREIGN KEY, and UNIQUE constraints
 — but only as metadata. They are not enforced.
- NOT NULL Constraint — enforced?
+ NOT NULL Constraint is enforced?
 CHECK constraints break that pattern:
 they are always enforced, and they close a real gap that existed at the DDL layer.
 ```
+
+| Constraint | Standard Tables | Hybrid Tables |
+|---|---|---|
+| `PRIMARY KEY` | ❌ Not enforced | ✅ Enforced and required |
+| `FOREIGN KEY` | ❌ Not enforced | ✅ Enforced |
+| `UNIQUE` | ❌ Not enforced | ✅ Enforced |
+| `NOT NULL` | ✅ Enforced | ✅ Enforced |
+| `CHECK` | ✅ Enforced | ✅ Enforced |
+
+
 <https://medium.com/towards-data-engineering/check-constraints-are-now-generally-available-in-snowflake-heres-everything-you-need-to-know-e95c6375dcaa>
 
 <https://www.youtube.com/@snowflakedevelopers>
