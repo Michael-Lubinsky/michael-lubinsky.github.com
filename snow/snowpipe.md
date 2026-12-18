@@ -463,3 +463,261 @@ For someone familiar with open-source data engineering tools, the simplest menta
 **Snowflake Openflow ≈ Managed Apache NiFi + prebuilt connectors + CDC + Snowflake integration.**
 
 Its biggest advantage is the combination of prebuilt connectors and the flexibility to develop custom data pipelines using the underlying NiFi framework.
+
+
+**DCM stands for Database Change Management.** Snowflake DCM Projects is a native Snowflake framework for managing database objects as code using a declarative approach.
+
+Think of it as **Terraform for Snowflake database objects**, using SQL instead of HCL.
+
+It provides functionality similar to Flyway, Liquibase, schemachange and Terraform.
+
+[Official Snowflake DCM documentation](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-overview)
+
+## 1. What problem does DCM solve?
+
+Suppose you have three Snowflake environments:
+
+- DEV
+- QA
+- PROD
+
+You want to ensure that database schemas, tables, views and other objects are consistent across environments.
+
+Traditionally, developers maintain migration scripts:
+
+```text
+V001__create_database.sql
+V002__create_schema.sql
+V003__create_customers.sql
+V004__add_email_column.sql
+V005__create_orders.sql
+V006__modify_customer_view.sql
+```
+
+With DCM, you maintain the **desired final state** of your database objects, and Snowflake calculates the changes required to reach that state.
+
+## 2. Imperative vs. declarative approach
+
+### Traditional approach (imperative)
+
+First deployment:
+
+```sql
+CREATE TABLE customers (
+    id NUMBER,
+    name VARCHAR
+);
+```
+
+Second deployment:
+
+```sql
+ALTER TABLE customers
+ADD COLUMN email VARCHAR;
+```
+
+Third deployment:
+
+```sql
+ALTER TABLE customers
+ADD COLUMN created_at TIMESTAMP;
+```
+
+### DCM approach (declarative)
+
+You maintain a single definition:
+
+```sql
+DEFINE TABLE MY_DB.PUBLIC.CUSTOMERS (
+    ID NUMBER,
+    NAME VARCHAR,
+    EMAIL VARCHAR,
+    CREATED_AT TIMESTAMP
+);
+```
+
+Snowflake compares this definition with the existing table and determines which changes are necessary.
+
+Notice the new **`DEFINE`** keyword.
+
+## 3. How DCM works
+
+```text
+       Git Repository
+              │
+              ▼
+       DCM Project
+       SQL definitions
+              │
+              ▼
+           PLAN
+              │
+       Compare desired
+       and actual state
+              │
+              ▼
+       Review changes
+              │
+              ▼
+           DEPLOY
+              │
+              ▼
+      Snowflake Database
+```
+
+There are two principal operations.
+
+| Operation | Purpose | Terraform equivalent |
+|---|---|---|
+| `PLAN` | Preview required changes | `terraform plan` |
+| `DEPLOY` | Apply required changes | `terraform apply` |
+
+For example, a plan might identify the following changes (illustrative output):
+
+```diff
++ CREATE TABLE ORDERS
++ ADD COLUMN CUSTOMERS.EMAIL
+~ MODIFY VIEW CUSTOMER_SUMMARY
+- DROP TABLE OLD_TRANSACTIONS
+```
+
+You can review potentially destructive changes before deployment.
+
+## 4. DCM project structure
+
+A typical project might look like this:
+
+```text
+my_snowflake_project/
+│
+├── manifest.yml
+│
+└── definitions/
+    ├── databases.sql
+    ├── schemas.sql
+    ├── tables/
+    │   ├── customers.sql
+    │   └── orders.sql
+    ├── views/
+    │   └── customer_summary.sql
+    └── tasks/
+        └── daily_processing.sql
+```
+
+You can store these files in Git and integrate deployment into a CI/CD pipeline.
+
+## 5. DCM vs. Flyway vs. Terraform vs. dbt
+
+| Feature | Snowflake DCM | Flyway | Terraform | dbt |
+|---|---|---|---|---|
+| Approach | Declarative | Migration-based | Declarative | Declarative models |
+| Language | SQL | SQL/Java | HCL | SQL/Jinja |
+| Native Snowflake feature | Yes | No | No | No |
+| Schema management | Yes | Yes | Yes | Partial |
+| Data transformation | Limited focus | Via scripts | No | Primary purpose |
+| Drift detection | Yes | Depends on edition/tooling | Yes | Limited |
+| Requires migration scripts | No | Yes | No | No |
+| External state file | No | No | Yes | No |
+| Git integration | Yes | Yes | Yes | Yes |
+| CI/CD integration | Yes | Yes | Yes | Yes |
+
+## 6. What is schema drift?
+
+Suppose your Git repository contains:
+
+```sql
+DEFINE TABLE MY_DB.PUBLIC.CUSTOMERS (
+    ID NUMBER,
+    NAME VARCHAR
+);
+```
+
+Someone manually executes in production:
+
+```sql
+ALTER TABLE MY_DB.PUBLIC.CUSTOMERS
+ADD COLUMN PHONE VARCHAR;
+```
+
+Now production differs from the definition stored in Git.
+
+This is called **schema drift**.
+
+DCM can detect this discrepancy during the next `PLAN` operation.
+
+## 7. Can DCM replace dbt?
+
+They have different primary responsibilities.
+
+| Responsibility | Recommended tool |
+|---|---|
+| Database creation | DCM |
+| Schema creation | DCM |
+| Base table definitions | DCM |
+| Database schema evolution | DCM |
+| Analytical SQL transformations | dbt |
+| Data quality tests | dbt |
+| Analytical model documentation | dbt |
+| External cloud infrastructure | Terraform |
+| Data ingestion | Openflow |
+
+DCM and dbt can coexist. You should avoid having both tools independently manage the same database objects.
+
+## 8. Limitations
+
+DCM currently has limitations on certain operations, including:
+
+- Reordering table columns.
+- Changing columns to incompatible data types.
+- Managing certain search optimization settings.
+- Managing certain tags and policies on tables and columns.
+
+Review deployment plans carefully, particularly for changes that could result in data loss.
+
+[Supported DCM entities and limitations](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-supported-entities)
+
+## 9. Modern Snowflake architecture
+
+Combining the technologies we have discussed:
+
+```text
+PostgreSQL / MySQL / Kafka / APIs
+                 │
+                 ▼
+        Snowflake Openflow
+          Data ingestion
+                 │
+                 ▼
+          Snowflake RAW
+                 │
+                 ▼
+                dbt
+         Transformations
+                 │
+                 ▼
+        Analytical Tables
+                 │
+                 ▼
+          Tableau / Power BI
+
+
+       Management and DevOps
+    ┌──────────────────────────┐
+    │ Git       Version control│
+    │ DCM       Database objects│
+    │ Terraform Infrastructure │
+    │ CI/CD     Deployment     │
+    └──────────────────────────┘
+```
+
+## Bottom line
+
+If you are familiar with **schemachange or Flyway**, the biggest difference is that DCM eliminates the need to manually maintain a sequence of migration scripts for supported declarative changes.
+
+You describe **what the database should look like**, and Snowflake determines how to get there.
+
+### Official resources
+
+- [DCM Projects overview](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-overview)
+- [Create and deploy DCM Projects](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-use)
+- [Supported objects and limitations](https://docs.snowflake.com/en/user-guide/dcm-projects/dcm-projects-supported-entities)
