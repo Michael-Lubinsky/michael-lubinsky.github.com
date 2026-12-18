@@ -524,6 +524,7 @@ SQL Server ──JDBC──► Glue Spark job ──Snowflake connector──►
 Create the target tables yourself instead of letting tools guess. **SnowConvert**, Snowflake's free migration tool, can convert SQL Server DDL and T-SQL code automatically.
 
 Key type mappings:
+
 | SQL Server | Snowflake |
 |---|---|
 | `INT`, `BIGINT`, `SMALLINT`, `TINYINT` | `NUMBER(38,0)` (or `INT`) |
