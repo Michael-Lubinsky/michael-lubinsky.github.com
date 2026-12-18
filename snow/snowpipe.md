@@ -233,3 +233,6 @@ Use `insertReport` or `COPY_HISTORY` to confirm the rows were loaded.
 <https://snowflakewiki.medium.com/migrating-from-sql-server-to-snowflake-handling-collation-and-constraints-b38f3390fa81>
 
 <https://blog.devgenius.io/python-byte-loading-data-to-snowflake-from-sql-server-07a45986b21d>
+
+<img width="1138" height="1550" alt="image" src="https://github.com/user-attachments/assets/fcbb445b-bc23-4ad2-a78c-cc38a8047c89" />
+
