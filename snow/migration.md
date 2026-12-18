@@ -2841,3 +2841,381 @@ The code above is an implementation template. It has not been tested against you
 1. Use native SQL Server CDC with LSN-based extraction instead of timestamp-based incremental loading.
 2. Use `fn_cdc_get_net_changes` with `'all with merge'` for current-state replication.
 3. Commit the Snowflake MERGE and CDC checkpoint update in a single transaction to prevent data loss during recovery.
+
+
+# SQL Server Change Data Capture (CDC)
+
+**Change Data Capture (CDC)** is a built-in SQL Server feature that automatically captures changes made to selected database tables by reading the transaction log.
+
+It captures three types of operations:
+
+- **INSERT** — new records.
+- **UPDATE** — previous and new values.
+- **DELETE** — deleted records.
+
+CDC is commonly used for incremental ETL, data replication, data warehouse synchronization and change history.
+
+## 1. How SQL Server CDC works
+
+```text
+              Application
+                   │
+          INSERT / UPDATE / DELETE
+                   │
+                   ▼
+          ┌─────────────────┐
+          │ dbo.Customers   │
+          └────────┬────────┘
+                   │
+                   ▼
+          ┌─────────────────┐
+          │ Transaction Log │
+          │    (.ldf)       │
+          └────────┬────────┘
+                   │
+             CDC Capture Job
+                   │
+                   ▼
+          ┌─────────────────────┐
+          │ cdc.dbo_Customers_CT│
+          │   Change Table      │
+          └────────┬────────────┘
+                   │
+             AWS Glue / ETL
+                   │
+                   ▼
+               Snowflake
+```
+
+CDC works asynchronously. The capture process reads committed changes from the transaction log and writes them into dedicated change tables.
+
+It does not require application modifications, triggers or a `ModifiedDate` column.
+
+[Microsoft SQL Server CDC documentation](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server?view=sql-server-ver17)
+
+## 2. Practical example
+
+Suppose we have a SQL Server table:
+
+```sql
+CREATE TABLE dbo.Customers (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    Balance DECIMAL(10,2)
+);
+```
+
+After enabling CDC, execute three transactions.
+
+### INSERT
+
+```sql
+INSERT INTO dbo.Customers
+VALUES (101, 'John', 1000);
+```
+
+### UPDATE
+
+```sql
+UPDATE dbo.Customers
+SET Balance = 1500
+WHERE CustomerID = 101;
+```
+
+### DELETE
+
+```sql
+DELETE FROM dbo.Customers
+WHERE CustomerID = 101;
+```
+
+The original table is now empty, but the CDC change table contains the history of these operations while they remain within retention.
+
+### CDC change table
+
+| LSN | Operation | CustomerID | Name | Balance |
+|---|---:|---:|---|---:|
+| 100 | 2 | 101 | John | 1000 |
+| 101 | 3 | 101 | John | 1000 |
+| 101 | 4 | 101 | John | 1500 |
+| 102 | 1 | 101 | John | 1500 |
+
+LSN values are simplified for illustration.
+
+### CDC operation codes
+
+| Code | Meaning |
+|---:|---|
+| 1 | DELETE |
+| 2 | INSERT |
+| 3 | UPDATE — before image |
+| 4 | UPDATE — after image |
+
+Notice that an UPDATE produces **two records**, allowing you to see both the old and new values.
+
+## 3. How to enable CDC
+
+CDC must be enabled at two levels.
+
+### Step 1. Database level
+
+```sql
+USE SalesDB;
+GO
+
+EXEC sys.sp_cdc_enable_db;
+GO
+```
+
+Verify:
+
+```sql
+SELECT name, is_cdc_enabled
+FROM sys.databases
+WHERE name = 'SalesDB';
+```
+
+### Step 2. Table level
+
+```sql
+EXEC sys.sp_cdc_enable_table
+    @source_schema = N'dbo',
+    @source_name = N'Customers',
+    @role_name = N'cdc_reader',
+    @supports_net_changes = 1;
+GO
+```
+
+Verify:
+
+```sql
+SELECT name, is_tracked_by_cdc
+FROM sys.tables
+WHERE name = 'Customers';
+```
+
+For conventional SQL Server installations, ensure SQL Server Agent is running.
+
+## 4. What objects does CDC create?
+
+SQL Server automatically creates several database objects.
+
+| Object | Purpose |
+|---|---|
+| `cdc` | Dedicated database schema |
+| `cdc.dbo_Customers_CT` | Change table |
+| `cdc.change_tables` | CDC-enabled table metadata |
+| `cdc.captured_columns` | Captured column metadata |
+| `cdc.lsn_time_mapping` | Mapping between LSN and transaction time |
+| `cdc.fn_cdc_get_all_changes_dbo_Customers` | Retrieve individual changes |
+| `cdc.fn_cdc_get_net_changes_dbo_Customers` | Retrieve consolidated changes |
+
+## 5. What is LSN?
+
+**LSN stands for Log Sequence Number.**
+
+It identifies a position in the SQL Server transaction log.
+
+Example:
+
+```text
+0x00000027000000AB0003
+```
+
+LSNs allow ETL applications to remember which changes they have already processed.
+
+```text
+Transaction Log
+──────────────────────────────────────────►
+
+ LSN100      LSN200      LSN300      LSN400
+    │           │           │           │
+    └───────────┘           │           │
+       ETL Run 1            │           │
+                └───────────┘           │
+                   ETL Run 2            │
+                            └───────────┘
+                               ETL Run 3
+```
+
+### Useful CDC functions
+
+```sql
+-- Earliest available CDC LSN for this table
+SELECT sys.fn_cdc_get_min_lsn('dbo_Customers');
+```
+
+```sql
+-- Latest LSN processed by CDC
+SELECT sys.fn_cdc_get_max_lsn();
+```
+
+```sql
+-- Convert LSN to transaction commit time
+SELECT sys.fn_cdc_map_lsn_to_time(
+    sys.fn_cdc_get_max_lsn()
+);
+```
+
+## 6. How to read CDC changes
+
+### Get all changes
+
+```sql
+DECLARE @from_lsn BINARY(10);
+DECLARE @to_lsn BINARY(10);
+
+SET @from_lsn =
+    sys.fn_cdc_get_min_lsn('dbo_Customers');
+
+SET @to_lsn =
+    sys.fn_cdc_get_max_lsn();
+
+SELECT *
+FROM cdc.fn_cdc_get_all_changes_dbo_Customers(
+    @from_lsn,
+    @to_lsn,
+    'all update old'
+);
+```
+
+### Get net changes
+
+```sql
+DECLARE @from_lsn BINARY(10);
+DECLARE @to_lsn BINARY(10);
+
+SET @from_lsn =
+    sys.fn_cdc_get_min_lsn('dbo_Customers');
+
+SET @to_lsn =
+    sys.fn_cdc_get_max_lsn();
+
+SELECT *
+FROM cdc.fn_cdc_get_net_changes_dbo_Customers(
+    @from_lsn,
+    @to_lsn,
+    'all with merge'
+);
+```
+
+### All changes vs. net changes
+
+Suppose a customer's balance changes four times.
+
+| Transaction | Balance |
+|---|---:|
+| INSERT | 100 |
+| UPDATE | 200 |
+| UPDATE | 300 |
+| UPDATE | 400 |
+
+| Feature | All changes | Net changes |
+|---|---|---|
+| Intermediate changes | Preserved | Consolidated |
+| Final balance | Available | 400 |
+| Data volume | Higher | Lower |
+| Audit history | Suitable | Unsuitable |
+| SCD Type 2 | Suitable | Generally unsuitable |
+| Current-state replication | Supported | Recommended |
+
+With `'all with merge'`, net changes return two operation codes:
+
+- `1` — DELETE.
+- `5` — INSERT or UPDATE.
+
+This is particularly convenient for Snowflake `MERGE`.
+
+## 7. CDC background jobs
+
+SQL Server normally creates two SQL Server Agent jobs for CDC.
+
+| Job | Responsibility |
+|---|---|
+| Capture job | Reads transaction log and populates change tables |
+| Cleanup job | Removes expired change records |
+
+Inspect them using:
+
+```sql
+EXEC sys.sp_cdc_help_jobs;
+```
+
+### CDC retention period
+
+The default retention period is **3 days (4,320 minutes)**.
+
+To configure seven days:
+
+```sql
+EXEC sys.sp_cdc_change_job
+    @job_type = N'cleanup',
+    @retention = 10080;
+```
+
+Retention is important because if your ETL pipeline stops longer than the available CDC history, you may need to reload the source data.
+
+## 8. CDC vs. Change Tracking vs. Triggers
+
+SQL Server provides several mechanisms for identifying data changes.
+
+| Feature | CDC | Change Tracking | Triggers | ModifiedDate |
+|---|---|---|---|---|
+| Captures INSERT | Yes | Yes | Yes | Yes |
+| Captures UPDATE | Yes | Yes | Yes | Yes |
+| Captures DELETE | Yes | Yes | Yes | No |
+| Previous values | Yes | No | Yes, if implemented | No |
+| New values stored separately | Yes | No | If implemented | No |
+| Complete intermediate history | Yes, within retention | No | If implemented | No |
+| Transaction log reader | Yes | No | No | No |
+| Asynchronous capture | Yes | No | No | No |
+| Requires custom logic | Minimal | Minimal | Yes | Usually |
+| Application changes | No | No | No | Possibly |
+
+## 9. Using CDC with AWS Glue and Snowflake
+
+For your migration project, the architecture would be:
+
+```text
+SQL Server CDC
+      │
+      │ JDBC
+      ▼
+ AWS Glue PySpark
+      │
+      ├── Read saved LSN from Snowflake
+      ├── Get maximum CDC LSN
+      ├── Extract net changes
+      ├── Transform data
+      └── Write staging table
+               │
+               ▼
+        Snowflake MERGE
+               │
+         Save new LSN
+```
+
+The most important rule is to save the new LSN only when the target changes have been successfully applied, ideally in the same transaction.
+
+This allows you to implement incremental replication **without AWS DMS, Kafka or Debezium**.
+
+## 10. SQL Server CDC vs. Snowflake Streams
+
+Since we have also discussed Snowflake Streams, there is a useful conceptual similarity.
+
+| Feature | SQL Server CDC | Snowflake Streams |
+|---|---|---|
+| Purpose | Capture data changes | Track data changes |
+| Underlying mechanism | Transaction log | Table version metadata and offsets |
+| Change storage | Dedicated CDC tables | Underlying table version history |
+| Checkpoint | LSN | Stream offset |
+| INSERT detection | Yes | Yes |
+| UPDATE detection | Yes | Yes |
+| DELETE detection | Yes | Yes, standard streams |
+| Intermediate event history | Available via all changes | Generally net changes between offsets |
+| Checkpoint management | Consumer-managed | Snowflake-managed on committed consumption |
+| Typical consumer | Glue, SSIS, ETL | Snowflake Tasks and MERGE |
+
+## Interview answer
+
+**SQL Server CDC is a transaction-log-based, asynchronous mechanism that captures committed INSERT, UPDATE and DELETE operations from selected source tables and stores them in dedicated change tables. It uses Log Sequence Numbers (LSNs) to support incremental data extraction, replication and data warehouse synchronization without requiring application changes or triggers.**
