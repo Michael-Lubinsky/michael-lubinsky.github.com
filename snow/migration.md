@@ -1,3 +1,12 @@
+## Migration
+<https://www.snowflake.com/en/migrate-to-the-cloud/3-steps-accelerate-data-warehouse-migrations-snowflake/>
+
+Snowflake AIM is Snowflake's migration and modernization platform. It brings together the capabilities of SnowConvert AI, the Snowpark Migration Accelerator and Datometry into a single, enhanced AI-powered platform.
+
+If you've evaluated Snowflake migration tooling before, you probably know the name SnowConvert — so it's worth being clear about what happened to it. SnowConvert is no longer a standalone product. The IP from SnowConvert has become the deterministic code-conversion engine inside AIM, translating source SQL to Snowflake SQL the same way every time. AIM is the single migration product Snowflake offers, and it runs the entire workflow around that engine.
+
+The AIM Migration Agent is how you drive it: an AI assistant that guides you through an end-to-end migration conversationally. It runs inside Snowflake CoCo, Snowflake's agentic development environment, and ships with the CLI. There's no separate download and no setup engagement; it installs its own dependencies on first run.
+
 <https://dataconsultingfirms.com/insights/snowflake-migration-guide>
 
 # SnowConvert AI
