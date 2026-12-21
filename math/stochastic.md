@@ -7,6 +7,8 @@
 
 <https://en.wikipedia.org/wiki/Gaussian_process>
 
+<https://peterroelants.github.io/posts/gaussian-process-tutorial/>
+
 <https://news.ycombinator.com/item?id=45116849> Random Walk in 10 dimentions
 
 https://hpaulkeeler.com/wp-content/uploads/2018/08/PoissonPointProcess.pdf
