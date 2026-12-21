@@ -4,6 +4,8 @@
 
 <https://bricksters.org/>
 
+<https://databricks-industry-solutions.github.io/databricks-reference-architecture/app/index.html>
+
 <https://www.oreilly.com/library/view/databricks-certified-data/9781098166823/>
 
 <https://dmux.github.io/minilake/>
