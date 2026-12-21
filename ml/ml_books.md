@@ -16,7 +16,7 @@
 
 <https://dataminingbook.info/book_html/>
 
-<https://arxiv.org/abs/1803.08823>
+<https://arxiv.org/abs/1803.08823> A high-bias, low-variance introduction to Machine Learning for physicists
 
 <https://github.com/merlihson/scientific-resources/tree/main/learning-materials/machine%20learning>
 
