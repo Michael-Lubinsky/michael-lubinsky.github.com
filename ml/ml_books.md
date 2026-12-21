@@ -16,6 +16,8 @@
 
 <https://dataminingbook.info/book_html/>
 
+<https://arxiv.org/abs/1803.08823>
+
 <https://github.com/merlihson/scientific-resources/tree/main/learning-materials/machine%20learning>
 
 <https://github.com/merlihson/scientific-resources/blob/main/learning-materials>
