@@ -22,7 +22,7 @@
 
 <https://github.com/merlihson/scientific-resources/blob/main/learning-materials>
 
-<https://arxiv.org/abs/2310.20360>
+<https://arxiv.org/abs/2310.20360> Mathematical Introduction to Deep Learning: Methods, Implementations, and Theory
 
 <https://lambda.com/ai-systems-book>
 
