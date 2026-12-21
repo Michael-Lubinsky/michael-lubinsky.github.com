@@ -3,6 +3,8 @@
 
 <https://arxiv.org/abs/2412.05265>
 
+<https://web.mit.edu/dimitrib/www/RLbook.html>
+
 <https://rltheorybook.github.io/>
 
 <https://rl-handbook.com/>
