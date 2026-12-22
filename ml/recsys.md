@@ -10,6 +10,7 @@
 
 <https://habr.com/ru/companies/avito/articles/1090584/>
 
+<https://habr.com/ru/articles/1122188/>
 
 <https://medium.com/data-and-beyond/building-a-production-style-recommender-system-from-scratch-and-actually-testing-it-4745bf30257f>
 
