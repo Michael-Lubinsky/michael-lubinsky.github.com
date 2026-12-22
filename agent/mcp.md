@@ -12,6 +12,8 @@
 
 <https://habr.com/ru/articles/1116046/>
 
+https://habr.com/ru/articles/1123550/. MCP and CRUD problem
+
 <https://habr.com/ru/companies/bothub/articles/1116610/>
 
  MCP provides a standardized, portable interface for external data/tools (the infrastructure),  
