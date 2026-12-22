@@ -15,7 +15,9 @@ $$
 $$
 
 Both representations converge for
-$$\operatorname{Re}(s)>1$$
+$$
+\mathrm{Re}(s) > 1
+$$
 
 ## Step-by-step derivation
 
