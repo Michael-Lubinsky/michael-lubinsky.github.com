@@ -182,3 +182,57 @@ $$
 
 This is one of the most beautiful connections in mathematics between
 **prime numbers, infinite series, and the geometry of a circle**. 
+
+
+## Basel Problem
+I believe the article you are looking for is **“Evaluating ζ(2)” by Robin Chapman**.
+
+It contains **14 different proofs** of the famous Basel problem:
+
+$$
+\boxed{\sum_{n=1}^{\infty}\frac{1}{n^2}
+=\frac{\pi^2}{6}}
+$$
+
+### 1. Evaluating ζ(2) — Robin Chapman
+
+**[Download PDF — University of Exeter](https://empslocal.ex.ac.uk/people/staff/rjchapma/etc/zeta2.pdf)**
+
+The article includes proofs using:
+
+- Double integrals
+- Inverse sine power series
+- Fourier series
+- Infinite products
+- Complex analysis and residues
+- Trigonometric inequalities
+- Number theory
+- Representations of integers as sums of four squares
+
+### 2. The Basel Problem — Numerous Proofs
+
+**[Download PDF — Carnegie Mellon University](https://www.math.cmu.edu/~bwsulliv/basel-problem.pdf)**
+
+Author: Brendan W. Sullivan
+
+A 53-page presentation exploring multiple approaches to the Basel problem.
+
+### 3. Mathematics Stack Exchange — Different ways to prove the Basel problem
+
+**[Collection of different proofs](https://math.stackexchange.com/questions/8337/different-ways-to-prove-sum-k-1-infty-frac1k2-frac-pi26-the-b)**
+
+An extensive community collection of mathematical proofs, including some unusual and elegant approaches.
+
+### 4. Basel Problem — A Physicist's Solution (arXiv)
+
+**[arXiv:1908.07518](https://arxiv.org/abs/1908.07518)**
+
+An interesting approach from physics. The introduction also mentions a bibliography containing more than 80 references related to proofs of the Basel problem.
+
+### 5. New Proofs of the Basel Problem Using Stochastic Processes
+
+**[arXiv:2103.13249](https://arxiv.org/abs/2103.13249)**
+
+An interesting collection of probabilistic approaches.
+
+ 
