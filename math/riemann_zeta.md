@@ -103,8 +103,7 @@ Or equivalently:
 
 $$
 \boxed{
-\sum_{n=1}^{\infty}\frac1{n^s}
-=
+\sum_{n=1}^{\infty}\frac1{n^s}=
 \prod_{p\text{ prime}}\frac{p^s}{p^s-1}
 }
 $$
@@ -161,8 +160,7 @@ Using the Euler product:
 
 $$
 \boxed{
-\frac{\pi^2}{6}
-=
+\frac{\pi^2}{6}=
 \frac43\cdot
 \frac98\cdot
 \frac{25}{24}\cdot
