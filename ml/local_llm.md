@@ -6,6 +6,8 @@
 
 <https://habr.com/ru/articles/1119360/>
 
+
+
 <https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth>
 
 <https://news.ycombinator.com/item?id=50603845>
@@ -81,6 +83,8 @@ https://habr.com/ru/companies/selectel/articles/1005504/  Собственная
 ### llama.cpp
 
 <https://habr.com/ru/articles/1057528/>  llama.cpp
+
+https://habr.com/ru/articles/1114766/
 
 <https://habr.com/ru/articles/1119386/>
 
