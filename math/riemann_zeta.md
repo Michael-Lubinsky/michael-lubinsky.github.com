@@ -14,7 +14,8 @@ $$
 \boxed{\zeta(s)=\prod_{p\text{ prime}}\frac{1}{1-p^{-s}}}
 $$
 
-Both representations converge for $$\operatorname{Re}(s)>1$$.
+Both representations converge for
+$$\operatorname{Re}(s)>1$$
 
 ## Step-by-step derivation
 
