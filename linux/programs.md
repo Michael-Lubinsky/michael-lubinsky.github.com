@@ -117,6 +117,7 @@ Djvu to PDF convertor
 <https://vak.dreamwidth.org/1607376.html#comments>
 <https://habr.com/ru/articles/1104458/>
 
+https://github.com/SteveTheKiller/KillerPDF PDF EDITOR
 ### PDF parser
 <https://github.com/opendataloader-project/opendataloader-pdf>
 
