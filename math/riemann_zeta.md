@@ -185,7 +185,8 @@ This is one of the most beautiful connections in mathematics between
 
 
 ## Basel Problem
-I believe the article you are looking for is **“Evaluating ζ(2)” by Robin Chapman**.
+
+**“Evaluating ζ(2)” by Robin Chapman**.
 
 It contains **14 different proofs** of the famous Basel problem:
 
