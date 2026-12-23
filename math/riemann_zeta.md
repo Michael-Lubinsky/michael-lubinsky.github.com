@@ -1,7 +1,7 @@
 
 # Riemann Zeta Function and Euler Product Formula
 
-<https://arxiv.org/abs/2612.03144>
+<https://hidden-phenomena.com/articles/rh>
 
 The Riemann zeta function is defined as an infinite sum:
 
