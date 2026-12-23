@@ -64,6 +64,8 @@ AI-powered streaming analytics platform that answers business questions in plain
 ### C4 
 <https://habr.com/ru/articles/1082254/> C4 полный гайд по моделированию архитектуры 
 
+<https://habr.com/ru/companies/ibs/articles/1122764/>
+
 <https://habr.com/ru/companies/piter/articles/1097238/> C4
 
 <https://habr.com/ru/articles/1097224/>
