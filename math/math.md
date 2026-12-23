@@ -298,6 +298,8 @@ Optimization Theory For Computer Science and Machine Learning (~2,000 pages)
 <https://www.youtube.com/watch?v=Fb2ei6lD-d8>
 
 ### Koopman Operator
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/a3e23100-c6a5-4fe3-b88d-caf9dc06a8bf" />
+
 <https://www.youtube.com/watch?v=bPvLRppwB9o>
 <https://fluids.ac.uk/files/meetings/KoopmanNotes.1575558616.pdf>  
 <https://www.annualreviews.org/content/journals/10.1146/annurev-control-071020-010108>  
