@@ -4,6 +4,8 @@
 
 <https://joecode.com/2026-08-19-sqlite3/> Sqlite for everything
 
+<https://www.reddit.com/r/Python/comments/1wowf4q/sqlite_in_production_why_wal_mode_busy_timeout/>
+
 ###	Prefer STRICT tables in SQLite
 <https://evanhahn.com/prefer-strict-tables-in-sqlite/>
 <https://news.ycombinator.com/item?id=48873940>
