@@ -8,6 +8,8 @@
 
 <https://arxiv.org/abs/1805.05052> ML basics
 
+<https://arxiv.org/abs/1709.02840>
+
 <https://arxiv.org/abs/2201.00650> Deep Learning Interviews: Hundreds of fully solved job interview questions from a wide range of key topics in AI
 
 <https://huyenchip.com/ml-interviews-book>
