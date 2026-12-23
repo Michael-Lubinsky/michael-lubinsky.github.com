@@ -7,6 +7,8 @@
 Translation:
 <https://habr.com/ru/articles/1119184/>
 
+<https://haggair.github.io/agentic-ai-course/>
+
 <https://habr.com/ru/articles/1116592/>
 
 <https://habr.com/ru/companies/alfa/articles/1117288/>
