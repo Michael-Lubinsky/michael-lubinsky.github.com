@@ -1,4 +1,7 @@
 ### Causality
+
+<https://www.causalacademy.com/causal-ai-in-a-nutshell>
+
 <img width="712" height="929" alt="image" src="https://github.com/user-attachments/assets/dcd32a8c-9622-4242-bc89-c63d3ac13f36" />
 
 <https://arxiv.org/abs/2403.02467> Applied Causal Inference Powered by ML and AI
