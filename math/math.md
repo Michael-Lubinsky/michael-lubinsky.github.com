@@ -320,25 +320,4 @@ Optimization Theory For Computer Science and Machine Learning (~2,000 pages)
 
 <https://mirtitles.org/category/little-mathematics-library/>
 
-## Puzzles
-<https://habr.com/ru/articles/954802/>
-
-<https://growingswe.com/blog/points-on-ring>
-Drop 4 points randomly on a circle. What are the chances they all land in the same half?
-
-### Question 
-There are 3 ants at 3 corners of a triangle, they randomly start moving towards another corner.  
-What is the probability that they don't collide>
-
-Answer: All three should move in the same direction - clockwise or anticlockwise. Probability is 1/4. 
-
-
-### Question: how many 0s at the end of  n!
-
-### Two eggs
-<https://medium.com/puzzle-sphere/egg-dropping-interview-recursive-coding-optimization-puzzle-google-amazon-microsoft-dynamic-programming-d7572abb1f1b>
-
-
-
-
 
