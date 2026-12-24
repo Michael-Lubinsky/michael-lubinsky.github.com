@@ -162,5 +162,26 @@ Or, in terms of the original triangles,
 $$ \boxed{ S\_{AEF}= \sqrt{ (S\_{ADE}+S\_{ECF}+S\_{AFB})^2 -4S\_{ADE}S\_{AFB} } } $$
 
 
+## Puzzles
+<https://habr.com/ru/articles/954802/>
+
+<https://growingswe.com/blog/points-on-ring>
+Drop 4 points randomly on a circle.   
+What are the chances they all land in the same half?
+
+  
+### There are 3 ants at 3 corners of a triangle, they randomly start moving towards another corner.  
+What is the probability that they don't collide>
+
+Answer: All three should move in the same direction - clockwise or anticlockwise. Probability is 1/4. 
+
+
+### How many 0s at the end of  n!
+
+### Two eggs
+<https://medium.com/puzzle-sphere/egg-dropping-interview-recursive-coding-optimization-puzzle-google-amazon-microsoft-dynamic-programming-d7572abb1f1b>
+
+
+
 
 
