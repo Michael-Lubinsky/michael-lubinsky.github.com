@@ -18,7 +18,10 @@ Book: <https://www.amazon.com/dp/B0CWFH8JXN> Contemporary Quantum Mechanics in P
 <https://www.youtube.com/playlist?list=PL8ER5-vAoiHAWm1UcZsiauUGPlJChgNXC> Maths of Quantum Mechanics
 
 <https://www.youtube.com/watch?v=hyctIDPRSqY> QM in 11 hours
-## Quantum Mechanics
+
+<https://quantum.country/assets4/Bell1964.pdf> Bell
+
+## Quantum Mechanics Lectures
 
 <https://www.youtube.com/playlist?list=PL9fMuYh2Tstk6TgCiA9XY7-8pmEh4pOA2> Вышка Онлайн
 
