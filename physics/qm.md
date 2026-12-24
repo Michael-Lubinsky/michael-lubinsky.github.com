@@ -19,6 +19,9 @@ Book: <https://www.amazon.com/dp/B0CWFH8JXN> Contemporary Quantum Mechanics in P
 
 <https://www.youtube.com/watch?v=hyctIDPRSqY> QM in 11 hours
 
+
+1969 paper of John Clauser, Michael Horne, Abner Shimony, and Richard Holt (CHSH)
+is stronger result then Bell
 <https://quantum.country/assets4/Bell1964.pdf> Bell
 
 ## Quantum Mechanics Lectures
