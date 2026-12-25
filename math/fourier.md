@@ -118,7 +118,9 @@ The Unreasonable Effectiveness of the Fourier Transform
 
 <https://www.byhand.ai/p/28-discrete-fourier-transform>
 
-### Fourier Series
+### Fourier Pictures
+
+<img width="1080" height="1350" alt="image" src="https://github.com/user-attachments/assets/33c326a6-30dd-42e2-b616-47a9460dc26b" />
 
 <img width="1440" height="1800" alt="image" src="https://github.com/user-attachments/assets/4731109a-63a6-41ec-ab2a-f9e42c7a7cf9" />
 
