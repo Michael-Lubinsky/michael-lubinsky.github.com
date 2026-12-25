@@ -1,5 +1,7 @@
 ## Physics
 
+<https://quanta.moonlabs.one/>
+
 <https://physin.org/>
 
 <https://phys.libretexts.org/Bookshelves>
