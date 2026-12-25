@@ -1,5 +1,7 @@
 ## DBT and SQLMesh
 
+<https://www.youtube.com/watch?v=WDBqtsPQnb0>
+
 ### SQLMesh
 
  
