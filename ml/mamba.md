@@ -5,6 +5,8 @@
 
 <https://rajathpatel23.github.io/posts/>
 
+<https://github.com/merlihson/scientific-resources/tree/main/learning-materials>
+
 <https://github.com/Future-Proof-DS/interactive-ai-ml-tools>
 
 <https://github.com/rohitg00/ai-engineering-from-scratch>
