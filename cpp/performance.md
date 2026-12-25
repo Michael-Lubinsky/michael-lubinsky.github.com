@@ -1,6 +1,8 @@
 ## Performance
 <https://easyperf.net/>
 
+<https://habr.com/ru/articles/1011014/>
+
 <https://david.alvarezrosa.com/posts/tuning-a-server-for-benchmarking/>
 
 <https://habr.com/ru/articles/1070946/> benchmarking
