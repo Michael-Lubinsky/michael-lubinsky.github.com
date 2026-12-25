@@ -403,6 +403,8 @@ https://habr.com/ru/search/?target_type=posts&order=relevance&q=%5B%D0%B3%D0%B5%
 
 <https://habr.com/ru/articles/1096748/>  Как движется броуновская частица при отсутствии измерений?
 
+### В.В. Бражкин
+<https://ufn.ru/ru/authors/543/brazhkin-vadim-v/>
 
 В.В. Бражкин « Почему статистическая механика «работает» в конденсированных средах?» УФН, 191 No 10(2021) 1107
 
