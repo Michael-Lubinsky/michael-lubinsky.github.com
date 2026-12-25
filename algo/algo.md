@@ -23,6 +23,8 @@ CppCon talk: Fantastic Algorithms and Where To Find Them & the related GitHub Re
 
 <https://github.com/CppCon/CppCon2017>
 
+<https://malkovsky.github.io/personal-site/talks/2026-succinct-ru/>
+
 ### Python
 <https://github.com/TheAlgorithms>  <https://the-algorithms.com> <https://thealgorithms.github.io/Python/>
 
@@ -31,8 +33,6 @@ CppCon talk: Fantastic Algorithms and Where To Find Them & the related GitHub Re
 ### Count-Min Sketch
 <https://habr.com/ru/companies/timeweb/articles/1070742/> Count-Min Sketch  
 <https://www.instantdb.com/essays/count_min_sketch>  COUNT MIN SKETCH
-
-
 
 <https://habr.com/ru/companies/timeweb/articles/1046345/> HyperLogLog: как найти уникальные значения в терабайте данных
 
