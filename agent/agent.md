@@ -9,6 +9,8 @@ Translation:
 
 <https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0>
 
+<https://news.ycombinator.com/item?id=50991550>
+
 <https://haggair.github.io/agentic-ai-course/>
 
 <https://habr.com/ru/articles/1116592/>
