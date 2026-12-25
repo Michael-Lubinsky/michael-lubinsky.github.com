@@ -55,13 +55,13 @@ Lean
 
 <https://www.youtube.com/channel/UC-wui2-sCNLCTLU1bIYTdQQ>
 
+<https://www.youtube.com/@%D0%9C%D0%B0%D0%BA%D1%81%D0%BE%D0%BC%D0%B0%D1%82/playlists>
 
 <https://www.youtube.com/watch?v=VtQ6FLL2gu8> Прохождение алгебры Кострикина 
 
-<https://www.youtube.com/@cssndev> https://www.youtube.com/@cssndev
+<https://www.youtube.com/@cssndev> Пикирующая Cesssna 172
 
 Павел Шестопалов:
-
 <https://www.youtube.com/@%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%D0%A8%D0%B5%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%BB%D0%BE%D0%B2/videos>
 
 <https://www.susanrigetti.com/math>
