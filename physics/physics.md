@@ -36,6 +36,8 @@ LLM in Physics. <https://www.youtube.com/watch?v=zUmeB_o7dBw>
 
 <https://www.google.com/search?q=illustrated+handbook+of+quantum+mechanics>
 
+<site:web.phy.ntnu.edu.tw/~hongyi/notes/Books/ filetype:pdf>
+
 Quantum Field Theory for the Gifted Amateur by Tom Lancaster, Stephen J. Blundell
 
 <https://mgivanov.ru/> Michael Ivanov
@@ -50,15 +52,6 @@ Quantum Field Theory for the Gifted Amateur by Tom Lancaster, Stephen J. Blundel
 
 <https://arxiv.org/abs/2611.17988>
 book, A Concise Introduction to Quantum Electromagnetics, is now available on arXiv.
-
-
-https://en.wikipedia.org/wiki/Fine_structure
-
-https://en.wikipedia.org/wiki/Hyperfine_structure
-
-https://preposterousuniverse.com/podcast/
-
-https://www.youtube.com/watch?v=oLKER6zFZ0A
 
 ### Books
 <https://www.amazon.com/s?k=Sachdev> Sachdev
@@ -79,6 +72,18 @@ https://www.youtube.com/watch?v=oLKER6zFZ0A
 <https://www.susanrigetti.com/physics>
 
 <https://www.dissercat.com/>
+
+
+https://en.wikipedia.org/wiki/Fine_structure
+
+https://en.wikipedia.org/wiki/Hyperfine_structure
+
+https://preposterousuniverse.com/podcast/
+
+<https://www.youtube.com/@seancarroll> Sean Carroll
+
+
+
 
 <https://www.youtube.com/@RichBehiel> Richard Behiel
 
