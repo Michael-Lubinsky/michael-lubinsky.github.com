@@ -2,6 +2,8 @@
 
 <https://micro-editor.github.io/>
 
+<https://smoothcsv.com/> CSV editor
+
 <https://github.com/sinelaw/fresh>
 
 <https://txt.hellman.io/>
