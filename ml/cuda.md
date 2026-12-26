@@ -6,6 +6,8 @@
 
 <https://thelastone07.github.io/blog/making_cuda_less_overwhelming/>
 
+<https://www.youtube.com/watch?v=GpaUOofc1YM>
+
 <https://leetgpu.com/>
 
 <https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/>
