@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/companies/bothub/articles/1125506/>
 
+<https://habr.com/ru/articles/1125366/>
+
 <https://habr.com/ru/companies/bothub/articles/1117258/> how to make MCP server
 
 <https://habr.com/ru/companies/bothub/articles/1117006/>
