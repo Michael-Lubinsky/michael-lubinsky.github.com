@@ -1,4 +1,8 @@
 ## Skills
+
+<https://aaryan1524.github.io/Visualize/>
+<https://news.ycombinator.com/item?id=51053961>
+
 ```
 в контекст сначала попадают только название и описание SKILL-а,
  можно безболезненно добавить 30 своих SKILL-ов без особых последствий.
