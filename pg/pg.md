@@ -157,6 +157,7 @@ or use tsrange POSTGRES type
 
 ## Queue in Postgres  SELECT FOR UPDATE SKIP LOCKED
 
+<https://habr.com/ru/articles/1125430/>
 
 <https://chbussler.medium.com/implementing-queues-in-postgresql-3f6e9ab724fa>
 
