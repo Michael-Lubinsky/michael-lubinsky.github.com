@@ -2,6 +2,8 @@
 
 <https://www.alphaxiv.org/>
 
+<https://gitlab.com/mathematics55/FreeMathBooks>
+
 <https://book.huihoo.com/pdf/>
 
 <https://www.cis.upenn.edu/~jean/gbooks/geomath.html> Huge book
