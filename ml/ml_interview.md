@@ -3,6 +3,8 @@
 
 <https://github.com/jyotipmahes/ML-Interview-Prep/tree/main>
 
+<https://vanitaai.com/category/large-language-models/> LLM interview questions
+
 ML interview
 <https://www.youtube.com/@mark_mirgaleev_mentori>
 
