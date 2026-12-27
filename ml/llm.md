@@ -130,16 +130,7 @@ World models
 
 <https://web.stanford.edu/~jurafsky/slp3/>
 
-### Inference
-
-<https://habr.com/ru/companies/cloud_ru/articles/1050512/>
-
-<https://pawankjha.substack.com/p/architecting-llm-inference-part-1> Inference Part 1
-
-<https://pawankjha.substack.com/p/architecting-llm-inference-part-6> Inference Part 6
-
-<https://medium.com/@the_turingetic_guy/large-scale-distributed-llm-inference-part-1-54343375c2c4>
-
+ 
 <https://github.com/analyticalrohit/llms-from-scratch>
 
 <https://github.com/FareedKhan-dev/train-llm-from-scratch>
@@ -155,8 +146,6 @@ World models
 <https://arxiv.org/abs/2605.25998> Causal methods for LLM development and evaluation
 
 
-
-<https://medium.com/@rtxtdfs/large-scale-distributed-llm-inference-part-2-modern-attention-mechanisms-that-make-large-scale-09ba8d6581e1>
 
 <https://habr.com/ru/articles/1049872/>
 
@@ -217,13 +206,6 @@ Ollama
 
 <https://habr.com/ru/articles/1021832/> KV cache optimization
 
-There are following competitive inference engines on the market: 
-- vLLM
-- SGLang
-- TensorRT-LLM
-- Triton Inference Server <https://www.youtube.com/watch?v=wo1QS0e3uog>
-
-<https://habr.com/ru/articles/1016062/>  vLLM
 
 ## Karpathy
 
@@ -310,8 +292,6 @@ MIT Лекция 8 Большие языковые модели (LLM) от Liqui
 <img width="1650" height="2048" alt="image" src="https://github.com/user-attachments/assets/aa06cd15-54f0-432b-82cc-4d8a52b35999" />
 
 
-The High-Throughput and Memory-Efficient inference and serving engine for LLMs
-<https://vllm.ai/>
 
 10 GitHub Repositories you should definitely check as an AI Engineer!
 1. Hands on AI Engineering
@@ -349,10 +329,6 @@ This 630-line Python script shows you how to set up an agentic research workflow
 This repo contains the summaries and resources for Designing Machine Learning Systems book
 👉 Check this out: https://github.com/chiphuyen/dmls-book
 
-15. Awesome LLM Inference
-Curated list of LLM/VLM inference papers with codes covering Flash-Attention, Paged-Attention, WINT8/4, Parallelism, and more.
-Comprehensive resource for LLM inference optimization techniques including quantization, KV cache management, attention mechanisms, and deployment strategies.
-👉 Check this out: https://github.com/xlite-dev/Awesome-LLM-Inference
 
 16. LLM Course: The best hands-on course to learn Large Language Models with roadmaps and Colab notebooks!
 👉 Check this out: https://github.com/mlabonne/llm-course
