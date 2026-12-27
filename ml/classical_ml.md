@@ -2,7 +2,11 @@
 
 <https://mlbook.dataschool.io/>
 
+<https://machine-learning-with-python.readthedocs.io/en/latest/>
+
 <https://danieljordanviray.github.io/applied-data-science-lab/machine-learning/regression-guide/regression-guide.html>
+
+<https://habr.com/ru/companies/yandex_praktikum/articles/1001402/> Linear Models
 
 ###  Logistic Regression
 
