@@ -1,4 +1,24 @@
 ## Inference
 
-https://www.kdnuggets.com/self-optimizing-inference-engines-what-they-are-and-why-they-matter-for-ai-agents
+<https://habr.com/ru/companies/ru_mts/articles/1096130/>
+
+<https://habr.com/ru/companies/piter/articles/1087530/>
+
+<https://habr.com/ru/companies/otus/articles/1077956/>
+
+<https://habr.com/ru/articles/1069746/>
+
+<https://habr.com/ru/companies/raft/articles/1056460/>
+
+<https://news.ycombinator.com/item?id=47355410>  
+
+<https://habr.com/ru/articles/1008206/>
+
+<https://habr.com/ru/companies/bothub/articles/1011608/>
+
+<https://philipkiely.com/>  Inference Engineering book  
+
+<https://www.youtube.com/watch?v=l0BdmevNhuc> Inference for ML
+
+<https://www.kdnuggets.com/self-optimizing-inference-engines-what-they-are-and-why-they-matter-for-ai-agents>
 
