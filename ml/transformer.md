@@ -6,6 +6,9 @@
 
 <https://habr.com/ru/articles/1117822/>
 
+<https://arxiv.org/pdf/2604.00965> Understanding transformers
+
+
 <https://consumora.ru/courses/kurs-po-transformeram-i-bol-shim-yazykovym-modelyam-llm-2026/lessons/l_93dda7fe10321caf0df83bab58fac17e>
 
 <https://www.linkedin.com/pulse/multi-head-attention-understanding-token-transformers-pooja-gupta-ibrxc/>
