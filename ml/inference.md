@@ -1,5 +1,9 @@
 ## Inference
 
+How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and SGLang
+
+<https://www.youtube.com/watch?v=I2QhfZ0aVmk>  LLM Inference Engines 
+
 <https://habr.com/ru/companies/ru_mts/articles/1096130/>
 
 <https://habr.com/ru/companies/piter/articles/1087530/>
