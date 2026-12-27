@@ -11,9 +11,8 @@
 
 <https://github.com/rohitg00/ai-engineering-from-scratch>
 
-<https://github.com/jyotipmahes/ML-Interview-Prep/tree/main>
 
-<https://github.com/amitshekhariitbhu/llm-inference-engineering>
+ 
 
 <https://aswinis94.github.io/ai-learning-tube/>
 
@@ -65,7 +64,6 @@ jupyter-book build .
 
 <https://github.com/agwr/learn-jax> JAX
 
-<https://arxiv.org/pdf/2604.00965> Understanding transformers
 
 <https://habr.com/ru/articles/1092776/>
 
@@ -97,14 +95,10 @@ Applied Machine Learning for Tabular Data <https://aml4td.org/>
 
 <https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/interview_prep/README.md> AI Interview
 
-Inference Engineering
-<https://www.youtube.com/playlist?list=PLqO45Dg1pMhlDBZTMqVL2GU-14xYip2y2>
 
 PyTorch MPS против Apple MLX: как дообучать LLM на Mac с 16 ГБ и что выбрать
 https://habr.com/ru/companies/otus/articles/1090656/
 
-ML interview
-<https://www.youtube.com/@mark_mirgaleev_mentori>
 
 
 
@@ -192,22 +186,12 @@ Deploying AI Models with Hugging Face – Hands-On Course
  
 <https://habr.com/ru/articles/975468/> Model Quantization
 
-## ML Engineering
 
-Chris Fregly “AI Systems Performance Engineering” book 
-
-
-NVIDIA-Certified Associate AI Infrastructure and Operations (NCA AIIO) Free Study Course
-<https://www.youtube.com/watch?v=0WjfKQdfeMU>
-
-<https://github.com/EthicalML/awesome-production-machine-learning/>
 
 <https://mlcontests.com/state-of-machine-learning-competitions-2025/?ref=mlcr25>
 
 
 
-
-<https://www.youtube.com/watch?v=IBJUt9JPKHk>    Building resilient ML Engineering skills
 
 https://github.com/stas00/  Stat Beckman 2 books: ml-engineering and the-art-of-debugging  
 <https://stasosphere.com/machine-learning/> 
@@ -215,8 +199,7 @@ https://github.com/stas00/  Stat Beckman 2 books: ml-engineering and the-art-of-
 
 <https://habr.com/ru/companies/piter/articles/1001790/> Как в Netflix масштабируют постобучение LLM
 
-<https://philipkiely.com/>  Inference Engineering book  
-<https://www.youtube.com/watch?v=l0BdmevNhuc> Inference for ML
+ 
 
 
 
@@ -271,7 +254,7 @@ https://habr.com/ru/companies/wunderfund/articles/978786/
 
 https://mlsysbook.ai/tinytorch/intro.html
 
-https://arpitbhayani.me/blogs/qkv-matrices
+ 
 
 
 
@@ -280,8 +263,7 @@ https://habr.com/ru/articles/976576/
 
 https://www.dailydoseofds.com/
 
-https://blog.dailydoseofds.com/p/7-categorical-data-encoding-techniques-cd2
- 
+
 
 https://habr.com/ru/companies/kryptonite/articles/961128/
 
@@ -312,7 +294,6 @@ https://github.com/Mathews-Tom/Agentic-Design-Patterns
 
 https://stepik.org/course/231306/promo
 
-https://habr.com/ru/articles/951428/ Что такое AI-агент и из каких основных частей он состоит
 
 https://habr.com/ru/articles/951390/ AI-движки на примере Knowledge Distillation, GAN, Reinforcement learning
 
@@ -330,24 +311,12 @@ https://habr.com/ru/companies/netologyru/articles/926776/
 Антон Бойцев
 https://www.youtube.com/@%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D0%91%D0%BE%D0%B9%D1%86%D0%B5%D0%B2-%D1%8C9%D0%BE/videos
 
-https://pypi.org/project/category-encoders
+
 
 https://github.com/Dyakonov/DL
 
 https://habr.com/ru/companies/pgk/articles/921596/ Прокачаться в data science: блоги и каналы
 
-### Interview
-<https://habr.com/ru/articles/926398/>  ML interview preparation
-
-<https://habr.com/ru/articles/1019194/>
-
-<https://habr.com/ru/articles/918438/> Фундаментальные вопросы по ML/DL
-
-<https://habr.com/ru/articles/955636/> Топ вопросов с Data Science собеседований
-
-<https://habr.com/ru/articles/972178/> Топ вопросов с NLP собеседований: трансформеры и внимание до малейших деталей
-
-<https://pixelbank.dev/> Leetcode for ML
 
 https://www.youtube.com/watch?v=pdNYw6qwuNc 
 What Are Neural Networks Even Doing? (Manifold Hypothesis)
@@ -369,9 +338,6 @@ https://datasecrets.ru/articles
 
 https://habr.com/ru/articles/917664/ основополагающих статей мира ML
 
-### Self-attention implementation
-
-https://eli.thegreenplace.net/2025/notes-on-implementing-attention/
 
 
 https://github.com/ageron/handson-ml3
