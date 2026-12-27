@@ -9,6 +9,13 @@
 
 <https://danieljordanviray.github.io/applied-data-science-lab/machine-learning/regression-guide/regression-guide.html>
 
+
+### Categorical Encoding
+
+https://blog.dailydoseofds.com/p/7-categorical-data-encoding-techniques-cd2
+
+https://pypi.org/project/category-encoders 
+
 ### Linear Models
 
 <https://habr.com/ru/companies/yandex_praktikum/articles/1001402/> Linear Models
