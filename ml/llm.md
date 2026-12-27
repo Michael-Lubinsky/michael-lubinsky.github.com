@@ -10,7 +10,7 @@
 
 ### LLM  architecture gallery 
 
-<https://sebastianraschka.com/llm-architecture-gallery/>
+<https://sebastianraschka.com/llm-architecture-gallery/>  
 <https://habr.com/ru/articles/1011784/>  LLM architecture gallery
 
 <https://habr.com/ru/articles/984248/> гайд по экосистеме языковых моделей
@@ -40,29 +40,40 @@ LoRa
 <https://github.com/kvfrans/lmpo> Language Model Policy Optimization
 
 ### Pydantic AI 
-Описываете pydantic-модель, передаёте в конструктор — и дальше агент обязан вернуть данные по конкретной схеме. Невалидный ответ не пройдёт валидацию и уйдёт модели на переделку, кривой JSON больше не доедет до бизнес-логики, а result.output в вашем коде окажется уже готовым типизированным объектом 
-
+```
+Описываете pydantic-модель, передаёте в конструктор — 
+и дальше агент обязан вернуть данные по конкретной схеме. 
+Невалидный ответ не пройдёт валидацию и уйдёт модели на переделку, к
+ривой JSON больше не доедет до бизнес-логики, 
+а result.output в вашем коде окажется уже готовым типизированным объектом 
+```
 <https://habr.com/ru/companies/bothub/articles/1099642/>
 
-### Instructor
-Built on top of Pydantic, Instructor provides type-safe data extraction with automatic validation, retries, and streaming support.
-```
-Key Features for LLM Data Extraction¶
-Structured Outputs: Define Pydantic models to specify exactly what data you want from your LLM
+### Instructor <https://python.useinstructor.com/>
 
-Automatic Retries: Built-in retry logic when validation fails - no more manual error handling
+Built on top of Pydantic,   
+Instructor provides type-safe data extraction   
+with automatic validation, retries, and streaming support.
 
-Data Validation: Leverage Pydantic's powerful validation to ensure response quality
+Key Features for LLM Data Extraction
 
-Streaming Support: Real-time processing of partial responses and lists
 
-Multi-Provider: Works with OpenAI, Anthropic, Google, Mistral, Cohere, Ollama, DeepSeek, and 15+ LLM providers
+- Structured Outputs:  
+Define Pydantic models to specify exactly what data you want from your LLM
+
+- Automatic Retries:  
+  Built-in retry logic when validation fails - no more manual error handling
+
+- Data Validation: Leverage Pydantic's powerful validation to ensure response quality
+
+- Streaming Support: Real-time processing of partial responses and lists
+
+- Multi-Provider: Works with OpenAI, Anthropic, Google, Mistral, Cohere, Ollama, DeepSeek, and 15+ LLM providers
 
 Type Safety: Full IDE support with proper type inference and autocompletion
 
 Open Source Support: Run any open source model locally with Ollama, llama-cpp-python, or vLLM
-```
-<https://python.useinstructor.com/>
+
 
 
 
@@ -82,7 +93,7 @@ An open-source LLM testing framework that integrates evaluation directly into st
 
 <img width="1080" height="1412" alt="image" src="https://github.com/user-attachments/assets/43f571d9-0a4c-4284-b43d-66e7878db587" />
 
-<https://habr.com/ru/articles/1068944/> Топ вопросов с NLP собеседований
+
 
 How to study any subject with LLM using Socratic method
 <https://news.ycombinator.com/item?id=49092499>
@@ -107,7 +118,7 @@ How to study any subject with LLM using Socratic method
 
 <https://habr.com/ru/articles/1061750/>
 
-<https://habr.com/ru/articles/1044418/> Топ вопросов по LLM: стратегии генерации текста и метрики оценки LLM
+
 
 <https://habr.com/ru/companies/netologyru/articles/1052454/> Context engineering
 
