@@ -3,6 +3,8 @@
 
 <https://github.com/jyotipmahes/ML-Interview-Prep/tree/main>
 
+ML interview
+<https://www.youtube.com/@mark_mirgaleev_mentori>
 
 <https://habr.com/ru/articles/1019194/>
 
