@@ -40,11 +40,14 @@ Writing an LLM from scratch:
 <https://medium.com/@royrimo2006/understanding-and-implementing-transformers-from-scratch-3da5ddc0cdd6>
 
 <https://nlp.seas.harvard.edu/annotated-transformer/>  
-https://news.ycombinator.com/item?id=45002896
+<https://news.ycombinator.com/item?id=45002896>
 
 <https://habr.com/ru/companies/bothub/articles/922938/>
 
- 
+ ### Self-attention implementation
+
+<https://eli.thegreenplace.net/2025/notes-on-implementing-attention/>
+
 
 
  **2\. Learnable Linear Transformations (Weight Matrices)**
