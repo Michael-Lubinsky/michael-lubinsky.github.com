@@ -70,3 +70,17 @@ Comprehensive resource for LLM inference optimization techniques including quant
 
 <https://medium.com/@rtxtdfs/large-scale-distributed-llm-inference-part-2-modern-attention-mechanisms-that-make-large-scale-09ba8d6581e1>
 
+
+## ML Engineering
+
+Chris Fregly “AI Systems Performance Engineering” book 
+
+<https://www.youtube.com/watch?v=IBJUt9JPKHk>    Building resilient ML Engineering skills
+
+
+
+NVIDIA-Certified Associate AI Infrastructure and Operations (NCA AIIO) Free Study Course
+<https://www.youtube.com/watch?v=0WjfKQdfeMU>
+
+<https://github.com/EthicalML/awesome-production-machine-learning/>
+
