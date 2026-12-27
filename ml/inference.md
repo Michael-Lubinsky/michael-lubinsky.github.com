@@ -8,6 +8,10 @@ There are following competitive inference engines on the market:
 
 <https://habr.com/ru/articles/1016062/>  vLLM
 
+The High-Throughput and Memory-Efficient inference and serving engine for LLMs
+<https://vllm.ai/>
+
+
 How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and SGLang
 
 <https://www.youtube.com/watch?v=I2QhfZ0aVmk>  LLM Inference Engines 
