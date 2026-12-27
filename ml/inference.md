@@ -2,6 +2,8 @@
 
 <https://github.com/amitshekhariitbhu/llm-inference-engineering>
 
+<https://www.youtube.com/playlist?list=PLqO45Dg1pMhlDBZTMqVL2GU-14xYip2y2>
+
 There are following competitive inference engines on the market: 
 - vLLM
 - SGLang
