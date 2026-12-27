@@ -17,6 +17,8 @@
 
 <https://habr.com/ru/articles/1015102/> linear regression
 
+<https://habr.com/ru/articles/964438/> 
+
 <https://habr.com/ru/articles/1037110/> ML без воды: от базы до Attention. Часть 2: Линейная регрессия
 
 <https://news.ycombinator.com/item?id=47204964>
