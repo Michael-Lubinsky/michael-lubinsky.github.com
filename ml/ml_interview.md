@@ -16,4 +16,8 @@ ML interview
 
 <https://habr.com/ru/articles/972178/> Топ вопросов с NLP собеседований: трансформеры и внимание до малейших деталей
 
+<https://habr.com/ru/articles/1068944/> Топ вопросов с NLP собеседований
+
+<https://habr.com/ru/articles/1044418/> Топ вопросов по LLM: стратегии генерации текста и метрики оценки LLM
+
 <https://pixelbank.dev/> Leetcode for ML
