@@ -1,6 +1,9 @@
 ### ML Interview
 <https://habr.com/ru/articles/926398/>  ML interview preparation
 
+<https://github.com/jyotipmahes/ML-Interview-Prep/tree/main>
+
+
 <https://habr.com/ru/articles/1019194/>
 
 <https://habr.com/ru/articles/918438/> Фундаментальные вопросы по ML/DL
