@@ -4,6 +4,8 @@
 
 <https://www.youtube.com/playlist?list=PLqO45Dg1pMhlDBZTMqVL2GU-14xYip2y2>
 
+<https://www.youtube.com/watch?v=M-GWvdyOkIo> GPU и акселераторы для нейросетей / Тензорные компиляторы / Инференс LLM
+
 There are following competitive inference engines on the market: 
 - vLLM
 - SGLang
