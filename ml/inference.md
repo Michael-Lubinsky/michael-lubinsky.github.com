@@ -1,5 +1,13 @@
 ## Inference
 
+There are following competitive inference engines on the market: 
+- vLLM
+- SGLang
+- TensorRT-LLM
+- Triton Inference Server <https://www.youtube.com/watch?v=wo1QS0e3uog>
+
+<https://habr.com/ru/articles/1016062/>  vLLM
+
 How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and SGLang
 
 <https://www.youtube.com/watch?v=I2QhfZ0aVmk>  LLM Inference Engines 
