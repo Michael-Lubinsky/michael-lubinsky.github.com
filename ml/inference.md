@@ -26,7 +26,7 @@ How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and 
 
 <https://www.kdnuggets.com/self-optimizing-inference-engines-what-they-are-and-why-they-matter-for-ai-agents>
 
-### Inference
+
 
 <https://habr.com/ru/companies/cloud_ru/articles/1050512/>
 
@@ -35,4 +35,7 @@ How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and 
 <https://pawankjha.substack.com/p/architecting-llm-inference-part-6> Inference Part 6
 
 <https://medium.com/@the_turingetic_guy/large-scale-distributed-llm-inference-part-1-54343375c2c4>
+
+
+<https://medium.com/@rtxtdfs/large-scale-distributed-llm-inference-part-2-modern-attention-mechanisms-that-make-large-scale-09ba8d6581e1>
 
