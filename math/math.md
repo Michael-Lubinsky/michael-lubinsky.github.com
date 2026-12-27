@@ -2,6 +2,8 @@
 
 <https://www.alphaxiv.org/>
 
+<https://github.com/FreeMathBooks/free-math-books-collection>
+
 <https://gitlab.com/mathematics55/FreeMathBooks>
 
 <https://book.huihoo.com/pdf/>
