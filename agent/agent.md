@@ -13,6 +13,9 @@ Translation:
 
 <https://haggair.github.io/agentic-ai-course/>
 
+<https://habr.com/ru/articles/951428/> Что такое AI-агент и из каких основных частей он состоит
+
+
 <https://habr.com/ru/articles/1116592/>
 
 <https://habr.com/ru/companies/alfa/articles/1117288/>
