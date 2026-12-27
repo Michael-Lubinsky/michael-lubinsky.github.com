@@ -13,6 +13,9 @@
 <https://sebastianraschka.com/llm-architecture-gallery/>
 <https://habr.com/ru/articles/1011784/>  LLM architecture gallery
 
+<https://habr.com/ru/articles/984248/> гайд по экосистеме языковых моделей
+
+
 <https://habr.com/ru/articles/1111136/> LLM quality metrics
 
 <https://marigostra.ru/materials/nlp.html>
@@ -255,7 +258,7 @@ to process audio input and a decoder to generate text tokens.
 
 <https://habr.com/ru/articles/984248/>
 
-<https://habr.com/ru/articles/984248/> гайд по экосистеме языковых моделей
+
 
 <https://simonwillison.net/2025/Dec/31/the-year-in-llms/>
 
@@ -263,7 +266,7 @@ to process audio input and a decoder to generate text tokens.
 <https://mltechniques.com/product/ebook-state-of-the-art-in-genai-llms-creative-projects-with-solutions/> BOOK!
 
 
-https://vanitaai.com/category/large-language-models/ LLM interview quetions
+
 
 <https://github.com/Saivineeth147/awesome-llm-resources>
 
