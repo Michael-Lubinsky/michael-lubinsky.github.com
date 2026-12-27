@@ -38,6 +38,11 @@ How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and 
 
 <https://www.kdnuggets.com/self-optimizing-inference-engines-what-they-are-and-why-they-matter-for-ai-agents>
 
+### Awesome LLM Inference
+Curated list of LLM/VLM inference papers with codes covering Flash-Attention, Paged-Attention, WINT8/4, Parallelism, and more.
+Comprehensive resource for LLM inference optimization techniques including quantization, KV cache management, attention mechanisms, and deployment strategies.
+
+<https://github.com/xlite-dev/Awesome-LLM-Inference>
 
 
 <https://habr.com/ru/companies/cloud_ru/articles/1050512/>
