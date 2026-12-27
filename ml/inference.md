@@ -11,6 +11,7 @@ There are following competitive inference engines on the market:
 The High-Throughput and Memory-Efficient inference and serving engine for LLMs
 <https://vllm.ai/>
 
+<https://huggingface.co/spaces/nanotron/ultrascale-playbook>
 
 How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and SGLang
 
