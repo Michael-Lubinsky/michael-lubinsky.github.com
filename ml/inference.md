@@ -6,6 +6,9 @@
 
 <https://www.youtube.com/watch?v=M-GWvdyOkIo> GPU и акселераторы для нейросетей / Тензорные компиляторы / Инференс LLM
 
+<https://philipkiely.com/> Inference Engineering book
+<https://www.youtube.com/watch?v=l0BdmevNhuc> Inference for ML
+
 There are following competitive inference engines on the market: 
 - vLLM
 - SGLang
