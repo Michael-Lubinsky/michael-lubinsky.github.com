@@ -30,6 +30,9 @@
 ###  Logistic Regression
 
 Logistic Regression is a supervised machine learning algorithm commonly used for classification.
+
+<https://habr.com/ru/articles/1040682/> ML без воды: от базы до Attention. Часть 6: Логистическая регрессия
+
 <https://medium.com/@bskky001/machine-learning-models-explained-2-logistic-regression-5b890849750a>
 
 The model estimates the probability that an observation belongs to a particular class.
@@ -77,7 +80,7 @@ SVM <https://habr.com/ru/articles/1072750/>
 
 
 
-<https://habr.com/ru/articles/1040682/> ML без воды: от базы до Attention. Часть 6: Логистическая регрессия
+
 
 <https://habr.com/ru/articles/1041488/>  ML без воды: от базы до Attention. Часть 7: SVM и SGD
 
