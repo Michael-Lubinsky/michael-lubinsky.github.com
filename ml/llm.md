@@ -8,7 +8,10 @@
 
 <https://emil14.github.io/llms-for-the-rest-of-us/>
 
+### LLM  architecture gallery 
+
 <https://sebastianraschka.com/llm-architecture-gallery/>
+<https://habr.com/ru/articles/1011784/>  LLM architecture gallery
 
 <https://habr.com/ru/articles/1111136/> LLM quality metrics
 
@@ -24,10 +27,7 @@ LoRa
 <https://leanpub.com/transformers-large-language-models/> E-Book
 
 <https://www.amazon.com/dp/B0DC4NYLTN> Paper Book
-
-How LLM  serving works: <https://www.youtube.com/watch?v=vM3kzJIPvvw>  vLLM and SGLang
-
-<https://www.youtube.com/watch?v=I2QhfZ0aVmk>  LLM Inference Engines 
+ 
 
 <https://huggingface.co/spaces/nanotron/ultrascale-playbook>
 
@@ -177,11 +177,7 @@ Olga Pavlova
 
 <https://www.intoai.pub/p/build-and-train-an-llm-from-scratch>
 
-Building AI Agents with Local Small Language Models
-<https://machinelearningmastery.com/building-ai-agents-with-local-small-language-models/>
 
-<https://sebastianraschka.com/llm-architecture-gallery/>
-<https://habr.com/ru/articles/1011784/>  LLM architecture gallery
 
 <https://github.com/springer-llms-deep-dive/llms-deep-dive-tutorials>
 
