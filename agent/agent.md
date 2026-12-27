@@ -32,6 +32,11 @@ https://habr.com/ru/articles/1117606/
 
 <https://realpython.com/courses/building-type-safe-llm-agents-with-pydantic-ai/>
 
+
+
+Building AI Agents with Local Small Language Models
+<https://machinelearningmastery.com/building-ai-agents-with-local-small-language-models/>
+
 <https://habr.com/ru/articles/1108170/> OpenCode
 
 <https://habr.com/ru/companies/selectel/articles/1109694/>
