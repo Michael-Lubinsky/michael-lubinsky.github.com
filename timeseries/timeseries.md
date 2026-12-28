@@ -8,6 +8,8 @@
 
 <https://www.plotjuggler.io/>
 
+<https://github.com/Nixtla/statsforecast>
+
 <https://github.com/rafat/ctsa> ANSI C tine series and ARIMA
 
 
