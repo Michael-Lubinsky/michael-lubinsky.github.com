@@ -20,6 +20,8 @@ https://pypi.org/project/category-encoders
 
 ### Linear Models
 
+<https://habr.com/ru/articles/1126628/>
+
 <https://habr.com/ru/companies/yandex_praktikum/articles/1001402/> Linear Models
 
 <https://habr.com/ru/companies/yandex_praktikum/articles/1001402/> Linear Models
