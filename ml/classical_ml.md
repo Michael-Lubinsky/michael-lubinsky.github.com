@@ -1,5 +1,7 @@
 ## Classical ML (no deep learning)
 
+<https://habr.com/ru/articles/1126240/> 
+
 <https://habr.com/ru/articles/804605/> Classical ML Algos
 
 <https://mlbook.dataschool.io/>
