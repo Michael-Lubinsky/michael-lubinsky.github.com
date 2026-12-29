@@ -103,6 +103,11 @@ Logging in bash files
 <https://habr.com/ru/articles/1113192/>
 
 
+### cron issues
+
+<https://habr.com/ru/companies/otus/articles/1122724/>
+
+
 ### Sorting
 
 ```bash
