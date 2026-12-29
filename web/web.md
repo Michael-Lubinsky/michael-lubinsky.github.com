@@ -19,6 +19,7 @@
 <https://basarat.gitbook.io/typescript>
 
 ## HTML 
+<https://syntaxsimplified.com/cheatsheet/HTML/hypertext_markup_language.html>  
 <https://habr.com/ru/companies/ruvds/articles/1045072/>  
 <https://habr.com/ru/companies/ruvds/articles/1080840/> 
 
