@@ -14,9 +14,12 @@
 
 <https://blackh0le.ru/>
 
-<https://arxiv.org/pdf/2103.13854>
+<https://arxiv.org/pdf/2103.13854> Universal Constants
+as Manifestations of Relativity
 
 <https://sheyk.in/>
+
+<https://profoundphysics.com/noethers-theorem-a-complete-guide/>
 
 <https://habr.com/ru/articles/1119522/> Излучение черного тела и производство энтропии
 
