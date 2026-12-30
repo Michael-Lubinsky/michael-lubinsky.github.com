@@ -1,5 +1,7 @@
 ## LLM 
 
+<https://www.jonathanlhuang.com/llms/> How LLM works
+
 <https://habr.com/ru/articles/1116592/>
 
 <https://habr.com/ru/articles/1117688/>
