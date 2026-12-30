@@ -2,6 +2,8 @@
 
 <https://www.jonathanlhuang.com/llms/> How LLM works
 
+<https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/>
+
 <https://habr.com/ru/articles/1116592/>
 
 <https://habr.com/ru/articles/1117688/>
