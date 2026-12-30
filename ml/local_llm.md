@@ -6,6 +6,8 @@
 
 <https://habr.com/ru/articles/1119360/>
 
+<https://habr.com/ru/articles/1126924/>
+
 https://habr.com/ru/articles/1122968/ Video Cards comparison
 
 <https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth>
