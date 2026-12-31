@@ -1,4 +1,6 @@
-## API and architecture
+## API and Architecture
+
+<https://habr.com/ru/articles/1127206/>
 
 <https://aep.dev/>
 
