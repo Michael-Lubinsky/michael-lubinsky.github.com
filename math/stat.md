@@ -6,6 +6,8 @@
 
 <https://inferentialthinking.com/>
 
+<https://bookdown.org/archive/>
+
 <https://habr.com/ru/articles/1061846/> Все, что нужно знать про построение точечных оценок
 
 <https://arxiv.org/abs/1707.02038> Thompson Sampling
