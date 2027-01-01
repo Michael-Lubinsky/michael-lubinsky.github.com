@@ -145,7 +145,9 @@ def rand10():
 * Very efficient for this problem
 
 ### Task: randomly select among 12 choices
-but didn’t have a 12-sided die handy.  However, you have two six-sided dice
+but you don’t have a 12-sided die. Instead you have two six-sided dice
+
+#### Solution 
 Use one die to pick the number and the other to pick the half:
 
 1. Roll die A and die B (different colors, or roll them one after the other).
