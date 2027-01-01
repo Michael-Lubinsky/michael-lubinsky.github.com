@@ -145,9 +145,32 @@ def rand10():
 * Very efficient for this problem
 
 ### Task: randomly select among 12 choices
-but didn’t have a 12-sided die handy. 
-However, you have two six-sided dice
+but didn’t have a 12-sided die handy.  However, you have two six-sided dice
+Use one die to pick the number and the other to pick the half:
 
+1. Roll die A and die B (different colors, or roll them one after the other).
+2. If B is **odd**, the result is A, giving 1–6.
+3. If B is **even**, the result is A + 6, giving 7–12.
+
+| | A=1 | A=2 | A=3 | A=4 | A=5 | A=6 |
+|---|---|---|---|---|---|---|
+| **B odd** | 1 | 2 | 3 | 4 | 5 | 6 |
+| **B even** | 7 | 8 | 9 | 10 | 11 | 12 |
+
+**Why it's fair:** the two dice have 36 equally likely outcomes. Each result comes from exactly 3 of them (one value of A, three values of B), so every number has probability 3/36 = 1/12.
+
+**Why not just add the dice?** The sum A + B can never be 1, and it isn't uniform: 7 has probability 6/36, while 2 and 12 have only 1/36 each.
+
+In Python:
+
+```python
+import random
+
+def d12():
+    a = random.randint(1, 6)
+    b = random.randint(1, 6)
+    return a if b % 2 else a + 6
+```
  <https://vitez.me/die-simulation>
 
 ## Make Biased Coin from Unbiased Coin
