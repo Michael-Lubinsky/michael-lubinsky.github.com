@@ -269,6 +269,10 @@ f_Z(z) =
 
 ### How to find the right distribution for your data
 
+<https://pypi.org/project/distfit/>
+
+<https://medium.com/data-science-collective/understand-probability-distributions-find-the-best-distribution-for-your-data-884843e04f7c>
+
 <https://medium.com/data-science-collective/how-to-find-the-right-distribution-for-your-data-a-practical-guide-for-non-statistician-with-two-dc2aa0ed707f>
 
 <https://habr.com/ru/companies/tbank/articles/911900/> к какому классу распределения отнести нашу выборку?
