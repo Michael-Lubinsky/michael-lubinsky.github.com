@@ -1,5 +1,7 @@
 ## API and Architecture
 
+<https://twirl.github.io/The-API-Book/>
+
 <https://habr.com/ru/articles/1127206/>
 
 <https://aep.dev/>
