@@ -176,9 +176,11 @@ https://news.ycombinator.com/item?id=45248043
 
 <https://iacgm.com/articles/adts/>
 
+
+### Monads
 <https://habr.com/ru/articles/957848/> Monads
 
-
+<https://vitez.me/functor-applicative-monad>
 
 <https://cartesian.app/>
 
