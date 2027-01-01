@@ -16,6 +16,9 @@ they are always enforced, and they close a real gap that existed at the DDL laye
 | `CHECK` | ✅ Enforced | ✅ Enforced |
 
 
+Reporting with
+<https://medium.com/snowflake/native-reporting-in-snowflake-six-options-6a2e37dd7142>
+
 <https://medium.com/towards-data-engineering/check-constraints-are-now-generally-available-in-snowflake-heres-everything-you-need-to-know-e95c6375dcaa>
 
 <https://www.youtube.com/@snowflakedevelopers>
