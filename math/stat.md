@@ -22,11 +22,14 @@
 
 <https://www.youtube.com/playlist?list=PLDcUM9US4XdMD5hEU5uinyBYFFPXMYBfn> Section B
 
- 
 <https://www.youtube.com/watch?v=ztbYkBPDOgU> 
 Statistical Rethinking 2026 - Lecture A01 by Richard McElreath
 
-https://xcelab.net/rm/ Book: Statistical Rethinking by Richard McElreath
+<https://xcelab.net/rm/> Book: Statistical Rethinking by Richard McElreath
+  
+https://www.goodreads.com/book/show/26619686-statistical-rethinking  
+https://github.com/rmcelreath/stat_rethinking_2024
+
 ## -- 
 <https://leanpub.com/TOBoML2> The Orange Book of Machine Learning - Green edition
 
@@ -282,10 +285,6 @@ f_Z(z) =
 #### Monte Carlo 
 <https://thenumb.at/Sampling/>
 
-### Stat Rethinking
-https://xcelab.net/rm/statistical-rethinking/  
-https://www.goodreads.com/book/show/26619686-statistical-rethinking  
-https://github.com/rmcelreath/stat_rethinking_2024
 
 ### T-test, Welch test
 https://habr.com/ru/companies/X5Tech/articles/896182/
