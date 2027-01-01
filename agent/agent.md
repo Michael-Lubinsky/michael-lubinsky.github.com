@@ -3,6 +3,8 @@
 
 <https://www.manning.com/dashboard> I bough many Manning Books about Agents
 
+<https://habr.com/ru/companies/bothub/articles/1127398/>
+
 <https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses>
 Translation:
 <https://habr.com/ru/articles/1119184/>
