@@ -27,6 +27,9 @@ Physics of Life
 <https://habr.com/ru/articles/1108746/>
 <https://blog.rudnyi.site/ru/2026/06/on-the-statistical-mechanics-of-life.html>
 
+"Statistical Mechanics: Entropy, Order Parameters, and Complexity"   
+by James P. Sethna (2nd ed. 2021, Oxford University Press)
+
 Deep Learning for Physicists: From Linear Regression to Reasoning Models
 <https://arxiv.org/abs/2611.21295>
 
