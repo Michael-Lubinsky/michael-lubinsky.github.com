@@ -35,6 +35,9 @@ Longitude: anywhere from -180 to +180
 It lies in the Gulf of Guinea, off the coast of West Africa, where the Equator meets the Prime Meridian.  
 There’s no actual island — it’s an imaginary point in the Atlantic Ocean.  
 
+Serving Lyft's peak geocoding traffic on 16 vCPUs
+<https://ajha.ca/blog/open-geocode/>
+
 ### GeoLibre
 <https://geolibre.app/>
 
