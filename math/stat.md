@@ -14,7 +14,7 @@
 
 ### High-Dimensional Probability. Roman Vershinin 
 <https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf>
-
+<https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html> High-Dimensional Probability. Roman Vershynin
 <https://www.youtube.com/watch?v=nKmYjFoiuYM>
 
 ### Statistical Rethinking 2026 by Richard McElreath
@@ -22,6 +22,12 @@
 
 <https://www.youtube.com/playlist?list=PLDcUM9US4XdMD5hEU5uinyBYFFPXMYBfn> Section B
 
+ 
+<https://www.youtube.com/watch?v=ztbYkBPDOgU> 
+Statistical Rethinking 2026 - Lecture A01 by Richard McElreath
+
+https://xcelab.net/rm/ Book: Statistical Rethinking by Richard McElreath
+## -- 
 <https://leanpub.com/TOBoML2> The Orange Book of Machine Learning - Green edition
 
 <https://stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf> Advanced Data Analysis Book
@@ -44,7 +50,7 @@ Hypotesis testing
 <https://habr.com/ru/articles/1020734/>
 
 
-<https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html> High-Dimensional Probability. Roman Vershynin
+
 
 <https://medium.com/pythoneers/5-underrated-statistical-tests-you-didnt-know-you-needed-4224095233e8>
 
@@ -54,11 +60,6 @@ Hypotesis testing
 
 
 
-## Statistical Rethinking 2026
-<https://www.youtube.com/watch?v=ztbYkBPDOgU> 
-Statistical Rethinking 2026 - Lecture A01 by Richard McElreath
-
-https://xcelab.net/rm/ Book: Statistical Rethinking by Richard McElreath
 
 <https://www.tensortonic.com/ml-math/statistics/hypothesis-testing>
 
@@ -140,8 +141,11 @@ def rand10():
 * Acceptance rate = (40 / 49 \approx 81.6%)
 * Very efficient for this problem
 
----
- 
+### Task: randomly select among 12 choices
+but didn’t have a 12-sided die handy. 
+However, you have two six-sided dice
+
+ <https://vitez.me/die-simulation>
 
 ## Make Biased Coin from Unbiased Coin
 
