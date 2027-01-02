@@ -23,6 +23,8 @@
 How to Achieve Pruning When Querying by Non-Partitioned Columns
 <https://hakibenita.com/postgresql-partition-pruning>
 
+<https://hakibenita.com/postgresql-unconventional-optimizations>
+
 <https://news.ycombinator.com/item?id=49865312> timezones
 
 ### SELECT FOR UPDATE
