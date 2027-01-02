@@ -1,7 +1,11 @@
-**OR-Tools
-helps you find the best way to assign, schedule, or route things while obeying a set of rules.**
+## OR-Tools
+helps you find the best way to assign, schedule, or route things while obeying a set of rules.
 
-For example, suppose you need to schedule **10 nurses for a week**. Each shift needs at least two nurses, nobody can work two shifts in a row, and some nurses are unavailable on certain days. OR-Tools can find a schedule that meets those rules while distributing weekend shifts as evenly as possible.
+For example, suppose you need to schedule **10 nurses for a week**.   
+Each shift needs at least two nurses, nobody can work two shifts in a row,   
+and some nurses are unavailable on certain days.   
+OR-Tools can find a schedule that meets those rules   
+while distributing weekend shifts as evenly as possible.
 
 | Use case | What OR-Tools can optimize |
 |---|---|
@@ -12,6 +16,46 @@ For example, suppose you need to schedule **10 nurses for a week**. Each shift n
 | Project selection | Choose the combination of projects that delivers the most value within a budget. |
 
 In Python, you specify **what the program can decide**, **which rules it must follow**, and **what you want to minimize or maximize**. OR-Tools searches for a solution.
+
+
+Google's **OR-Tools** is a free, open-source library for **combinatorial optimization**: finding the best solution among a huge number of possibilities, subject to constraints. You describe the variables, rules and goal, and a solver searches for the answer.
+
+| Problem type | Example | Solver |
+|---|---|---|
+| **Vehicle routing** | Delivery routes with time windows, truck capacities, pickups and drop-offs | Routing library |
+| **Scheduling** | Nurse shifts, factory jobs on machines, school timetables | CP-SAT |
+| **Assignment** | Matching workers to tasks or drivers to rides at the lowest cost | CP-SAT, min-cost flow |
+| **Packing** | Loading boxes into containers, choosing items within a budget | CP-SAT, knapsack |
+| **Resource allocation** | Production mix, blending, budget planning | Linear/integer solvers (GLOP, PDLP, SCIP) |
+| **Network flow** | Moving goods through a supply network | Max-flow, min-cost flow |
+
+It also handles logic puzzles such as Sudoku and N-queens.
+
+**Small example:** maximize profit `3x + 4y` with limited labor and material:
+
+```python
+from ortools.sat.python import cp_model
+
+m = cp_model.CpModel()
+x = m.new_int_var(0, 100, "x")
+y = m.new_int_var(0, 100, "y")
+m.add(x + 2 * y <= 14)   # labor
+m.add(3 * x + y <= 18)   # material
+m.maximize(3 * x + 4 * y)
+
+s = cp_model.CpSolver()
+if s.solve(m) == cp_model.OPTIMAL:
+    print(s.value(x), s.value(y), s.objective_value)  # 4 5 32.0
+```
+
+**Good fit:** decisions are discrete (yes/no, which one, what order), there are many hard rules, and brute force is infeasible. It works from Python, C++, Java and C#.
+
+**Poor fit:**
+- Predicting or learning from data, which calls for machine learning. The two combine well, though: forecast demand with ML, then plan with OR-Tools.
+- General smooth nonlinear problems, where SciPy or IPOPT is a better choice.
+- Very large or difficult integer programs, where commercial solvers such as Gurobi may be faster.
+
+If you're starting out, try **CP-SAT** first for most scheduling and assignment problems, and the **routing library** for vehicle routes. The routing library uses heuristics, so it typically gives good routes without proving they are optimal.
 
 ## SAT solvers
 https://pysathq.github.io/
