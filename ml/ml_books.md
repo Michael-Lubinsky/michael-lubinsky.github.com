@@ -2,6 +2,8 @@
 
 <https://deeplearningmath.org/>
 
+<https://liu.diva-portal.org/smash/get/diva2:1848043/FULLTEXT01.pdf> understanding LLMs
+
 <https://www.youtube.com/watch?v=BMYvfVk8Ar0> 27 hours  Hands-On Evolution of Deep Learning
 
 <https://arxiv.org/abs/2206.13446> Pen and Paper Exercises in ML
