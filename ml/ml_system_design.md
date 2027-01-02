@@ -2,6 +2,8 @@
 
 <https://boramorka.github.io/LLM-Book/>
 
+<https://jax-ml.github.io/scaling-book/roofline/>
+
 <https://fanout.sh/>
 
 <https://github.com/jyotipmahes/ML-Interview-Prep/blob/main/System_Design/01_Recommendation_Systems/Part_1_Retrieval_and_Candidate_Generation.md>
