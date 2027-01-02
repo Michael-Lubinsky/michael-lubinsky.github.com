@@ -1,5 +1,7 @@
 ## Mac
 
+<https://github.com/gobijan/shoe> terminal
+
 ### Memory /CPU /Network  monitor
 <https://github.com/Ahmadjondev/MacMonitor>
 
