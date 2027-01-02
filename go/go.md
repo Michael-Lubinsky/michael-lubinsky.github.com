@@ -2,6 +2,8 @@
 
 <https://habr.com/ru/articles/1117544/> Go types
 
+<https://planetscale.com/blog/go-vs-rust>
+
 <https://github.com/Develp10/golangroadmap2026>
 
 <https://habr.com/ru/articles/1039696/>
