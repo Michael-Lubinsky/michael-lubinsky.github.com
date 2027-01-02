@@ -211,20 +211,20 @@ The MiniZinc compiler hands it to a solver.
 
 ### MiniZinc
 
-✔ Scheduling
-✔ Timetabling
-✔ Classic optimization/CP benchmarks
-✔ Research comparisons between solvers
+✔ Scheduling  
+✔ Timetabling  
+✔ Classic optimization/CP benchmarks  
+✔ Research comparisons between solvers  
 ✔ Teaching constraint modeling
 
----
+
 
 ## 📌 Key Differences Summarized
 
-✔ **Picat is a full language** — you can write scripts and algorithms
-✔ **MiniZinc is a modeling language** — you *describe* problems and hand them to solvers
-✔ Picat’s constraint solving is built into the language
-✔ MiniZinc leverages a *solver ecosystem* — you switch solvers without changing the model
+✔ **Picat is a full language** — you can write scripts and algorithms  
+✔ **MiniZinc is a modeling language** — you *describe* problems and hand them to solvers  
+✔ Picat’s constraint solving is built into the language  
+✔ MiniZinc leverages a *solver ecosystem* — you switch solvers without changing the model  
 
 ---
 
