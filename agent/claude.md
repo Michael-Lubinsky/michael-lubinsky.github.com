@@ -1,6 +1,8 @@
 ## Claude
 <https://code.claude.com/docs>  
 
+<https://www.kdnuggets.com/the-claude-code-starter-kit-for-2027-skills-hooks-and-mcp-servers-worth-installing>
+
 <https://habr.com/ru/articles/1096346/>
 
 <https://luongnv.com/claude-howto/>
