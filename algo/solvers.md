@@ -1,3 +1,18 @@
+**OR-Tools
+helps you find the best way to assign, schedule, or route things while obeying a set of rules.**
+
+For example, suppose you need to schedule **10 nurses for a week**. Each shift needs at least two nurses, nobody can work two shifts in a row, and some nurses are unavailable on certain days. OR-Tools can find a schedule that meets those rules while distributing weekend shifts as evenly as possible.
+
+| Use case | What OR-Tools can optimize |
+|---|---|
+| Delivery routes | Minimize driving distance while meeting delivery time windows and truck capacity limits. |
+| School timetables | Assign teachers and classrooms without double-booking anyone, while minimizing gaps between classes. |
+| Manufacturing | Decide which machine runs each job and in what order to finish all jobs as early as possible. |
+| Packing | Fit items into the fewest boxes while respecting weight limits. |
+| Project selection | Choose the combination of projects that delivers the most value within a budget. |
+
+In Python, you specify **what the program can decide**, **which rules it must follow**, and **what you want to minimize or maximize**. OR-Tools searches for a solution.
+
 ## SAT solvers
 https://pysathq.github.io/
 
